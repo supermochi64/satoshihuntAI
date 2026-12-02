@@ -739,7 +739,7 @@ def meta_block(ctx, recs):
                       "description": "Monthly posting activity running against Satoshi's own activity, Nov 2008 - Dec 2010 (241): r against size-matched accounts of the same source, "
                                      "LR from a planted time-budget model; activity is controllable, so it is damped by Q and can only raise a score."})
     best_ch = ", ".join(x["title"].split(" (")[0].lower() for x in top["evidence"] if x.get("counts", True) and x["log10_lr"] > 0) or "no family"
-    m = {"generated": "2026-11-26", "model": "fusion v2 (215/217) + rank-calibrated prose over 1,247,682 accounts (295; idiolect inside) + v87 input fixes and nntp/mail merge (297) + named full rating (298) + activity family (241) + publication merge 240, own-analysis weighting", "weighting": "own-analysis + activity",
+    m = {"generated": LIVE.get("date", "2026-11-26"), "model": "fusion v2 (215/217) + rank-calibrated prose over 1,247,682 accounts (295; idiolect inside) + v87 input fixes and nntp/mail merge (297) + named full rating (298) + activity family (241) + publication merge 240, own-analysis weighting", "weighting": "own-analysis + activity",
          "universe_size": M, "prior_in_data": BASE["C"], "p_none": pn["main"], "p_none_23nov_main": pn["23nov_main"],
          "p_none_no_activity": pn["no_activity"],
          "settings": {"PI": 0.0, "Q": 0.8, "W": 0.5, "EPS": 1e-5, "NPRE": 20, "NNAME": 3, "C": 0.5, "XI": 0.5, "idio_family": True, "soft_opportunity_items": "LR 1",
@@ -843,7 +843,7 @@ def activity_objects(ctx, recs):
                             "by_source": {k: {"label": v["label"], "planted_recovery_p05": round(v["planted_recovery_p05"], 4), "testable_accounts": v["testable_accounts"],
                                               "lr_curve": v["pooled_curve"]} for k, v in acs.items()}, "p_bins": AM["p_bins"]},
             "levels_note": "public build: codenamed leads at quarterly 3-level resolution (privacy: a finer posting-time series could be matched back to the account in public dumps)",
-            "generated": "2026-11-26", "script": "analysis/scripts/241_activity.py"}
+            "generated": LIVE.get("date", "2026-11-26"), "script": "analysis/scripts/241_activity.py"}
     S = {"daily": sat["daily"], "monthly": sat["monthly"], "n_events": sat["n_events"], "n_window": sat["n_window"], "definition": sat["definition"]}
     pub = {"meta": meta, "satoshi": S, "candidates": {}}; prv = {"meta": {**meta, "levels_note": "private build: full resolution for every entry (LOCAL ONLY)", "private": True}, "satoshi": S, "candidates": {}}
     for e, r in zip(ctx["listed"], recs):
@@ -876,7 +876,7 @@ TZ_PUBLIC_CODENAMED = {"rank", "status", "reason", "region_band", "n_events_bin"
 def timezone_objects(ctx, recs):
     """docs/data/timezone.* : public (codenamed leads: region band and summary numbers only) and private (full detail)"""
     Z = ctx["tz"]; cal = Z["cal"]; S = Z["sat"]
-    meta = {"generated": "2026-11-26", "script": "analysis/scripts/242_timezone.py",
+    meta = {"generated": LIVE.get("date", "2026-11-26"), "script": "analysis/scripts/242_timezone.py",
             "method": ("Every dated event held for the entry (all years, UTC, one per minute; Slashdot dump clock + 11 h with +-1 h added uncertainty) is binned by UTC hour. "
                        "A local-time diurnal template learned from Usenet authors with a stable Date-header zone is shifted by every offset from UTC-12 to UTC+14; the "
                        "multinomial likelihood under a uniform prior gives a posterior over the offset. Reported: the most likely offset, a 68 % interval, the region band, "

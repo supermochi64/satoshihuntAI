@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-11-26",
+  "generated": "2026-12-02",
   "model": "fusion v2 (215/217) + rank-calibrated prose over 1,247,682 accounts (295; idiolect inside) + v87 input fixes and nntp/mail merge (297) + named full rating (298) + activity family (241) + publication merge 240, own-analysis weighting",
   "weighting": "own-analysis + activity",
   "universe_size": 7380315,
