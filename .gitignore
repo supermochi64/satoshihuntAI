@@ -1,0 +1,224 @@
+# .gitignore: the publication boundary of this repository.
+# Why each block is excluded is explained in DATA.md ("What is not in this repository").
+# Rule of thumb: code, method notes and aggregate calibration numbers are public;
+# third-party text, raw dumps and anything that names a private individual are not.
+
+# ---------------------------------------------------------------------------
+# Python, editors, OS
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ---------------------------------------------------------------------------
+# Secrets and credentials (never commit; see ETHICS.md)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.token
+*token*.txt
+.cache/
+.huggingface/
+.aws/
+.codex/
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# Agent configurations and internal hand-over notes (host names, local paths)
+# ---------------------------------------------------------------------------
+/.claude/
+/.agents/
+/AGENTS.md
+/run_wxforum_*
+
+# ---------------------------------------------------------------------------
+# Private ranking with real handles (local only)
+# ---------------------------------------------------------------------------
+*.private.*
+*_private.json
+/research/ranking/ranking_private.json
+
+# ---------------------------------------------------------------------------
+# Corpora and caches: third-party text, 69 GB, private individuals' writing
+# ---------------------------------------------------------------------------
+/corpus/
+/analysis/cache/
+/analysis/artefact_tools/ooo_src/
+
+# Job bookkeeping written next to the scripts on the compute box
+*.exit
+*.log
+nohup.out
+
+# ---------------------------------------------------------------------------
+# Results: deny by default, allow only aggregate, non-identifying files.
+# (Directories are re-included so that single files below can be whitelisted.)
+# ---------------------------------------------------------------------------
+/analysis/results/**
+!/analysis/results/**/
+
+# Fusion model: simulation (planted-author recovery) and summary counts
+!/analysis/results/fusion/simulation.json
+!/analysis/results/fusion/simulation_q0.json
+!/analysis/results/fusion/simulation_q05.json
+!/analysis/results/fusion/simulation_sbb.json
+!/analysis/results/fusion/summary_idio.json
+
+# Writer verifier v4-v7: benchmarks, likelihood-ratio calibration, null tests
+!/analysis/results/verifier_v4/bench_minch5.json
+!/analysis/results/verifier_v4/lr_cal_wl0.0.json
+!/analysis/results/verifier_v4/lr_cal_wl0.3.json
+!/analysis/results/verifier_v4/nap/bench_minch5_napS10.json
+!/analysis/results/verifier_v4/v7/null_wl0.0.json
+!/analysis/results/verifier_v4/v7/null_wl0.3.json
+!/analysis/results/verifier_v4/v7/null_wl1.0.json
+
+# Cross-venue verifier (public candidates and calibration pairs only)
+!/analysis/results/robust_verify/cross_venue.json
+
+# Obfuscation benchmarks (imitation / obfuscation / back-translation)
+!/analysis/results/deobf/rj_bench.json
+!/analysis/results/deobf/adv_nap.json
+
+# Code views: Google Code Jam benchmark and self-tests on Satoshi's own code
+!/analysis/results/code_views/bench_gcj.json
+!/analysis/results/code_views/artifact_scan_selftest.json
+!/analysis/results/code_views/code_micro_selftest.json
+!/analysis/results/code_views/idiom_screen_selftest.json
+
+# Timing calibration (population-level) and Satoshi-only timing
+!/analysis/results/temporal/dst_test.json
+!/analysis/results/temporal/holiday_calibration.json
+!/analysis/results/temporal/zone_rhythm_calibration.json
+!/analysis/results/temporal/patoshi.json
+!/analysis/results/temporal/satoshi_temporal.png
+
+# Dialect model (labelled-variety counts and Satoshi's own feature counts)
+!/analysis/results/dialect/satoshi_features.json
+!/analysis/results/dialect/dialect_model.json
+
+# On-chain (public blockchain data)
+!/analysis/results/blockchain/blocks_120k.json
+!/analysis/results/onchain/patoshi_list_corrections.json
+
+# Artefact self-test
+!/analysis/results/pdfid_synthetic_selftest.json
+
+# ---------------------------------------------------------------------------
+# Scripts: deny by default, publish the numbered scripts and the named families
+# (so that withheld files are excluded without naming them here).
+# ---------------------------------------------------------------------------
+/analysis/scripts/*
+!/analysis/scripts/README.md
+!/analysis/scripts/[0-9]*.py
+!/analysis/scripts/cand_*.py
+!/analysis/scripts/pop*.py
+!/analysis/scripts/sup_*.py
+!/analysis/scripts/algorithm_*.py
+!/analysis/scripts/bitcointalk_*.py
+!/analysis/scripts/common.py
+!/analysis/scripts/code_idiolect.py
+!/analysis/scripts/dialect_features.py
+!/analysis/scripts/gpu_pick.py
+!/analysis/scripts/merge_gmane_jsonl.py
+
+# Withheld: numbered scripts that hard-code handles, addresses or names of
+# private individuals (person-specific audits of screen leads, or defaults and
+# docstrings naming one). See DATA.md. Release only after redaction.
+/analysis/scripts/13_promote_leads.py
+/analysis/scripts/14_lead_coactivity.py
+/analysis/scripts/101_*.py
+/analysis/scripts/102_*.py
+/analysis/scripts/103_*.py
+/analysis/scripts/105_*.py
+/analysis/scripts/107_*.py
+/analysis/scripts/108_*.py
+/analysis/scripts/109_*.py
+/analysis/scripts/110_*.py
+/analysis/scripts/111_*.py
+/analysis/scripts/112_*.py
+/analysis/scripts/113_*.py
+/analysis/scripts/114_*.py
+/analysis/scripts/116_*.py
+/analysis/scripts/117_*.py
+/analysis/scripts/118_*.py
+/analysis/scripts/119_*.py
+/analysis/scripts/120_*.py
+/analysis/scripts/121_*.py
+/analysis/scripts/122_*.py
+/analysis/scripts/123_*.py
+/analysis/scripts/124_*.py
+/analysis/scripts/125_*.py
+/analysis/scripts/162_*.py
+/analysis/scripts/192_*.py
+/analysis/scripts/201_*.py
+/analysis/scripts/202_*.py
+/analysis/scripts/203_*.py
+/analysis/scripts/204_*.py
+/analysis/scripts/205_*.py
+/analysis/scripts/207_*.py
+/analysis/scripts/210_*.py
+/analysis/scripts/211_*.py
+/analysis/scripts/212_*.py
+/analysis/scripts/214_*.py
+/analysis/scripts/230_*.py
+/analysis/scripts/230b_*.py
+/analysis/scripts/algorithm_u9_*.py
+
+# ---------------------------------------------------------------------------
+# Research notes: deny by default, allow method and public-figure documents
+# ---------------------------------------------------------------------------
+/research/*
+# ranking: only the method note is public; intermediates (e.g. universe_stats.json)
+# carry raw unit ids. The public ranking itself lives in docs/data/.
+!/research/ranking/
+/research/ranking/*
+!/research/ranking/README.md
+!/research/ranking/candidate_details.json
+!/research/methodology.md
+!/research/satoshi_profile.md
+!/research/dialect_analysis.md
+!/research/literature_review.md
+!/research/candidate_dossiers.md
+!/research/data_sources_todo.md
+!/research/network_traces_and_citations.md
+!/research/build_trail_2026-11-14.md
+!/research/government_hypothesis.md
+!/research/hal_finney_deep_dive.md
+!/research/candidates.json
+!/research/studies.json
+
+# Internal working notes and per-lead reports
+/research_notes/
+/report/
+/reports/*
+!/reports/Historical Satoshi candidates ranked.md
+
+# Internal shadow (test) builds of the site data; only the live build is public
+/docs/data/shadow_*/
+# Withheld (2 Dec 2026): scripts that hard-code handles or addresses of private screen leads
+/analysis/scripts/276_*.py
+/analysis/scripts/277_*.py
+/analysis/scripts/278_*.py
+/analysis/scripts/280_*.py
+/analysis/scripts/281_*.py
+/analysis/scripts/282_*.py
+/analysis/scripts/283_*.py
+/analysis/scripts/284_*.py
+/analysis/scripts/285_*.py
+/analysis/scripts/290_*.py
+/analysis/scripts/272_*.py
+/analysis/scripts/273_*.py
+/analysis/scripts/274_*.py
+/analysis/scripts/275_*.py
+/analysis/scripts/61_*.py

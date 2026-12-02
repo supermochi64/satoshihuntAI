@@ -1,0 +1,42 @@
+% Sensitivity of the posterior to the precursor prior PI, the disguise probability Q, and P(none) per setting.
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=14mm},
+  height=5.6cm, tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries, yshift=-1mm}, grid style={black!12}, ymajorgrids,
+  axis x line*=bottom, axis y line*=left, tick align=outside,
+]
+% (a) posterior vs PI (PI 0 = main setting)
+\nextgroupplot[width=6.4cm, ymode=log, ymin=1e-8, ymax=0.1, xmin=-0.02, xmax=0.52,
+  xtick={0,0.05,0.2,0.5}, xticklabels={0,0.05,0.2,0.5}, xlabel={Precursor prior PI (0 = main)},
+  ylabel={Posterior $P(H_i\mid E)$}, title={(a) Precursor prior},
+  legend style={font=\tiny, at={(0.5,-0.30)}, anchor=north, draw=none, legend columns=2, column sep=4pt}, legend cell align=left]
+\addplot[colLead, very thick, mark=pentagon*, mark size=1.5pt] table[x=PI, y=l591] {figures/data/sens_pi.dat}; \addlegendentry{L-591 (best lead)}
+\addplot[colLead!50, thick, dashed, mark=square*, mark size=1.2pt] table[x=PI, y=l772] {figures/data/sens_pi.dat}; \addlegendentry{L-772 (host)}
+\addplot[colPub, very thick, mark=*, mark size=1.3pt] table[x=PI, y=adamback] {figures/data/sens_pi.dat}; \addlegendentry{Back}
+\addplot[colPub!60!black, thick, mark=square*, mark size=1.2pt] table[x=PI, y=weidai] {figures/data/sens_pi.dat}; \addlegendentry{Dai}
+\addplot[colPub!55, thick, dashed, mark=triangle*, mark size=1.5pt] table[x=PI, y=nickszabo] {figures/data/sens_pi.dat}; \addlegendentry{Szabo}
+\addplot[colPre, thick, mark=diamond*, mark size=1.6pt] table[x=PI, y=davidchaum] {figures/data/sens_pi.dat}; \addlegendentry{Chaum (= each slot)}
+\addplot[colHard, thick, mark=o, mark size=1.4pt] table[x=PI, y=halfinney] {figures/data/sens_pi.dat}; \addlegendentry{Finney}
+\addplot[black!55, thick, dotted, mark=x, mark size=1.8pt] table[x=PI, y=doriannakamoto] {figures/data/sens_pi.dat}; \addlegendentry{D.~Nakamoto}
+% (b) posterior vs Q
+\nextgroupplot[width=5.2cm, ymode=log, ymin=1e-8, ymax=0.1, xmin=0.45, xmax=1.0,
+  xtick={0.5,0.8,0.95}, xlabel={Disguise probability $Q$}, title={(b) Disguise probability},
+  legend style={font=\tiny, at={(0.5,-0.30)}, anchor=north, draw=none, legend columns=2, column sep=4pt}, legend cell align=left]
+\addplot[colLead, very thick, mark=pentagon*, mark size=1.5pt] table[x=Q, y=l591] {figures/data/sens_q.dat}; \addlegendentry{L-591 (prose)}
+\addplot[colLead!60!black, thick, mark=triangle*, mark size=1.5pt] table[x=Q, y=l564] {figures/data/sens_q.dat}; \addlegendentry{L-564 (text)}
+\addplot[colLead!50, thick, dashed, mark=square*, mark size=1.2pt] table[x=Q, y=l772] {figures/data/sens_q.dat}; \addlegendentry{L-772 (host)}
+\addplot[colLead!35, thick, dotted, mark=o, mark size=1.4pt] table[x=Q, y=l161] {figures/data/sens_q.dat}; \addlegendentry{L-161 (timing)}
+\addplot[colPub, very thick, mark=*, mark size=1.3pt] table[x=Q, y=adamback] {figures/data/sens_q.dat}; \addlegendentry{Back}
+\addplot[colHard, thick, mark=o, mark size=1.4pt] table[x=Q, y=halfinney] {figures/data/sens_q.dat}; \addlegendentry{Finney}
+\addplot[colPub!55, thick, dashed, mark=triangle*, mark size=1.5pt] table[x=Q, y=raydillinger] {figures/data/sens_q.dat}; \addlegendentry{Dillinger}
+% (c) P(none) per setting
+\nextgroupplot[width=5.6cm, ybar, bar width=4.6pt, ymin=0.40, ymax=0.52, ylabel={$P(\text{none})$},
+  symbolic x coords={main,PI 0.05,PI 0.2,PI 0.5,Q 0.5,Q 0.95,opp full,no act,act undamp,23 Nov}, xtick=data,
+  x tick label style={rotate=50, anchor=east, font=\scriptsize}, title={(c) Probability of none},
+  nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west}, point meta=y,
+  every node near coord/.append style={/pgf/number format/.cd, fixed, precision=3}, enlarge x limits=0.08]
+\addplot[draw=black!60, fill=black!25] table[x=setting, y=pnone] {figures/data/pnone.dat};
+\draw[black!50, dashed] ({rel axis cs:0,0} |- {axis cs:main,0.5}) -- ({rel axis cs:1,0} |- {axis cs:main,0.5}) node[pos=1, font=\tiny, anchor=south east] {prior $1-C$};
+\end{groupplot}
+\end{tikzpicture}

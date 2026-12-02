@@ -1,0 +1,65 @@
+% Pipeline / model diagram (TikZ). Included by main.tex inside a figure* environment (full text width).
+\begin{tikzpicture}[
+    font=\footnotesize,
+    node distance=3mm and 5mm,
+    pbox/.style={draw=black!55, rounded corners=1.5pt, align=center, inner sep=3pt, fill=white, text width=#1},
+    pbox/.default=31mm,
+    pdata/.style={pbox=31mm, fill=colData!12, draw=colData!70, minimum height=11mm},
+    pctrl/.style={pbox=34mm, fill=colCtrl!12, draw=colCtrl!75, minimum height=7mm},
+    phard/.style={pbox=34mm, fill=colHard!12, draw=colHard!75, minimum height=7mm},
+    prule/.style={pbox=34mm, fill=black!4, draw=black!45},
+    pout/.style={pbox=40mm, fill=colOut!12, draw=colOut!75, thick},
+    arr/.style={-{Stealth[length=2mm]}, draw=black!60, semithick},
+    lab/.style={font=\scriptsize\bfseries, text=black!70, align=center}
+  ]
+  % ---------------- column 1: data
+  \node[pdata] (d1) {Satoshi reference corpus\\\scriptsize $\approx$113k words; v0.1 code; SVN; PDFs};
+  \node[pdata, below=4mm of d1] (d2) {Text populations\\\scriptsize Usenet, lists, Slashdot, Reddit, HN, Stack Overflow, BitcoinTalk};
+  \node[pdata, below=4mm of d2] (d3) {Code populations\\\scriptsize GitHub, The Stack, Usenet code, discs, Debian};
+  \node[pdata, below=4mm of d3] (d4) {Physical records\\\scriptsize chain to height 216{,}000; headers; schedules; court files};
+  \node[lab, above=1.5mm of d1] {Public data};
+
+  % ---------------- column 2: evidence families
+  \node[pctrl, right=8mm of d1, yshift=5mm] (c1) {Text rank: verifier and idiolect views};
+  \node[pctrl, below=1.6mm of c1] (c2) {Timing, activity, clock};
+  \node[pctrl, below=1.6mm of c2] (c3) {Robust code view (150)};
+  \node[pctrl, below=1.6mm of c3] (c4) {Habit markers (163)};
+  \node[phard, below=6.5mm of c4] (h1) {Knowledge in own pre-2009 text};
+  \node[phard, below=1.6mm of h1] (h2) {Posting host in Satoshi's Covad pool};
+  \node[phard, below=1.6mm of h2] (h3) {Alibi, court finding, unsigned claim};
+  \node[lab] at ($(c1.north)+(0,1.5mm)$) [anchor=south] {Evidence families};
+
+  % ---------------- column 3: entry rules
+  \node[prule, right=8mm of c2] (r1) {Disguise mixture\\$\max\{1,(1-Q)\,\mathrm{LR}+Q\}$\\\scriptsize $Q=0.8$: support only};
+  \node[prule, right=8mm of h1] (r2) {Damping, $W=0.5$\\$\max\{1,(1-W)+W\,\mathrm{LR}\}$};
+  \node[prule, right=8mm of h2] (r3) {Presence only: $\max\{1,\mathrm{LR}\}$};
+  \node[prule, right=8mm of h3] (r4) {Two-sided factors 0.01 \dots{} 3};
+  \node[lab] at ($(r1.north)+(0,8mm)$) [anchor=south] {Entry rule};
+
+  % ---------------- column 4: fusion
+  \node[pout, right=9mm of r1, yshift=2mm] (f1) {Max within family, product across families\\[2pt]$\mathrm{LR}_i=\prod_f g_f\bigl(\max_k \mathrm{LR}_{ifk}\bigr)$};
+  \node[pout, below=5mm of f1] (f2) {Posterior over $M=7{,}380{,}315$ units and 158 named entries\\[2pt]$P(H_i\mid E)=(C/M)\,\mathrm{LR}_i/D$\\[1pt]$P(\text{none})=(1-C)/D$};
+  \node[pout, below=5mm of f2] (f3) {Ranking (measured channels only) and sensitivity\\\scriptsize precursor prior PI, soft opportunity items, $Q$, EPS};
+  \node[pbox=40mm, below=5mm of f3, fill=colOut!4, draw=colOut!60, dashed] (v1) {Planted-author simulation\\\scriptsize identifiability, 20{,}000 draws per setting};
+  \node[lab] at ($(f1.north)+(0,1.5mm)$) [anchor=south] {Fusion};
+
+  % ---------------- arrows
+  \coordinate (bus) at ($(d1.east)+(3.5mm,0)$);
+  \foreach \s in {d1,d2,d3,d4} { \draw[black!60, semithick] (\s.east) -- (bus |- \s.east); }
+  \draw[black!60, semithick] (bus |- c1.west) -- (bus |- d4.east);
+  \foreach \t in {c1,c2,c3,c4,h1,h2,h3} { \draw[arr] (bus |- \t.west) -- (\t.west); }
+  \foreach \s in {c1,c2,c3,c4} { \draw[arr] (\s.east) -- (r1.west); }
+  \draw[arr] (h1.east) -- (r2.west);
+  \draw[arr] (h2.east) -- (r3.west);
+  \draw[arr] (h3.east) -- (r4.west);
+  \foreach \s in {r1,r2,r3,r4} { \draw[arr] (\s.east) -- (f1.west); }
+  \draw[arr] (f1) -- (f2);
+  \draw[arr] (f2) -- (f3);
+  \draw[arr, dashed] (v1.east) -- ++(3mm,0) |- (f2.east);
+  % shaded groups
+  \begin{scope}[on background layer]
+    \node[fit=(c1)(c4), inner sep=2.5pt, rounded corners=2pt, fill=colCtrl!5, draw=colCtrl!40, dashed] (gc) {};
+    \node[fit=(h1)(h3), inner sep=2.5pt, rounded corners=2pt, fill=colHard!5, draw=colHard!40, dashed] (gh) {};
+  \end{scope}
+  \node[font=\scriptsize\itshape, inner sep=0pt] at ($(gc.south)!0.5!(gh.north)$) {\textcolor{colCtrl!85!black}{controllable $\uparrow$}\quad\textcolor{colHard!85!black}{$\downarrow$ uncontrollable}};
+\end{tikzpicture}

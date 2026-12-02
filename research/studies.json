@@ -1,0 +1,717 @@
+[
+  {
+    "id": "thomas2011",
+    "author": "Stefan Thomas (reported in Wired, B. Wallace)",
+    "year": 2011,
+    "method_type": "timing",
+    "method": "Hour-of-day histogram of forum posts",
+    "data": "500+ SN forum posts",
+    "candidates_named": [],
+    "conclusion": "Quiet 05:00-11:00 GMT incl. weekends; Western time zone, not Japan",
+    "weaknesses": "Posting!=waking; ambiguous between UK/US zones",
+    "url": "https://www.wired.com/2011/11/mf-bitcoin/",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "davis2011",
+    "author": "Joshua Davis, The New Yorker",
+    "year": 2011,
+    "method_type": "journalism",
+    "method": "Language cues + conference search",
+    "data": "WP vs Crypto 2011 attendees",
+    "candidates_named": [
+      "Michael Clear",
+      "Vili Lehdonvirta"
+    ],
+    "conclusion": "Floated Clear and Lehdonvirta",
+    "weaknesses": "Unsystematic; both denied",
+    "url": "https://www.newyorker.com/magazine/2011/10/10/the-crypto-currency",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "penenberg2011",
+    "author": "Adam Penenberg, Fast Company",
+    "year": 2011,
+    "method_type": "journalism",
+    "method": "Phrase match in patent + timing",
+    "data": "Patent app 15 Aug 2008; domain reg 18 Aug 2008",
+    "candidates_named": [
+      "Neal King",
+      "Vladimir Oksman",
+      "Charles Bry"
+    ],
+    "conclusion": "Suggested patent authors",
+    "weaknesses": "Single phrase; all denied",
+    "url": "http://www.fastcompany.com/1785445/bitcoin-crypto-currency-mystery-reopened",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "lerner2013",
+    "author": "Sergio Demian Lerner (bitslog)",
+    "year": "2013-2020",
+    "method_type": "blockchain",
+    "method": "ExtraNonce trajectories; nonce LSB range restriction; timestamp inversion analysis; re-mining nonce scan direction",
+    "data": "Blocks 0-~50k",
+    "candidates_named": [],
+    "conclusion": "Single dominant miner 'Patoshi' ~22k blocks ~1.1M BTC, >99.9% unspent; single clock; ~5 threads on high-end CPU",
+    "weaknesses": "Patoshi->SN link inferential",
+    "url": "https://bitslog.com/2019/04/16/the-return-of-the-deniers-and-the-revenge-of-patoshi/",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "nelson2013",
+    "author": "Ted Nelson",
+    "year": 2013,
+    "method_type": "argument",
+    "method": "Capability argument (video)",
+    "data": "None",
+    "candidates_named": [
+      "Shinichi Mochizuki"
+    ],
+    "conclusion": "Mochizuki",
+    "weaknesses": "No evidence",
+    "url": "https://www.forbes.com/sites/timworstall/2013/05/19/ted-nelson-says-that-bitcons-satoshi-nakamoto-is-shinichi-mochizuki/",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "ronshamir2013",
+    "author": "Dorit Ron & Adi Shamir",
+    "year": 2013,
+    "method_type": "blockchain",
+    "method": "Transaction graph tracing",
+    "data": "1,000 BTC transfer",
+    "candidates_named": [
+      "Ross Ulbricht"
+    ],
+    "conclusion": "Suggested SN-DPR link; RETRACTED",
+    "weaknesses": "Address belonged to Dustin Trammell",
+    "url": "https://money.cnn.com/2013/11/27/technology/bitcoin-silk-road",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "grey2013",
+    "author": "Skye Grey (pseudonym)",
+    "year": 2013,
+    "method_type": "prose_stylometry",
+    "method": "Reverse textual analysis of rare phrases; Google Scholar frequency; p~8e-4",
+    "data": "WP vs Szabo essays",
+    "candidates_named": [
+      "Nick Szabo"
+    ],
+    "conclusion": "Szabo probably wrote WP",
+    "weaknesses": "Arbitrary 1-in-10 assumption; post-hoc marker selection; jargon",
+    "url": "https://likeinamirror.wordpress.com/2013/12/01/satoshi-nakamoto-is-probably-nick-szabo/",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "newsweek2014",
+    "author": "Leah McGrath Goodman, Newsweek",
+    "year": 2014,
+    "method_type": "journalism",
+    "method": "Name/biography + doorstep quote",
+    "data": "Records, interview",
+    "candidates_named": [
+      "Dorian Nakamoto"
+    ],
+    "conclusion": "Dorian Nakamoto",
+    "weaknesses": "Ambiguous quote; denial; contradicted by stylometry",
+    "url": "http://mag.newsweek.com/2014/03/14/bitcoin-satoshi-nakamoto.html",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "juola_herper2014",
+    "author": "Juola & Associates for Forbes (M. Herper)",
+    "year": 2014,
+    "method_type": "prose_stylometry",
+    "method": "Authorship attribution (proprietary)",
+    "data": "Dorian ~1,700 words vs SN",
+    "candidates_named": [
+      "Dorian Nakamoto",
+      "Neal King"
+    ],
+    "conclusion": "Fairly confident not Dorian; earlier strongest correlation with Neal King",
+    "weaknesses": "Small sample; proprietary",
+    "url": "https://www.forbes.com/sites/matthewherper/2014/03/10/data-analysis-says-newsweek-named-the-wrong-man-as-bitcoins-creator/",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "juola_greenberg2014",
+    "author": "Juola & Associates for Forbes (A. Greenberg)",
+    "year": 2014,
+    "method_type": "prose_stylometry",
+    "method": "Authorship attribution",
+    "data": "~20k chars of Finney; ~15 SN-Finney emails",
+    "candidates_named": [
+      "Hal Finney"
+    ],
+    "conclusion": "Finney best candidate analyzed, but SN emails matched SN better than Finney's writing; Greenberg concluded Finney truthful",
+    "weaknesses": "Closed set; small sample",
+    "url": "https://www.forbes.com/sites/andygreenberg/2014/03/25/satoshi-nakamotos-neighbor-the-bitcoin-ghostwriter-who-wasnt/",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "aston2014",
+    "author": "Jack Grieve + 40 students, Aston University",
+    "year": 2014,
+    "method_type": "prose_stylometry",
+    "method": "Forensic linguistic comparison of distinctive traits",
+    "data": "WP vs 11 candidates' writings",
+    "candidates_named": [
+      "Nick Szabo"
+    ],
+    "conclusion": "Szabo by far closest",
+    "weaknesses": "Not peer reviewed; press release only; closed set; jargon",
+    "url": "https://www.sciencedaily.com/releases/2014/04/140417090547.htm",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "wired_gizmodo2015",
+    "author": "Wired / Gizmodo",
+    "year": 2015,
+    "method_type": "journalism",
+    "method": "Leaked documents",
+    "data": "Wright/Kleiman documents",
+    "candidates_named": [
+      "Craig Wright",
+      "Dave Kleiman"
+    ],
+    "conclusion": "Wright (+Kleiman)",
+    "weaknesses": "Documents later held forged",
+    "url": "https://www.wired.com/2015/12/bitcoins-creator-satoshi-nakamoto-is-probably-this-unknown-australian-genius/",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "tds2017",
+    "author": "Towards Data Science student project (ANLY580)",
+    "year": "c.2017",
+    "method_type": "prose_stylometry",
+    "method": "SVM, Random Forest, Gaussian NB; spaCy similarity",
+    "data": "29 docs: Finney 6, Grigg 2, Szabo 16, May 2, Dai 1, SN 2",
+    "candidates_named": [
+      "Nick Szabo",
+      "Ian Grigg",
+      "Wei Dai",
+      "Hal Finney"
+    ],
+    "conclusion": "WP~Szabo; emails~Grigg; spaCy Dai~WP, Finney~emails",
+    "weaknesses": "Tiny unbalanced corpus",
+    "url": "https://medium.com/data-science/stylometric-analysis-satoshi-nakamoto-294926cdf995",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "gupta2017",
+    "author": "Sahil Gupta",
+    "year": 2017,
+    "method_type": "argument",
+    "method": "Capability/motive",
+    "data": "None",
+    "candidates_named": [
+      "Elon Musk"
+    ],
+    "conclusion": "Musk",
+    "weaknesses": "No evidence; denied",
+    "url": "https://hackernoon.com/elon-musk-probably-invented-bitcoin-9d6c7b7f9c3b",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "ratliff2019",
+    "author": "Evan Ratliff (Wired)",
+    "year": 2019,
+    "method_type": "journalism",
+    "method": "Parallels spreadsheet",
+    "data": "Le Roux case files",
+    "candidates_named": [
+      "Paul Le Roux"
+    ],
+    "conclusion": "Plausible, unproven",
+    "weaknesses": "Circumstantial; fake signed messages",
+    "url": "https://coinmarketcap.com/academy/article/satoshi-files-paul-le-roux",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "barelysociable2020",
+    "author": "Barely Sociable / Charles Hoskinson",
+    "year": "2020-2021",
+    "method_type": "argument",
+    "method": "Circumstantial profile",
+    "data": "Public record",
+    "candidates_named": [
+      "Adam Back"
+    ],
+    "conclusion": "Back",
+    "weaknesses": "No new data",
+    "url": "https://www.coinspeaker.com/barely-sociable-adam-back-satoshi/",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "chainbulletin2020",
+    "author": "Doncho Karaivanov, The Chain Bulletin",
+    "year": 2020,
+    "method_type": "timing",
+    "method": "Activity scatter by hour; Times edition argument",
+    "data": "539 posts, 34 emails, 169 commits",
+    "candidates_named": [],
+    "conclusion": "Most plausibly London/GMT",
+    "weaknesses": "US zones not excluded",
+    "url": "https://chainbulletin.com/satoshi-nakamoto-lived-in-london-while-working-on-bitcoin-heres-how-we-know",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "popper2020",
+    "author": "N. Popper / CoinDesk (Finney emails)",
+    "year": 2020,
+    "method_type": "timing",
+    "method": "Email header timestamps",
+    "data": "SN-Finney emails",
+    "candidates_named": [],
+    "conclusion": "Clock discrepancies interpreted as London",
+    "weaknesses": "Interpretive",
+    "url": "https://en.cryptonomist.ch/2020/11/27/emails-satoshi-nakamoto-discovered/",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "doxer2021",
+    "author": "goldmonkey21 'Doxer'",
+    "year": "c.2020-2021",
+    "method_type": "prose_stylometry",
+    "method": "Random forest; char 4-gram and word n-gram skip-gram",
+    "data": "BitcoinTalk profiles 1-2000",
+    "candidates_named": [
+      "Gavin Andresen",
+      "Lachesis"
+    ],
+    "conclusion": "Andresen & Lachesis classified as SN 9/13",
+    "weaknesses": "Topic contamination by post-SN forum",
+    "url": "https://github.com/goldmonkey21/doxer",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "hatch2021",
+    "author": "Evan Hatch",
+    "year": 2021,
+    "method_type": "argument",
+    "method": "Biography, timeline, tweet-time histogram",
+    "data": "Sassaman tweets",
+    "candidates_named": [
+      "Len Sassaman"
+    ],
+    "conclusion": "Sassaman plausible",
+    "weaknesses": "Speculative; replication failed",
+    "url": "https://evanhatch.medium.com/len-sassaman-and-satoshi-e483c85c2b10",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "votta2021",
+    "author": "Gerald Votta",
+    "year": 2021,
+    "method_type": "argument",
+    "method": "First-reply timing; rare word 'Chaumian'",
+    "data": "CML Nov 2008",
+    "candidates_named": [
+      "James A. Donald"
+    ],
+    "conclusion": "Donald",
+    "weaknesses": "Archive timestamps inconsistent",
+    "url": "https://bitcoin-institute.pages.dev/participants/james-donald/",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "blackburn2022",
+    "author": "Alyssa Blackburn et al. (Baylor)",
+    "year": 2022,
+    "method_type": "blockchain",
+    "method": "Address linking; extranonce trajectories; game theory",
+    "data": "Blockchain Jan 2009-Feb 2011",
+    "candidates_named": [],
+    "conclusion": "64 agents; SN Agent#1 22,171 blocks / 1,108,550 BTC; SN stopped mining 3 May 2010; spent 10 rewards 17 May 2010",
+    "weaknesses": "Not identity study; timezone claims only in later talks/film",
+    "url": "https://arxiv.org/abs/2206.02871",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "ducree2022",
+    "author": "Jens Ducree",
+    "year": 2022,
+    "method_type": "profiling",
+    "method": "Qualitative profiling, exclusion filter",
+    "data": "WP, blockchain, 1,468 refs",
+    "candidates_named": [],
+    "conclusion": "Benelux crypto ecosystem with transatlantic links",
+    "weaknesses": "Speculative, not peer reviewed",
+    "url": "https://arxiv.org/abs/2206.10257",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "dl_artifacts2022",
+    "author": "Unknown authors (ResearchGate)",
+    "year": 2022,
+    "method_type": "prose_stylometry",
+    "method": "Deep learning similarity",
+    "data": "WP vs technical papers",
+    "candidates_named": [],
+    "conclusion": "55.1% val accuracy; 4 similar papers",
+    "weaknesses": "Low accuracy; details unverified",
+    "url": "https://www.researchgate.net/publication/364617669",
+    "verification": "unverified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "lopp2022",
+    "author": "Jameson Lopp",
+    "year": 2022,
+    "method_type": "timing",
+    "method": "Patoshi inter-block timing; compiled SN activity timestamps",
+    "data": "Patoshi blocks; SN activity",
+    "candidates_named": [],
+    "conclusion": "Sleep consistent with Pacific time; Patoshi paused ~5 min after each block",
+    "weaknesses": "Assumes Patoshi=SN",
+    "url": "https://blog.lopp.net/was-satoshi-a-greedy-miner/",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "lopp2023",
+    "author": "Jameson Lopp",
+    "year": 2023,
+    "method_type": "alibi",
+    "method": "Race alibi, email/blocks timing, code style, IP logs",
+    "data": "18 Apr 2009 race; Hearn emails; block 11408; RPOW vs v0.1",
+    "candidates_named": [
+      "Hal Finney"
+    ],
+    "conclusion": "Finney was not SN",
+    "weaknesses": "Defeated only by multi-person hypotheses",
+    "url": "https://blog.lopp.net/hal-finney-was-not-satoshi-nakamoto/",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "clark2024",
+    "author": "Jeremy Clark (Concordia), draft",
+    "year": 2024,
+    "method_type": "methodology",
+    "method": "Evidence taxonomy and bias catalogue",
+    "data": "Literature",
+    "candidates_named": [],
+    "conclusion": "No candidate established; lists biases",
+    "weaknesses": "Unfinished draft",
+    "url": "https://github.com/PulpSpy/Confluence/blob/main/2024/Satoshi.md",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "vandorst2024",
+    "author": "Bas van Dorst",
+    "year": 2024,
+    "method_type": "prose_stylometry",
+    "method": "Burrows Delta, Jaccard, n-grams, readability, spelling; 500-token chunks",
+    "data": "500k+ list posts (75k+ authors), 7.5M r/Bitcoin comments; SN ~80k words",
+    "candidates_named": [
+      "Nick Szabo",
+      "Hal Finney",
+      "Adam Back"
+    ],
+    "conclusion": "Shortlist withheld; reanalysis (Bitcoin Institute 2026): Szabo top 4.67% of 12,739; 594 unnamed authors closer",
+    "weaknesses": "Delta barely discriminates; quoted text",
+    "url": "https://github.com/basvandorst/where-is-satoshi",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "adebayo2024",
+    "author": "Glory Adebayo & Roman Yampolskiy",
+    "year": 2024,
+    "method_type": "prose_stylometry",
+    "method": "Multimodal stylometry",
+    "data": "Unknown",
+    "candidates_named": [],
+    "conclusion": "Multimodal > unimodal; SN result not obtained",
+    "weaknesses": "Full text not accessed",
+    "url": "https://ieeexplore.ieee.org/document/10826132/",
+    "verification": "unverified",
+    "peer_reviewed": true
+  },
+  {
+    "id": "hoback2024",
+    "author": "Cullen Hoback, HBO Money Electric",
+    "year": 2024,
+    "method_type": "documentary",
+    "method": "Interpretation of BTT posts, spelling, pseudonym",
+    "data": "Forum archives, interviews",
+    "candidates_named": [
+      "Peter Todd",
+      "Adam Back"
+    ],
+    "conclusion": "Peter Todd",
+    "weaknesses": "Todd denies; account named 'retep'; weak",
+    "url": "https://en.wikipedia.org/wiki/Money_Electric:_The_Bitcoin_Mystery",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "copa2024",
+    "author": "COPA v Wright, Mellor J [2024] EWHC 1198 (Ch)",
+    "year": 2024,
+    "method_type": "court",
+    "method": "Civil trial with forensic document examination",
+    "data": "23 trial days; 945 paras + 799-para appendix",
+    "candidates_named": [
+      "Craig Wright"
+    ],
+    "conclusion": "Wright is not Satoshi; extensive forgery; later CPS referral, contempt (suspended 12 months to 20 Dec 2026), GCRO May 2025",
+    "weaknesses": "Only excludes Wright",
+    "url": "https://www.bailii.org/ew/cases/EWHC/Ch/2024/1198.html",
+    "verification": "verified",
+    "peer_reviewed": true
+  },
+  {
+    "id": "polymarket2024",
+    "author": "Polymarket / Manifold markets",
+    "year": 2024,
+    "method_type": "prediction_market",
+    "method": "Betting odds",
+    "data": "$44.3M traded (Polymarket HBO market)",
+    "candidates_named": [
+      "Len Sassaman",
+      "Adam Back",
+      "Nick Szabo",
+      "Peter Todd"
+    ],
+    "conclusion": "Sassaman peaked ~49-55%; 'Other' (Todd) resolved",
+    "weaknesses": "Herding on media narratives",
+    "url": "https://www.coindesk.com/markets/2024/10/08/polymarket-bettors-shuffle-odds-of-bitcoins-creator-reveal-ahead-of-hbo-documentary",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "wallace2025",
+    "author": "Benjamin Wallace (book)",
+    "year": 2025,
+    "method_type": "journalism",
+    "method": "15-year investigation incl. text and code stylometry",
+    "data": "Interviews, archives",
+    "candidates_named": [
+      "Hal Finney",
+      "James A. Donald",
+      "Nick Szabo",
+      "Wei Dai",
+      "Adam Back"
+    ],
+    "conclusion": "No firm answer; leans Finney involved, likely group",
+    "weaknesses": "Unfalsifiable composite",
+    "url": "https://en.wikipedia.org/wiki/The_Mysterious_Mr._Nakamoto",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "murphy_dhs2025",
+    "author": "James A. Murphy v. DHS (FOIA)",
+    "year": 2025,
+    "method_type": "court",
+    "method": "FOIA litigation",
+    "data": "2019 DHS agent claim",
+    "candidates_named": [],
+    "conclusion": "Outcome unknown as of Nov 2026",
+    "weaknesses": "Hearsay basis",
+    "url": "https://www.schaerr-jaffe.com/wp-content/uploads/1-Compl_.pdf",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "murray2025",
+    "author": "Sean Murray (deBanked)",
+    "year": "2024-2025",
+    "method_type": "argument",
+    "method": "Date coincidences, vanity address",
+    "data": "Public record",
+    "candidates_named": [
+      "Jack Dorsey"
+    ],
+    "conclusion": "Dorsey",
+    "weaknesses": "Numerology; rebutted by Lopp",
+    "url": "https://debanked.com/2025/02/jack-dorsey-is-satoshi-nakamoto/",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "ulc2026",
+    "author": "Jan Carnogursky, ULC Legal",
+    "year": 2026,
+    "method_type": "prose_stylometry",
+    "method": "Fingerprint screen (8 pts) then Burrows Delta z-scores, 50+ function words; 5 SN baselines",
+    "data": "~92k CP emails, ~12k CML emails; SN ~68k words; 29 finalists",
+    "candidates_named": [
+      "Ray Dillinger",
+      "Peter Gutmann",
+      "Mike Rosing",
+      "Adam Back",
+      "David Honig",
+      "Hal Finney",
+      "Phil Wilson",
+      "Nick Szabo",
+      "Craig Wright"
+    ],
+    "conclusion": "Forum baseline: Dillinger 0.77 ... Back 0.91, Finney 0.99, Szabo 1.33; narrative favours Phil Wilson",
+    "weaknesses": "Many 'same author' hits; WP vs forum disjoint; closed data",
+    "url": "https://www.ulclegal.com/en/satoshi-nakamoto-found-cypherpunk-bitcoin/",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "nyt2026",
+    "author": "John Carreyrou & Dylan Freedman (NYT); stylometry by Florian Cafiero",
+    "year": 2026,
+    "method_type": "prose_stylometry",
+    "method": "Sequential 7-trait filter; hyphenation-error overlap; Burrows-type stylometry on 12 suspects; timeline; interview",
+    "data": "134,308 posts from 3 lists 1992-2008; 620 digital-money discussants",
+    "candidates_named": [
+      "Adam Back",
+      "Hal Finney"
+    ],
+    "conclusion": "Adam Back (author 99.5-100% certain); Back shared 67/325 SN hyphenation errors vs 38 next",
+    "weaknesses": "Circular filter selection; Cafiero inconclusive (Finney near-tie, flips with metric); no code analysis; volume bias",
+    "url": "https://www.nytimes.com/2026/04/08/business/bitcoin-satoshi-nakamoto-identity-adam-back.html",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "ringger2026",
+    "author": "Eric Ringger",
+    "year": 2026,
+    "method_type": "bayesian",
+    "method": "Bayesian network, 10 evidence nodes, 3 priors, Monte Carlo",
+    "data": "NYT inputs only",
+    "candidates_named": [
+      "Adam Back"
+    ],
+    "conclusion": "P(Back=SN) > 99.99%",
+    "weaknesses": "Subjective, non-independent LRs; one-sided",
+    "url": "https://eringger.substack.com/p/napkin-math-bayes-how-strong-is-the",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "fisk2026",
+    "author": "Adam Fisk (whowrotebitcoin.com)",
+    "year": 2026,
+    "method_type": "code_stylometry",
+    "method": "12 code-convention traits",
+    "data": "v0.1.0 vs candidates' open-source code",
+    "candidates_named": [
+      "Michael Stokes",
+      "Vincent Falco",
+      "Gavin Andresen",
+      "Wei Dai",
+      "Paul Le Roux",
+      "Jed McCaleb",
+      "Len Sassaman",
+      "Hal Finney",
+      "Peter Gutmann",
+      "Adam Back",
+      "Jack Dorsey"
+    ],
+    "conclusion": "Stokes 11/12 best; Back 1/10; Finney 2/10",
+    "weaknesses": "Ecosystem not person; small samples",
+    "url": "https://whowrotebitcoin.com/code-analysis",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "jackson2026",
+    "author": "Eric Jackson (EventHorizonIQ)",
+    "year": 2026,
+    "method_type": "prose_stylometry",
+    "method": "Proprietary 6-dimension TonalityIQ distance",
+    "data": "SN 83,846 words; 12 candidates",
+    "candidates_named": [
+      "Peter Todd",
+      "Hal Finney",
+      "Gavin Andresen",
+      "Adam Back",
+      "Len Sassaman",
+      "Paul Le Roux",
+      "Craig Wright",
+      "Nick Szabo",
+      "Martti Malmi",
+      "Dave Kleiman",
+      "Wei Dai",
+      "Dorian Nakamoto"
+    ],
+    "conclusion": "Todd 1, Finney 2 (inseparable)",
+    "weaknesses": "Undisclosed method; genre calibration",
+    "url": "https://eventhorizoniq.substack.com/p/we-solved-the-satoshi-mystery-that",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "findingsatoshi2026",
+    "author": "William D. Cohan & Tyler Maroney (Finding Satoshi film)",
+    "year": 2026,
+    "method_type": "documentary",
+    "method": "Activity-time profile (A. Blackburn), witnesses, technical skill",
+    "data": "~64 early participants; interviews",
+    "candidates_named": [
+      "Hal Finney",
+      "Len Sassaman"
+    ],
+    "conclusion": "Finney + Sassaman co-created Bitcoin",
+    "weaknesses": "Unfalsifiable two-person hypothesis; Sassaman lived in Belgium; both deceased",
+    "url": "https://www.theblock.co/post/398423/finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators",
+    "verification": "secondary",
+    "peer_reviewed": false
+  },
+  {
+    "id": "carter2026",
+    "author": "Nic Carter",
+    "year": 2026,
+    "method_type": "argument",
+    "method": "Argument from silence re quantum threat",
+    "data": "P2PK exposure",
+    "candidates_named": [],
+    "conclusion": "NYT weak; SN probably dead",
+    "weaknesses": "Inference from non-action",
+    "url": "https://murmurationstwo.substack.com/p/if-satoshi-is-still-alive-they-must",
+    "verification": "verified",
+    "peer_reviewed": false
+  },
+  {
+    "id": "grok_musk2026",
+    "author": "Anonymous X user 'satoshi-stylometry' with Grok",
+    "year": 2026,
+    "method_type": "prose_stylometry",
+    "method": "Stylometry + LLM",
+    "data": "66 writers, ~2.4M words",
+    "candidates_named": [
+      "Elon Musk",
+      "Hal Finney"
+    ],
+    "conclusion": "Musk 30th of 66; SN double-space 95.3%, British forms 32.7%",
+    "weaknesses": "Repo not located; genre mismatch",
+    "url": "https://beincrypto.com/elon-musk-satoshi-nakamoto-stylometry-analysis/",
+    "verification": "secondary",
+    "peer_reviewed": false
+  }
+]

@@ -1,0 +1,2956 @@
+{
+ "_doc": "Hand-curated input of analysis/scripts/240_publication_ranking.py (26 Nov 2026). One entry per named candidate; 'score' says where its LR comes from (named217 = analysis/results/fusion/named_rank*.json slug; precursor = 217's PI scenario; fixed = LR given here; raw = family raw LRs of an own universe unit). Texts use only facts in the repo; controllable observations appear in 'description' only. Private screen leads are NOT in this file (see candidate_details.private.json, local only).",
+ "_input_changes": [
+  {
+   "n": 1,
+   "change": "Idiolect-variant family (227, LEADS V60) applied to universe units and to named candidates' own accounts (main score since change 10; the 23 Nov values are the no_idio / 23nov_main columns)",
+   "detail": "Main setting = the 23 Nov fusion without it (reproduced exactly). In the 'idio' column: universe units as in ranking_idio.json (from units.npz, per Q); new: the same family for named candidates' own member units (Back raw 4.83 -> x1.77, log10 +0.25; May raw 8.31 -> x2.46, +0.39; Dai and Grigg raw below 1 -> no change). Damped by Q, floored at 1 (raise-only). The fusion-lead pool is the union of ranking.json (top 1,000) and ranking_idio.json (top 300).",
+   "why": "LEADS V60 keeps the family as a sensitivity run because it shares register with the verifier (the main ranking stays unchanged); applying it to fusion units but not to named candidates would treat the two groups differently"
+  },
+  {
+   "n": 2,
+   "change": "One common denominator",
+   "detail": "S_universe (from units.npz on the box, per Q, with and without the idio family) + sum over named entries of (LR - 1) + unnamed precursor slot(s) x (LR_pre - 1), exactly 217's formula; posteriors of fusion leads are recomputed with it (215 and 227 used the universe alone, without the named and precursor terms)",
+   "why": "posteriors from 215, 217 and 227 used different denominators"
+  },
+  {
+   "n": 3,
+   "change": "King / Oksman / Bry listed as three entries",
+   "detail": "each at the joint LR of 217 (log10 0.56); two extra copies of (LR - 1) in the denominator",
+   "why": "the phrase and date items have the same probability under each individual hypothesis, so the per-person LR equals the joint LR"
+  },
+  {
+   "n": 4,
+   "change": "Self-claimants listed as six entries",
+   "detail": "Mollah, Wilson, Kua Maria, Guido, Khalid, Molt, each LR 0.1 (217 scored 'each')",
+   "why": "completeness of named claimants"
+  },
+  {
+   "n": 5,
+   "change": "Publicly speculated names not scored by 217 added",
+   "detail": "LR 1 unless a documented own account exists in the universe or a hard item of 217's kind applies (Aaron Swartz, died 2013: the 2014 conditional, LR 0.5): Kevin Hearn (215 person unit, log10 0.93) and David Schwartz (documented Usenet address, log10 0.18); LR 1: Michael Stokes, Vinnie Falco, John Marshall, Erik Westra, Michael Weber, Aaron Swartz, John Nash, Gavin Wood, 'Lachesis'. Units already in the universe add no excess to the denominator.",
+   "why": "the user requires every publicly speculated name; no new LR was invented"
+  },
+  {
+   "n": 6,
+   "change": "Group and institutional theories added",
+   "detail": "nine entries at LR 1, flagged unscored, nominal one-unit posterior",
+   "why": "completeness; the model has no unit for a group"
+  },
+  {
+   "n": 7,
+   "change": "Precursor slots made explicit",
+   "detail": "14 named precursor authors listed; the 20th slot of 217's NPRE is not assigned to an author in named_candidates.json and stays in the denominator only; since change 10 the 14 named precursor authors are no longer listed (they appear in meta.precursor_authors_removed) and all 15 unlisted slots enter only the denominator of the PI columns",
+   "why": "217 counted 15 unnamed slots without listing them"
+  },
+  {
+   "n": 8,
+   "change": "Status wording",
+   "detail": "statuses follow the LEADS obfuscation status table (21 Nov) in the spec vocabulary; older 'REJECTED (stylometry / code)' rows in LEADS section B are void and appear as OPEN",
+   "why": "obfuscation rule; no LR changes"
+  },
+  {
+   "n": 9,
+   "change": "Post-fusion findings reviewed, no LR changed",
+   "detail": "V59-V66, the Holistic report and the 24 Nov deep dive on two Slashdot accounts were checked item by item: V61's code view for the Slashdot lead it covers is inside the true-pair range (a controllable family that cannot lower) and its knowledge correction concerns a 24 Nov battery that never entered the fusion; V62 / V65 / V66 identify members of Satoshi's circle (not candidates); V63 / V64 are nulls; the withdrawn 18 Jan 2010 storm-day corroboration never entered the fusion",
+   "why": "the spec allows updates only where a later finding changes an uncontrollable item; none does"
+  },
+  {
+   "n": 10,
+   "change": "Own-analysis main setting (user instruction, 26 Nov: 'too much weight on precursor and opportunity; more weight to our own analysis')",
+   "detail": "Main score: PI = 0 (the precursor scenario is an external assumption, not a measurement; PI 0.05 / 0.2 / 0.5 kept as columns); the idiolect-variant family counts (column no_idio without it); the soft opportunity items, i.e. the 2014 death / custody conditional (Sassaman, Kleiman, Kaneko, Le Roux, Ulbricht, Aaron Swartz) and Dorsey's second-hand activity pairs, are LR 1 (column opp_full with the old factors); hard items kept: court finding 0.01, unsigned claim 0.1, Finney's race 0.1. Q 0.8 and W 0.5 unchanged. The 14 never-proposed precursor-slot authors are removed from the list (they had been listed only because of the precursor prior); the top 100 is refilled with universe units. Radar axes now show only the project's own channels (prose, idiolect, knowledge, timing, code, hard_trace); precursor and opportunity move to a per-entry 'context' field. The exact 23 Nov setting is kept as the column 23nov_main and still reproduces 217.",
+   "why": "the user asked to weight the project's own measurements over external assumptions; every number still comes from the existing 215 / 217 / 227 outputs"
+  },
+  {
+   "n": 12,
+   "change": "Honest prose channel (user instruction, 29 Nov: 'we want the most honest version live')",
+   "detail": "Prose family replaced: the f1/f0 verifier likelihood ratios (shown on 28 Nov to over-claim for strangers, average LR 1.37-4.3 where 1 is correct, with published top values at chance level) are replaced by a rank-calibrated text match (scripts 291-294: uniform text cleaning for every account, upgraded verifier + idiolect view, sum of inner rank-LR logs, rank table fitted on cross-genre same-person pairs). The idiolect-variant factor (227) is set to 1 because it is inside the new prose value. Named candidates' own pre-Nov-2008 texts were added to the comparison pool with the same scorers. Habit markers, knowledge, timing, clock, address, alibi, code and activity families unchanged. The previous version is kept locally.",
+   "why": "the old prose numbers were not calibrated; the new ones are calibrated by construction against strangers and checked on held-out same-person pairs"
+  },
+  {
+   "n": 13,
+   "change": "Prose channel extended to every account with enough text (user instruction, 29 Nov: 'we want all acccoutns that we have ranked properly. absolutely everyone')",
+   "detail": "The same rank-calibrated text match now covers 1,247,682 accounts instead of 311,455 (Usenet by-name accounts, mail authors and Stack Overflow users added; 936,227 accounts scored for the first time). Two pre-registered corrections, applied identically to everyone: a floor on the stranger density (removed 106 artefact scores from encoded or non-English text; every previously scored account keeps its exact value) and a rank table refitted at the larger pool size on the verified same-person pairs (cross-fitted slope 1.14 [1.07, 1.23], all bins pass, strangers average LR 1). Other families unchanged. The previous version is kept locally.",
+   "why": "rank-everyone rule: no account with usable text may be left out of a channel that can measure it"
+  },
+  {
+   "n": 14,
+   "change": "Input fixes from the top-20 deep dive, duplicate merge, and a full rating for every named candidate (user instructions, 30 Nov-1 Dec: 'yes fix everything'; 'They should also all be properly rated for each dimension')",
+   "detail": "Applied identically to every account: person accounts get their own prose rows; remailer, gateway and mailing-list footers and addresses are blanked before the knowledge counters run; the P2P and time-stamping counters no longer fire on network-workgroup or chat wording; a Usenet account and a mail account with the same messages are merged (pooled gateway addresses with more than 3 members are not). Named candidates are scored from their own public writing and code with the same scorers and calibration as every account; each dimension is either measured or shows why it cannot be (no public data, non-English text, code language not covered, group entry). Six named entries switch from a fixed LR 1 to this score. The merge reduces the universe from 7,637,313 to 7,380,315 identities. Chance that the author is none of the ranked accounts: 48.05 % (was 48.02 %). The previous version is kept locally.",
+   "why": "false knowledge points from list footers and duplicated accounts distorted the ranking; named candidates were rated on fewer dimensions than ordinary accounts, against the rank-everyone rule"
+  }
+ ],
+ "meta": {
+  "channels": [
+   {
+    "id": "prose",
+    "label": "Writing match (rank-calibrated) and habit markers",
+    "controllable": true,
+    "description": "Since 29 Nov 2026: text of every account is cleaned the same way (quotes, forwarded mail, signatures, pasted machine output and code removed), then compared with Satoshi's cleaned text by the upgraded verifier plus the idiolect-variant view. Only the RANK of an account in that comparison is used: the likelihood ratio for a rank is the share of known same-person pairs across genres that land at that rank, divided by the share a stranger would get by chance (cross-fitted on 32 verified pairs; stranger mean 1 by construction). Habit-marker tails enter as before (max of the two). Enters as max(1, (1-Q) LR + Q) with Q = 0.8. Checks on held-out pairs: slightly under-claims (calibration slope 1.14), passes with disguised text; every calibration bin passes after the pre-registered refit; it is still a controllable channel, so treat it as weak on its own."
+   },
+   {
+    "id": "idiolect_variants",
+    "label": "Idiolect-variant habits",
+    "controllable": true,
+    "description": "Since 29 Nov 2026 counted inside the prose channel (it is one of the two views of the rank-calibrated writing match); no longer a separate factor, so it is not counted twice. Before: low-awareness word-formation variants (224 / 227) damped by Q."
+   },
+   {
+    "id": "timing",
+    "label": "Timing and activity",
+    "controllable": true,
+    "description": "Co-activity with Satoshi, absence in miner outages, silence brackets; calibrated on same-name pairs across venues; damped by Q."
+   },
+   {
+    "id": "clock",
+    "label": "Clock pattern",
+    "controllable": true,
+    "description": "Machine-clock and offset patterns (the white paper's -0700 / -0600, a UK-DST clock); damped by Q."
+   },
+   {
+    "id": "code_robust",
+    "label": "Robust code comparison",
+    "controllable": true,
+    "description": "Identifier- and layout-blind code view (150) plus a scan for Satoshi's private toolkit. The view ignores layout and names, but the model still damps it like prose (217); toolkit presence would be hard evidence, absence is neutral."
+   },
+   {
+    "id": "knowledge",
+    "label": "Domain knowledge",
+    "controllable": false,
+    "description": "Topic counters and design-source batteries in pre-2009 text, and documented authorship of related software; presence cannot be faked upward; enters as max(1, (1-W) + W LR) with W = 0.5."
+   },
+   {
+    "id": "precursor",
+    "label": "Published precursor design",
+    "controllable": false,
+    "description": "Judgement scenario: the inventor had published a precursor design with probability PI (0 in the main score; 0.05, 0.2 and 0.5 in the sensitivity columns), split over 20 author slots; raw LR PI M / 20, damped by W."
+   },
+   {
+    "id": "address",
+    "label": "Posting host in Satoshi's Covad pool",
+    "controllable": false,
+    "description": "Physical trace: a posting host in the Covad Los Angeles pool that served Satoshi's node on 10 Jan 2009; presence-only, because not having one is a choice."
+   },
+   {
+    "id": "alibi",
+    "label": "Physical alibi",
+    "controllable": false,
+    "description": "Documented, dated presence elsewhere during a Satoshi action; two-sided (Finney's race, 0.1, sole operator)."
+   },
+   {
+    "id": "hard_item",
+    "label": "Hard two-sided items",
+    "controllable": false,
+    "description": "Court finding (0.01), public claim without a signature (0.1), death or custody before the 7 Mar 2014 post (0.5, conditional on its authenticity), second-hand activity pairs (0.3), a dated filing coincidence (3)."
+   },
+   {
+    "id": "name_prior",
+    "label": "Real-name prior",
+    "controllable": false,
+    "description": "Judgement scenario: the inventor used his real legal name with probability EPS = 1e-5, shared over NNAME = 3 namesakes."
+   }
+  ],
+  "nulls": [
+   {
+    "test": "Private-toolkit search in public source",
+    "scope": "Debian code search; 863k GitHub and Stack repositories; Stack Overflow; 6M lines of Usenet code 1995-2008; magazine discs; 18,388 projects in clone windows; the six named candidates' code",
+    "result": "NULL: the toolkit appears in no non-Bitcoin code"
+   },
+   {
+    "test": "Whole-program naming-dialect screen (V15)",
+    "scope": "10,826 early GitHub and SourceForge Windows C++ projects of 300+ lines",
+    "result": "NULL: 7 of 7 naming points only in two Bitcoin derivatives"
+   },
+   {
+    "test": "Binary and disc scan",
+    "scope": "1,300+ cover and shareware discs; game-industry code and lists",
+    "result": "NULL"
+   },
+   {
+    "test": "Prose stylometry, population scale",
+    "scope": "about 100,000 authors with 3,000+ words (Usenet, lists, Slashdot, Reddit, HN, forums)",
+    "result": "NULL: nobody above the calibrated threshold"
+   },
+   {
+    "test": "Rare-5-gram screen",
+    "scope": "about 3.8 M identities, 6.2 billion words",
+    "result": "NULL"
+   },
+   {
+    "test": "On-chain ledger 2009-12 (V62)",
+    "scope": "full chain to height 216,000; 10.96 M transactions; common-input clustering",
+    "result": "NULL: 14 spends, all to correspondents, the faucet or one 2010 buyer; no foreign coin ever enters his wallet"
+   },
+   {
+    "test": "Pre-release client fingerprint (V66)",
+    "scope": "transactions using client mechanics before their public release",
+    "result": "NULL: no new Satoshi coins (re-identifies Malmi and New Liberty Standard)"
+   },
+   {
+    "test": "Problem echo (V63)",
+    "scope": "160 first uses of library features in his SVN commits vs Stack Overflow 2008-14, held lists, wx forum; windows 7 / 21 / 60 days",
+    "result": "NULL: 2 / 11 / 28 accounts vs 4.3 / 13.1 / 38.5 expected (p 0.88 / 0.64 / 0.68)"
+   },
+   {
+    "test": "Pre-release library co-usage (V63)",
+    "scope": "v0.1's 294 library identifiers in lists and the wx forum, 2006 - Oct 2008; 2,267 authors",
+    "result": "NULL: nobody combines Berkeley DB with OpenSSL or wxWidgets"
+   },
+   {
+    "test": "Pre-announcement mentions (V63)",
+    "scope": "whole text store, raw Reddit 2005-08, raw HN 2006-08, raw Stack Overflow Jul-Oct 2008",
+    "result": "NULL: only Satoshi's own announcement of 31 Oct 2008"
+   },
+   {
+    "test": "Miner outages vs power and storm records (V64)",
+    "scope": "37 outages vs NOAA Storm Events, DOE OE-417, European gust days; 20 placebo miners",
+    "result": "NULL: best family-wise p 0.048, mid-placebo; the earlier 18 Jan 2010 storm-day corroboration withdrawn"
+   },
+   {
+    "test": "Miner pauses vs ISP outage reports (V63)",
+    "scope": "18 connection pauses vs 880 outages-list messages Jan 2009 - Apr 2010",
+    "result": "NULL"
+   },
+   {
+    "test": "List headers for his Covad pool (V63)",
+    "scope": "Received / X-IP headers of every held list corpus",
+    "result": "NULL: 0 messages"
+   },
+   {
+    "test": "Build-path strings (V63)",
+    "scope": "v0.1 makefile paths in held lists and forums",
+    "result": "NULL"
+   },
+   {
+    "test": "Forum signature search for the 2010 counterparty (V65)",
+    "scope": "335 of 686 archived 2010-11 topic pages; 114 signature addresses of 102 posters",
+    "result": "NULL: the address is in none"
+   },
+   {
+    "test": "Signature from a Satoshi key by any claimant",
+    "scope": "all self-claimants 2016-24 and Craig Wright",
+    "result": "NULL: none ever produced"
+   },
+   {
+    "test": "Patents 2004-08 and precursor topic search",
+    "scope": "patent text and topic search for uncited precursors",
+    "result": "NULL"
+   }
+  ],
+  "disclaimer": "This ranking reports the output of a probabilistic model applied to public data under stated assumptions. A position in this list is not an accusation and is not evidence that anyone is Satoshi Nakamoto. No candidate's posterior exceeds a few per cent, and the model assigns the largest share of probability to people outside the list.",
+  "sensitivity_table_reported": [
+   {
+    "setting": "PI 0 (no precursor assumption)",
+    "leading_order": "Back 2.14 (rank 79 of 7.6 M), Dorian 1.41, Dillinger 1.32, McCaleb 0.93, May 0.88, Zimmermann 0.79, Szabo 0.68, Le Roux 0.67, Cohen 0.65 ... Finney 0.11, Dai 0.10, Chaum 0",
+    "p_none": 0.484,
+    "best_posterior": 8.7e-06
+   },
+   {
+    "setting": "PI 0.05",
+    "leading_order": "Back 4.32, Dai 4.08, Szabo 4.04, Chaum 3.98, Finney 3.73, Dorian 1.41",
+    "p_none": 0.478,
+    "best_posterior": 0.0013
+   },
+   {
+    "setting": "PI 0.2 (main)",
+    "leading_order": "Back 4.92, Dai 4.68, Szabo 4.64, Chaum 4.58, Finney 4.34",
+    "p_none": 0.46,
+    "best_posterior": 0.005
+   },
+   {
+    "setting": "PI 0.5",
+    "leading_order": "Back 5.32, Dai 5.08, Szabo 5.04, Chaum 4.98, Finney 4.74",
+    "p_none": 0.429,
+    "best_posterior": 0.0117
+   },
+   {
+    "setting": "EPS 1e-6 / 1e-4",
+    "leading_order": "Dorian 0.41 (14th) / 2.41 (6th); others unchanged",
+    "p_none": null,
+    "best_posterior": null
+   },
+   {
+    "setting": "Q 0.5 (less disguise)",
+    "leading_order": "Back 5.18, Dai 4.80, Szabo 4.71, Finney 4.69, Chaum 4.58, Dillinger 1.70",
+    "p_none": 0.447,
+    "best_posterior": 0.0089
+   },
+   {
+    "setting": "Q 0.95 (more disguise)",
+    "leading_order": "Back 4.70, Dai 4.61, Szabo 4.60, Chaum 4.58, Finney 3.92",
+    "p_none": 0.467,
+    "best_posterior": 0.003
+   },
+   {
+    "setting": "PI 0, Q 0.5",
+    "leading_order": "Back 2.40, Dillinger 1.70, Dorian 1.41, Zimmermann 1.05, McCaleb 0.93",
+    "p_none": 0.472,
+    "best_posterior": 1.5e-05
+   }
+  ],
+  "codename_policy": "People publicly proposed as Satoshi before this work are named with the proposer and year; authors of precursor designs are named and marked 'never publicly proposed; listed only because of the precursor prior'. Every account or person that entered through the project's own screens is codenamed L-### (sha256 of a local salt and the private id, mod 900 + 100, collisions probed in hash order), described only by venue, period, evidence type and scores: no handle, real name, URL, employer or searchable quote."
+ },
+ "precursor_authors_removed": [
+  {
+   "id": "stuart-haber",
+   "name": "Stuart Haber",
+   "work": "time-stamping of digital documents (Haber & Stornetta 1991, 1997; Bayer, Haber & Stornetta 1993)",
+   "cited_in_white_paper": true
+  },
+  {
+   "id": "w-scott-stornetta",
+   "name": "W. Scott Stornetta",
+   "work": "time-stamping of digital documents (Haber & Stornetta 1991, 1997; Bayer, Haber & Stornetta 1993)",
+   "cited_in_white_paper": true
+  },
+  {
+   "id": "dave-bayer",
+   "name": "Dave Bayer",
+   "work": "improved time-stamping with Merkle trees (Bayer, Haber & Stornetta 1993)",
+   "cited_in_white_paper": true
+  },
+  {
+   "id": "henri-massias",
+   "name": "Henri Massias",
+   "work": "time-stamping with minimal trust (Massias, Serret-Avila & Quisquater 1999)",
+   "cited_in_white_paper": true
+  },
+  {
+   "id": "xavier-serret-avila",
+   "name": "Xavier Serret-Avila",
+   "work": "time-stamping with minimal trust (Massias, Serret-Avila & Quisquater 1999)",
+   "cited_in_white_paper": true
+  },
+  {
+   "id": "jean-jacques-quisquater",
+   "name": "Jean-Jacques Quisquater",
+   "work": "time-stamping with minimal trust (Massias, Serret-Avila & Quisquater 1999)",
+   "cited_in_white_paper": true
+  },
+  {
+   "id": "ralph-merkle",
+   "name": "Ralph Merkle",
+   "work": "hash trees (Merkle 1980)",
+   "cited_in_white_paper": true
+  },
+  {
+   "id": "ron-rivest",
+   "name": "Ron Rivest",
+   "work": "PayWord and MicroMint micropayments (Rivest & Shamir 1996)",
+   "cited_in_white_paper": false
+  },
+  {
+   "id": "adi-shamir",
+   "name": "Adi Shamir",
+   "work": "PayWord and MicroMint micropayments (Rivest & Shamir 1996)",
+   "cited_in_white_paper": false
+  },
+  {
+   "id": "cynthia-dwork",
+   "name": "Cynthia Dwork",
+   "work": "pricing via processing (Dwork & Naor 1992)",
+   "cited_in_white_paper": false
+  },
+  {
+   "id": "moni-naor",
+   "name": "Moni Naor",
+   "work": "pricing via processing (Dwork & Naor 1992)",
+   "cited_in_white_paper": false
+  },
+  {
+   "id": "markus-jakobsson",
+   "name": "Markus Jakobsson",
+   "work": "proofs of work (Jakobsson & Juels 1999)",
+   "cited_in_white_paper": false
+  },
+  {
+   "id": "ari-juels",
+   "name": "Ari Juels",
+   "work": "proofs of work (Jakobsson & Juels 1999)",
+   "cited_in_white_paper": false
+  },
+  {
+   "id": "stefan-brands",
+   "name": "Stefan Brands",
+   "work": "offline e-cash (Brands 1993)",
+   "cited_in_white_paper": false
+  }
+ ],
+ "candidates": {
+  "adam-back": {
+   "display_name": "Adam Back",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "adam_back",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Inventor of hashcash (1997), cited in the white paper; Satoshi's first known correspondent (Aug 2008)",
+   "proposed_by": [
+    {
+     "who": "John McAfee",
+     "year": 2018,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md (via Wikipedia)"
+    },
+    {
+     "who": "Barely Sociable (YouTube); Charles Hoskinson",
+     "year": 2020,
+     "source": "research/literature_review.md, study 16"
+    },
+    {
+     "who": "John Carreyrou and Dylan Freedman, The New York Times",
+     "year": 2026,
+     "source": "NYT, 8 Apr 2026 (via secondary sources); reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "No hard item for or against. In the main score his lead rests on proof-of-work topics in his own pre-2009 text and a small damped writing match; the precursor assumption counts only in the PI columns. His correspondence with Satoshi is neutral (a ruse is possible).",
+   "summary": "In the own-analysis main setting (no precursor assumption, idiolect family counted) Back is the best-supported named candidate, at log10 about 2.4: proof-of-work topics in his own pre-2009 list and Usenet posts (knowledge 62.5 after W), a small damped writing match (rank-calibrated, idiolect included). Under the 23 Nov setting (PI 0.2) his lead of 0.50 % was almost entirely the precursor term for hashcash. His hashcash 1.22 code carries none of Satoshi's toolkit and sits mid-population on the robust code view. The NYT case of April 2026 rests on spelling, spacing, hyphenation and timing, which the model treats as controllable; the full Received headers of the Aug 2008 e-mails have not been released.",
+   "for": [
+    "Author of hashcash (1997), the proof-of-work scheme the white paper cites (precursor slot; counts only in the PI sensitivity columns).",
+    "Proof-of-work and digital-cash topics in his own pre-2009 list and Usenet text (knowledge LR 62.5 at PI 0, damped by W).",
+    "Idiolect-variant family (sensitivity column only): one of his list accounts sits in a strong cohort bin (raw LR 4.8, 1.77 after damping); LEADS V60 traces his unmasked place to double-spend vocabulary, i.e. topic.",
+    "2011 hashcash 1.23 tarball: C on Ubuntu with an accepted MinGW Windows patch during Satoshi's window (capability, not identity)."
+   ],
+   "against": [
+    "No hard evidence against him is known (no alibi, court finding or dated artefact)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the NYT funnel of spelling, two-space sentences and 67 of 325 shared hyphenation errors; its filters were chosen after the suspect (circular).",
+    "Description only, not evidence (controllable under the obfuscation rule): his denials and his 2026 statement 'it's really not me'.",
+    "Description only, not evidence (controllable under the obfuscation rule): his silence on the Cryptography list from late 2008 to 2011."
+   ],
+   "tests": [
+    {
+     "name": "Toolkit scan (218): Satoshi-only items (CRITICAL_BLOCK, loop / BEGIN / END, PAIRTYPE, IMPLEMENT_SERIALIZE, CDataStream / CAutoFile, strprintf, ...)",
+     "result": "hashcash 1.22 (2006, 4.5k own lines of C): none of the toolkit items",
+     "calibration": "Bitcoin v0.1.0 carries 12 of 12 (positive control); absence is neutral because Satoshi could have written fresh code",
+     "verdict": "neutral"
+    },
+    {
+     "name": "Identifier- and layout-blind code view (150) against Bitcoin v0.1",
+     "result": "rank 3,002 of 8,668 early GitHub programs (2,525 without library names)",
+     "calibration": "held-out author's other program ranks 1st in 11.8 %, top 1 % in 33.8 %, median 469 of 8,668; three unrelated Windows C++ controls rank 5-44",
+     "verdict": "neutral (inside the range of true pairs and of strangers)"
+    },
+    {
+     "name": "Writing verifier v6 (own e-mail corpus -> Usenet + lists)",
+     "result": "score 1.05, raw LR 6.95 (2.19 after the disguise mixture)",
+     "calibration": "verifier ranks inside the crypto-list pool fall within 36-637 of 750 for this group (LEADS status table); the pool finds natural writers first in 95 % of cases; not calibrated for disguise",
+     "verdict": "weak for"
+    },
+    {
+     "name": "Header test of the Aug 2008 exchange (COPA exhibit AB1)",
+     "result": "Satoshi's first mail 17:30:39 UTC on 20 Aug 2008; Back's witness statement quotes 19:38, consistent with UTC+2 display plus relay delay",
+     "calibration": "dated artefact; full Received headers withheld",
+     "verdict": "not tested (data withheld)"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "1997-03-28",
+     "event": "hashcash announced"
+    },
+    {
+     "date": "2008-08-20",
+     "event": "Satoshi's first known e-mail, to Back, about the hashcash citation"
+    },
+    {
+     "date": "2008-08-21",
+     "event": "Back replies, pointing to b-money"
+    },
+    {
+     "date": "2026-04-08",
+     "event": "New York Times names him; he denies it"
+    }
+   ]
+  },
+  "wei-dai": {
+   "display_name": "Wei Dai",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "wei_dai",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Author of b-money (1998), cited in the white paper, and of the Crypto++ library",
+   "proposed_by": [
+    {
+     "who": "perennial list entry; Aston University stylometry pool (Jack Grieve)",
+     "year": 2014,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    },
+    {
+     "who": "Michael Chon, Towards Data Science (final four)",
+     "year": 2017,
+     "source": "research/literature_review.md, study 13"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "No hard item for or against; the Crypto++ release coincidence of 9 Aug 2010 cuts both ways.",
+   "summary": "Without the precursor assumption Dai's own-data score is small: a genre-level code factor (Crypto++ 5.5.2 ranks 96th of 8,668 on the robust code view, but three unrelated Windows C++ projects rank higher, so raw LR 2, 1.2 after damping) and a negligible prose factor, log10 about 0.10. At PI 0.2 (23 Nov) the b-money precursor term put him second. His e-mails with Satoshi (Aug 2008, Jan 2009) are neutral, and his 106 Crypto++ commits from Nov 2008 to Apr 2011 never collide impossibly with a Satoshi action.",
+   "for": [
+    "Author of b-money (1998), cited in the white paper (precursor slot; counts only in the PI sensitivity columns).",
+    "Crypto++ code inside Bitcoin from v0.3.6; Crypto++ 5.5.2 ranks 96 / 144 of 8,668 on the robust code view (genre-level, raw LR 2).",
+    "9 Aug 2010: Crypto++ 5.6.1 uploaded 21:33 UTC, about 1.6 h after Satoshi's Crypto++ SHA-256 workaround (the fix had been public since 29 Jun 2010; LR 1)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): Satoshi's draft misdated b-money as 2006 and asked Dai for the year.",
+    "Description only, not evidence (controllable under the obfuscation rule): his public statements and denials."
+   ],
+   "tests": [
+    {
+     "name": "Toolkit scan (218): Satoshi-only items (CRITICAL_BLOCK, loop / BEGIN / END, PAIRTYPE, IMPLEMENT_SERIALIZE, CDataStream / CAutoFile, strprintf, ...)",
+     "result": "Crypto++ 5.5.2 (2007, 66k lines of C++): none of the toolkit items",
+     "calibration": "Bitcoin v0.1.0 carries 12 of 12 (positive control); absence is neutral because Satoshi could have written fresh code",
+     "verdict": "neutral"
+    },
+    {
+     "name": "Identifier- and layout-blind code view (150) against Bitcoin v0.1",
+     "result": "rank 96 of 8,668 early GitHub programs (144 without library names)",
+     "calibration": "held-out author's other program ranks 1st in 11.8 %, top 1 % in 33.8 %, median 469 of 8,668; three unrelated Windows C++ controls rank 5-44",
+     "verdict": "neutral (inside the range of true pairs and of strangers)"
+    },
+    {
+     "name": "Commit-collision test (Crypto++ history Nov 2008 - Apr 2011)",
+     "result": "106 commits; no impossible collision with a Satoshi action; closest gap 4.3 minutes",
+     "calibration": "physical test: a collision inside a Satoshi action would be an alibi",
+     "verdict": "null"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "1998",
+     "event": "b-money published"
+    },
+    {
+     "date": "2008-08-22",
+     "event": "Satoshi e-mails him about the b-money citation"
+    },
+    {
+     "date": "2010-08-09",
+     "event": "Crypto++ 5.6.1 upload, the same day as Satoshi's Crypto++ workaround"
+    }
+   ]
+  },
+  "nick-szabo": {
+   "display_name": "Nick Szabo",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "nick_szabo",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Designer of bit gold (1998 / 2005) and of smart contracts",
+   "proposed_by": [
+    {
+     "who": "Skye Grey, LikeInAMirror blog",
+     "year": 2013,
+     "source": "research/literature_review.md, study 7"
+    },
+    {
+     "who": "Aston University 'Project Bitcoin' (Jack Grieve and students)",
+     "year": 2014,
+     "source": "research/literature_review.md, study 11"
+    },
+    {
+     "who": "Bitcoin Institute reanalysis of van Dorst's corpus",
+     "year": 2026,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "No hard item for or against; no public code and no documented contact with Satoshi.",
+   "summary": "Without the precursor assumption Szabo's own-data score is digital-cash topics in his Usenet text and a small damped prose factor (log10 about 0.68). At PI 0.2 (23 Nov) the bit-gold precursor term put him third. The stylometric cases that named him are closed line-ups; the Aston supervisor said that without Szabo in the list no match would have been claimed, and the 2026 open-set reanalysis found 594 unnamed authors closer.",
+   "for": [
+    "Designer of bit gold (precursor slot; counts only in the PI sensitivity columns).",
+    "Digital-cash topics in his own pre-2009 Usenet text (knowledge, damped).",
+    "Writing verifier: raw LR 1.71 (1.14 after damping)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the 2013-14 rare-phrase and stylometry studies; his bit-gold post's later re-dating to Dec 2008 (a description of a web page, not of authorship)."
+   ],
+   "tests": [
+    {
+     "name": "Writing verifier v6 (forum account -> Usenet + lists)",
+     "result": "score -2.51, raw LR 1.71",
+     "calibration": "verifier ranks inside the crypto-list pool fall within 36-637 of 750 for this group (LEADS status table); the pool finds natural writers first in 95 % of cases; not calibrated for disguise",
+     "verdict": "neutral"
+    },
+    {
+     "name": "Robust code comparison",
+     "result": "not tested (no public pre-2009 code)",
+     "calibration": "-",
+     "verdict": "not tested"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "1998",
+     "event": "bit gold designed"
+    },
+    {
+     "date": "2005-12",
+     "event": "bit gold blog post"
+    },
+    {
+     "date": "2013-12-01",
+     "event": "Skye Grey's blog names him"
+    },
+    {
+     "date": "2014-04-16",
+     "event": "Aston University press release"
+    }
+   ]
+  },
+  "david-chaum": {
+   "display_name": "David Chaum",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "david_chaum",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Inventor of blind-signature ecash (1982-83) and founder of DigiCash",
+   "proposed_by": [
+    {
+     "who": "CoinMarketCap, 'Satoshi Files'",
+     "year": 2023,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "A small damped writing match from his own papers; the precursor assumption counts only in the PI columns; no hard item.",
+   "summary": "Chaum stays in the list because he was publicly proposed (CoinMarketCap 2023). Since 1 Dec 2026 his own papers are scored with the same writing scorer as every account (a small damped factor); at PI 0.2 (23 Nov) the ecash precursor term alone gave him log10 4.58. The proposing article itself calls the evidence circumstantial.",
+   "for": [
+    "Inventor of ecash (precursor slot; counts only in the PI sensitivity columns)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the profile arguments of the 2023 article."
+   ],
+   "tests": [
+    {
+     "name": "Data channels",
+     "result": "no account of his is linked in the universe; no code compared",
+     "calibration": "-",
+     "verdict": "not tested"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "1982",
+     "event": "blind signatures (ecash) proposed"
+    },
+    {
+     "date": "2023",
+     "event": "CoinMarketCap 'Satoshi Files' entry"
+    }
+   ]
+  },
+  "hal-finney": {
+   "display_name": "Hal Finney",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "hal_finney",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "RPOW author (2004), PGP developer, recipient of the first Bitcoin transaction",
+   "proposed_by": [
+    {
+     "who": "Juola & Associates for Forbes (Andy Greenberg)",
+     "year": 2014,
+     "source": "research/literature_review.md, study 10"
+    },
+    {
+     "who": "Finding Satoshi documentary (with Len Sassaman)",
+     "year": 2026,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    },
+    {
+     "who": "Benjamin Wallace, The Mysterious Mr. Nakamoto (leaning: involved, likely in a group)",
+     "year": 2025,
+     "source": "research/literature_review.md, study 32"
+    }
+   ],
+   "status": "REJECTED_CONDITIONAL",
+   "status_reason": "Rejected only as the sole operator: on 18 Apr 2009 he ran a timed 10-mile race while Satoshi sent coins by hand and e-mailed Hearn; v0.1 had no RPC. A helper or co-creator role is not excluded.",
+   "summary": "Finney carries the strongest named-candidate prose factor (raw 24.5, 5.7 after damping), knowledge items in his own list text, and the hardest alibi in the field, which the model counts as LR 0.1 because it holds only if he ran Satoshi alone; in the own-analysis main setting he is at log10 about 0.11. At PI 0.2 (23 Nov) the RPOW precursor term put him fifth. His 2005 Windows RPOW client was built with MinGW GCC and OpenSSL, the toolchain family of the v0.1 binary; his own code is C, carries none of the toolkit and ranks mid-population on the robust code view.",
+   "for": [
+    "Author of RPOW (precursor slot; counts only in the PI sensitivity columns).",
+    "Writing verifier, own e-mail corpus against Usenet + lists: raw LR 24.5 (5.69 after damping).",
+    "Windows RPOW client built with MinGW GCC + OpenSSL (capability).",
+    "Documented two-party contact with Satoshi in Jan 2009 (neutral in the model)."
+   ],
+   "against": [
+    "18 Apr 2009: Santa Barbara Chardonnay 10-Miler, start 08:00 PDT, bib 591, finish 1:17:40; a Satoshi coin send fell between blocks 11,407 (08:28 PDT) and 11,408 (08:55 PDT) and Satoshi e-mailed at 09:16 PDT (LR 0.1, valid only for a sole operator)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): Alyssa Blackburn's activity profile and Will Price's testimony in Finding Satoshi; code-layout differences noted by Lopp (tabs, snake_case)."
+   ],
+   "tests": [
+    {
+     "name": "Toolkit scan (218): Satoshi-only items (CRITICAL_BLOCK, loop / BEGIN / END, PAIRTYPE, IMPLEMENT_SERIALIZE, CDataStream / CAutoFile, strprintf, ...)",
+     "result": "RPOW 1.2.0 (2004-05, 11.9k lines of C): none of the toolkit items",
+     "calibration": "Bitcoin v0.1.0 carries 12 of 12 (positive control); absence is neutral because Satoshi could have written fresh code",
+     "verdict": "neutral"
+    },
+    {
+     "name": "Identifier- and layout-blind code view (150) against Bitcoin v0.1",
+     "result": "rank 3,192 of 8,668 early GitHub programs (4,164 without library names)",
+     "calibration": "held-out author's other program ranks 1st in 11.8 %, top 1 % in 33.8 %, median 469 of 8,668; three unrelated Windows C++ controls rank 5-44",
+     "verdict": "neutral (inside the range of true pairs and of strangers)"
+    },
+    {
+     "name": "Physical alibi (06 rubric)",
+     "result": "timed race during a hand-made Satoshi transaction",
+     "calibration": "documented results and block times; LR 0.1 as sole operator",
+     "verdict": "against (sole operator)"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2004",
+     "event": "RPOW released"
+    },
+    {
+     "date": "2009-01-12",
+     "event": "receives 10 BTC in block 170"
+    },
+    {
+     "date": "2009-04-18",
+     "event": "10-mile race during Satoshi activity"
+    },
+    {
+     "date": "2014-08-28",
+     "event": "died"
+    }
+   ]
+  },
+  "dorian-nakamoto": {
+   "display_name": "Dorian Nakamoto",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "dorian_nakamoto",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Engineer whose legal birth name is Satoshi Nakamoto (Temple City, California)",
+   "proposed_by": [
+    {
+     "who": "Leah McGrath Goodman, Newsweek",
+     "year": 2014,
+     "source": "research/literature_review.md, study 8"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "His whole score is the real-name item at EPS 1e-5; nothing else for or against.",
+   "summary": "Dorian Nakamoto's score is the assumed probability that the inventor used his real legal name (EPS), shared over a few plausible namesakes. It moves from log10 0.41 to 2.41 as EPS moves a factor of ten either way. Temple City lies in the metro area of Satoshi's only known non-Tor IP trace, but that trace is a weak identifier and the model does not use it for him. His case is the precedent for the privacy rule of this publication.",
+   "for": [
+    "Legal birth name Satoshi Nakamoto (EPS scenario)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the ambiguous 2014 doorstep quote, his denial, and the 7 Mar 2014 'I am not Dorian Nakamoto' post (authenticity disputed)."
+   ],
+   "tests": [
+    {
+     "name": "Juola stylometry for Forbes (third party)",
+     "result": "'fairly confidently' not him",
+     "calibration": "closed set, small sample; description only",
+     "verdict": "not used"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2014-03",
+     "event": "Newsweek cover story"
+    },
+    {
+     "date": "2014-03-07",
+     "event": "'I am not Dorian Nakamoto' post on Satoshi's P2P Foundation account"
+    }
+   ]
+  },
+  "ray-dillinger": {
+   "display_name": "Ray Dillinger",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "ray_dillinger",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Reviewed the pre-release Bitcoin block-chain code in Nov 2008",
+   "proposed_by": [
+    {
+     "who": "Jan Carnogursky, ULC Legal (Burrows' Delta funnel)",
+     "year": 2026,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Small damped writing and knowledge factors; no hard item.",
+   "summary": "Dillinger's score is a small damped writing match from the rank-calibrated text comparison of his e-mail corpus, plus a small P2P knowledge item. (The older verifier's raw LR 79.8 was replaced by the calibrated rank table.) In his own words he did a code review and security audit of the block-chain portion in Nov 2008, a dated two-party contact. Under the disguise assumption a stylistic score can add weight but never decide.",
+   "for": [
+    "Writing verifier, own e-mail corpus -> Usenet + lists: score 2.93, raw LR 79.8 (16.8 after damping).",
+    "Nov 2008 pre-release code review (dated contact; neutral in the model)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the ULC Legal Delta of 0.77 (best forum-baseline match among 29 finalists)."
+   ],
+   "tests": [
+    {
+     "name": "Writing verifier v6 (four views)",
+     "result": "raw LR 1.33-79.8; strongest: own e-mail corpus -> Usenet + lists",
+     "calibration": "true-pair density vs pool density (156); not calibrated for disguise",
+     "verdict": "for (weak)"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2008-11",
+     "event": "code review of the pre-release block-chain code"
+    },
+    {
+     "date": "2026-03-24",
+     "event": "ULC Legal report"
+    }
+   ]
+  },
+  "jed-mccaleb": {
+   "display_name": "Jed McCaleb",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "jed_mccaleb",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Author of eDonkey2000 / Overnet; founded Mt. Gox (2010)",
+   "proposed_by": [
+    {
+     "who": "Vice",
+     "year": 2013,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    },
+    {
+     "who": "Aston University stylometry pool",
+     "year": 2014,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Knowledge judgement only; no hard item.",
+   "summary": "McCaleb's score is a judgement item: the share of plausible programmers who wrote a large Windows P2P network (eDonkey2000 / Overnet) is taken as 1 in 1,000, damped by W. Satoshi answered his RPC questions in-thread on 23-24 Jul 2010, which the model treats as neutral.",
+   "for": [
+    "Author of eDonkey2000 / Overnet (2000-05), Windows P2P (judgement, raw LR 15.8, 8.4 after W)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his account of finding Bitcoin via Slashdot in Jul 2010."
+   ],
+   "tests": [
+    {
+     "name": "Robust code comparison",
+     "result": "not tested (eDonkey source not in the comparison set)",
+     "calibration": "-",
+     "verdict": "not tested"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2000-09",
+     "event": "eDonkey2000 clients"
+    },
+    {
+     "date": "2010-07-23",
+     "event": "Satoshi answers his RPC questions"
+    }
+   ]
+  },
+  "tim-may": {
+   "display_name": "Tim May",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "tim_may",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Cypherpunks co-founder; digital-cash writer",
+   "proposed_by": [
+    {
+     "who": "Michael Chon, Towards Data Science stylometry (final four)",
+     "year": 2017,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Knowledge in his own list and Usenet text plus a damped idiolect factor; no hard item.",
+   "summary": "May's score comes from digital-cash and time-stamping topics in his own pre-2009 text (knowledge raw 14.1, 7.5 after W). In the idiolect-variant sensitivity column one of his list accounts sits in a strong bin (raw 8.3, 2.5 after damping; input change 1). He died in 2018, after the 2014 post, so no conditional applies.",
+   "for": [
+    "Digital-cash topics in his own pre-2009 Usenet text (knowledge).",
+    "Idiolect-variant family on one list account (raw LR 8.3, 2.46 after damping; sensitivity column only)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): Chon's 2017 similarity result; his place on the V59 hand-screen shortlist (7.80, uncalibrated)."
+   ],
+   "tests": [
+    {
+     "name": "Idiolect-variant screen (224 / 227)",
+     "result": "best cohort bin for one list account",
+     "calibration": "cross-site same-handle pairs: top-1 4.6-5.8 %",
+     "verdict": "weak for"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2017-12-26",
+     "event": "Chon's stylometry post"
+    }
+   ]
+  },
+  "phil-zimmermann": {
+   "display_name": "Phil Zimmermann",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "phil_zimmermann",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Creator of PGP (1991) and ZRTP",
+   "proposed_by": [
+    {
+     "who": "candidate listicles (never seriously proposed in his own right)",
+     "year": null,
+     "source": "research/candidate_dossiers.md (Phil Zimmermann)"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Small prose and knowledge factors; three timed talks never collide with Satoshi activity.",
+   "summary": "Zimmermann appears mainly in listicles. His score is a damped writing-verifier factor and cryptography topics in his own list text. Three timed public talks in the window, including Cambridge on 30 Apr 2009 and Hoboken on 24 Mar 2010, were tested against Satoshi's activity and do not conflict.",
+   "for": [
+    "Writing verifier, own e-mail corpus: raw LR 6.98 (2.20 after damping).",
+    "Cryptography topics in his own list text (knowledge, damped)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his statement that he 'never had any ideas about doing cryptocurrencies'."
+   ],
+   "tests": [
+    {
+     "name": "Timed-whereabouts test (three talks)",
+     "result": "no collision with Satoshi activity",
+     "calibration": "physical test",
+     "verdict": "null"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "1991-06",
+     "event": "PGP 1.0"
+    },
+    {
+     "date": "2009-04-30",
+     "event": "talk in Cambridge (no conflict)"
+    },
+    {
+     "date": "2010-03-24",
+     "event": "talk in Hoboken (no conflict)"
+    }
+   ]
+  },
+  "paul-le-roux": {
+   "display_name": "Paul Le Roux",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "paul_le_roux",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Author of E4M disk encryption (1997-2000); later a convicted cartel boss",
+   "proposed_by": [
+    {
+     "who": "Evan Ratliff, Wired",
+     "year": 2019,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "REJECTED only if the 7 Mar 2014 Satoshi-account post is authentic (in custody from 26 Sep 2012).",
+   "summary": "Le Roux's knowledge score is earned by his PGP-signed authorship of E4M, a Windows encryption program, not by any Bitcoin trace. E4M 2.02 is C and x86 assembly built with VC++ 5.0 and formatted by GNU Indent, so layout comparisons measure a tool; it carries none of the toolkit and ranks 362nd of 8,668 on the robust code view. The 2022 signed 'Paul Leroux' message was made with Hal Finney's key in a format introduced in 2011, after which Le Roux was in custody. His custody before the 2014 post gives the conditional factor 0.5.",
+   "for": [
+    "Author of E4M, signed by his key on 5 Oct 2000 (knowledge judgement, raw LR 15.8, 8.4 after W).",
+    "Robust code view rank 362 / 331 of 8,668 (raw LR 1.5, 1.1 after damping)."
+   ],
+   "against": [
+    "Sensitivity only (opp_full column; LR 1 in the main score): Under the 2014 conditional: the 7 Mar 2014 'I am not Dorian Nakamoto' post on Satoshi's P2P Foundation account, P(authentic and by the inventor) taken as 0.5; he was in US custody from 26 Sep 2012 (LR 0.5)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the 'Solotshi' passport name (picked by an official per Ratliff's source), hearsay about 'online currency', Maxwell's informal code reading."
+   ],
+   "tests": [
+    {
+     "name": "Toolkit scan (218): Satoshi-only items (CRITICAL_BLOCK, loop / BEGIN / END, PAIRTYPE, IMPLEMENT_SERIALIZE, CDataStream / CAutoFile, strprintf, ...)",
+     "result": "E4M 2.02 (2000, 18.6k own lines of C): none of the toolkit items",
+     "calibration": "Bitcoin v0.1.0 carries 12 of 12 (positive control); absence is neutral because Satoshi could have written fresh code",
+     "verdict": "neutral"
+    },
+    {
+     "name": "Identifier- and layout-blind code view (150) against Bitcoin v0.1",
+     "result": "rank 362 of 8,668 early GitHub programs (331 without library names)",
+     "calibration": "held-out author's other program ranks 1st in 11.8 %, top 1 % in 33.8 %, median 469 of 8,668; three unrelated Windows C++ controls rank 5-44",
+     "verdict": "neutral (inside the range of true pairs and of strangers)"
+    },
+    {
+     "name": "PGP signature of the E4M 2.02 source",
+     "result": "valid, key 0xD9CACE0AE7959B99, 5 Oct 2000 04:16:17 UTC, fingerprint matches e4m.net (2000)",
+     "calibration": "dated artefact",
+     "verdict": "authorship of E4M confirmed (not of Bitcoin)"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2000-10-05",
+     "event": "E4M 2.02 signed"
+    },
+    {
+     "date": "2012-09-26",
+     "event": "in US custody"
+    },
+    {
+     "date": "2019-07-16",
+     "event": "Wired article"
+    }
+   ]
+  },
+  "bram-cohen": {
+   "display_name": "Bram Cohen",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "bram_cohen",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Inventor of BitTorrent (2001)",
+   "proposed_by": [
+    {
+     "who": "Mark Essien",
+     "year": 2018,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Small P2P knowledge and prose factors; no conflict with his chairing CodeCon on the weekend of Finney's race.",
+   "summary": "Cohen's score is P2P topics in his own list text plus a small damped prose factor. He chaired CodeCon in San Francisco on the weekend of 18 Apr 2009 without a timed conflict.",
+   "for": [
+    "P2P topics in his own list text (knowledge raw 6.94, damped).",
+    "Writing verifier: raw LR 1.66."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): profile arguments of the 2018 proposal."
+   ],
+   "tests": [
+    {
+     "name": "Timed-whereabouts test (CodeCon 2009)",
+     "result": "no conflict",
+     "calibration": "physical test",
+     "verdict": "null"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2001",
+     "event": "BitTorrent"
+    }
+   ]
+  },
+  "isamu-kaneko": {
+   "display_name": "Isamu Kaneko",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "isamu_kaneko",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Author of Winny (2002), the encrypted Windows P2P client",
+   "proposed_by": [
+    {
+     "who": "Japanese forums and tech press",
+     "year": 2013,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    },
+    {
+     "who": "Bitcoin Institute entry",
+     "year": 2026,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "REJECTED only if the 2014 Satoshi-account post is authentic (died 6 Jul 2013). That conditional counts only in the opp_full sensitivity column.",
+   "summary": "Kaneko's knowledge judgement (author of an encrypted Windows P2P client, 1 in 1,000) is offset in part by the 2014 conditional. He was a defendant on appeal for most of the window and was acquitted by the Osaka High Court in Oct 2009; individual hearing dates, which could give exact whereabouts, were not found.",
+   "for": [
+    "Author of Winny (knowledge judgement, raw LR 15.8)."
+   ],
+   "against": [
+    "Sensitivity only (opp_full column; LR 1 in the main score): Under the 2014 conditional: the 7 Mar 2014 'I am not Dorian Nakamoto' post on Satoshi's P2P Foundation account, P(authentic and by the inventor) taken as 0.5; he died on 6 Jul 2013 (LR 0.5)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): Winny's Japanese identifiers and comments."
+   ],
+   "tests": [
+    {
+     "name": "Court-calendar whereabouts",
+     "result": "hearing dates not found",
+     "calibration": "physical test",
+     "verdict": "not tested"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2002",
+     "event": "Winny released"
+    },
+    {
+     "date": "2009-10",
+     "event": "acquitted on appeal"
+    },
+    {
+     "date": "2013-07-06",
+     "event": "died"
+    }
+   ]
+  },
+  "neal-king": {
+   "display_name": "Neal King",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "king_oksman_bry",
+    "label": "217 score for 'one of King / Oksman / Bry' (input change 3: each listed at the joint LR)"
+   },
+   "tagline": "Co-inventor on patent application US 2010/0042841 (filed 15 Aug 2008; inventor address Munich)",
+   "proposed_by": [
+    {
+     "who": "Adam Penenberg, Fast Company",
+     "year": 2011,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "A stock technical phrase and a three-day date coincidence; the 'Finnish registrant' link is void and Oksman's reported denial came from a namesake.",
+   "summary": "Neal King is one of three Infineon inventors on a key-refresh patent application filed three days before bitcoin.org was registered. The shared phrase is not the same phrase (the patent's 'computationally impractical to reverse-map' is about preimages, the white paper's 'computationally impractical to reverse' about payment finality), the white-paper sentence already stands in Satoshi's 3 Oct 2008 draft, and the wording is ordinary in technical books. The model credits the phrase with raw LR 2 (1.2 after damping) and the date with LR 3. The three are scored jointly; each is listed at the same LR.",
+   "for": [
+    "bitcoin.org created 18 Aug 2008, three days after the filing (LR 3).",
+    "'computationally impractical' in 3 of 267,740 pre-2008 forum and list author-eras (raw LR 2, damped to 1.2)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the written denials by Bry and King, King's 'very clean' writing, Juola's earlier comparison naming King."
+   ],
+   "tests": [
+    {
+     "name": "Phrase-rate test (216)",
+     "result": "3 authors use 'computationally impractical' vs 128 for 'infeasible'",
+     "calibration": "forum prose is the wrong reference class",
+     "verdict": "weak for"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2008-08-15",
+     "event": "patent application filed"
+    },
+    {
+     "date": "2008-08-18",
+     "event": "bitcoin.org created"
+    },
+    {
+     "date": "2010-02-18",
+     "event": "application published"
+    },
+    {
+     "date": "2011-10-11",
+     "event": "Fast Company column"
+    }
+   ]
+  },
+  "vladimir-oksman": {
+   "display_name": "Vladimir Oksman",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "king_oksman_bry",
+    "label": "217 score for 'one of King / Oksman / Bry' (input change 3: each listed at the joint LR)"
+   },
+   "tagline": "Co-inventor on patent application US 2010/0042841 (filed 15 Aug 2008; inventor address Morganville, NJ)",
+   "proposed_by": [
+    {
+     "who": "Adam Penenberg, Fast Company",
+     "year": 2011,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "A stock technical phrase and a three-day date coincidence; the 'Finnish registrant' link is void and Oksman's reported denial came from a namesake.",
+   "summary": "Vladimir Oksman is one of three Infineon inventors on a key-refresh patent application filed three days before bitcoin.org was registered. The shared phrase is not the same phrase (the patent's 'computationally impractical to reverse-map' is about preimages, the white paper's 'computationally impractical to reverse' about payment finality), the white-paper sentence already stands in Satoshi's 3 Oct 2008 draft, and the wording is ordinary in technical books. The model credits the phrase with raw LR 2 (1.2 after damping) and the date with LR 3. The three are scored jointly; each is listed at the same LR.",
+   "for": [
+    "bitcoin.org created 18 Aug 2008, three days after the filing (LR 3).",
+    "'computationally impractical' in 3 of 267,740 pre-2008 forum and list author-eras (raw LR 2, damped to 1.2)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the written denials by Bry and King, King's 'very clean' writing, Juola's earlier comparison naming King."
+   ],
+   "tests": [
+    {
+     "name": "Phrase-rate test (216)",
+     "result": "3 authors use 'computationally impractical' vs 128 for 'infeasible' in 1.51 billion words; Google Books: about 1/7 the frequency of 'infeasible'",
+     "calibration": "forum prose is the wrong reference class; bulk USPTO text not held",
+     "verdict": "weak for"
+    },
+    {
+     "name": "Timed whereabouts (Oksman only)",
+     "result": "Morganville filing 14 Apr 2010; ETSI talk 5 Apr 2011: no conflict",
+     "calibration": "physical test",
+     "verdict": "null"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2008-08-15",
+     "event": "patent application filed"
+    },
+    {
+     "date": "2008-08-18",
+     "event": "bitcoin.org created"
+    },
+    {
+     "date": "2010-02-18",
+     "event": "application published"
+    },
+    {
+     "date": "2011-10-11",
+     "event": "Fast Company column"
+    }
+   ]
+  },
+  "charles-bry": {
+   "display_name": "Charles Bry",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "king_oksman_bry",
+    "label": "217 score for 'one of King / Oksman / Bry' (input change 3: each listed at the joint LR)"
+   },
+   "tagline": "Co-inventor on patent application US 2010/0042841 (filed 15 Aug 2008; inventor address Unterhaching)",
+   "proposed_by": [
+    {
+     "who": "Adam Penenberg, Fast Company",
+     "year": 2011,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "A stock technical phrase and a three-day date coincidence; the 'Finnish registrant' link is void and Oksman's reported denial came from a namesake.",
+   "summary": "Charles Bry is one of three Infineon inventors on a key-refresh patent application filed three days before bitcoin.org was registered. The shared phrase is not the same phrase (the patent's 'computationally impractical to reverse-map' is about preimages, the white paper's 'computationally impractical to reverse' about payment finality), the white-paper sentence already stands in Satoshi's 3 Oct 2008 draft, and the wording is ordinary in technical books. The model credits the phrase with raw LR 2 (1.2 after damping) and the date with LR 3. The three are scored jointly; each is listed at the same LR.",
+   "for": [
+    "bitcoin.org created 18 Aug 2008, three days after the filing (LR 3).",
+    "'computationally impractical' in 3 of 267,740 pre-2008 forum and list author-eras (raw LR 2, damped to 1.2)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the written denials by Bry and King, King's 'very clean' writing, Juola's earlier comparison naming King."
+   ],
+   "tests": [
+    {
+     "name": "Phrase-rate test (216)",
+     "result": "3 authors use 'computationally impractical' vs 128 for 'infeasible'",
+     "calibration": "forum prose is the wrong reference class",
+     "verdict": "weak for"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2008-08-15",
+     "event": "patent application filed"
+    },
+    {
+     "date": "2008-08-18",
+     "event": "bitcoin.org created"
+    },
+    {
+     "date": "2010-02-18",
+     "event": "application published"
+    },
+    {
+     "date": "2011-10-11",
+     "event": "Fast Company column"
+    }
+   ]
+  },
+  "james-a-donald": {
+   "display_name": "James A. Donald",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "james_a_donald",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Author of Crypto Kong (Windows C++ elliptic-curve tool, 1997-2001); first public replier to the white paper",
+   "proposed_by": [
+    {
+     "who": "Gerald Votta (Quantum Economics)",
+     "year": 2021,
+     "source": "research/literature_review.md, study 21"
+    },
+    {
+     "who": "Benjamin Wallace, The Mysterious Mr. Nakamoto (lead suspect)",
+     "year": 2025,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Closest platform match in the named field, but no toolkit and a mid-population code rank; correspondence neutral.",
+   "summary": "Crypto Kong (MSVC 6, ATL/COM C++) is the closest platform match among named candidates' public code, yet it carries none of Satoshi's toolkit and ranks 2,025th of 8,668 on the robust code view. Donald exchanged about ten public posts with Satoshi in the Nov 2008 white-paper thread. His score is a digital-cash knowledge item and a small prose factor.",
+   "for": [
+    "Digital-cash topics in his own Usenet text (knowledge raw 3.33).",
+    "Windows C++ crypto code before 2009 (capability)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): Wallace's rare words ('hosed', 'fencible'); the +1000 header of his Nov 2008 replies against Satoshi's -0800 (clock setting)."
+   ],
+   "tests": [
+    {
+     "name": "Toolkit scan (218): Satoshi-only items (CRITICAL_BLOCK, loop / BEGIN / END, PAIRTYPE, IMPLEMENT_SERIALIZE, CDataStream / CAutoFile, strprintf, ...)",
+     "result": "Crypto Kong (5.4k own lines of C++): none of the toolkit items",
+     "calibration": "Bitcoin v0.1.0 carries 12 of 12 (positive control); absence is neutral because Satoshi could have written fresh code",
+     "verdict": "neutral"
+    },
+    {
+     "name": "Identifier- and layout-blind code view (150) against Bitcoin v0.1",
+     "result": "rank 2,025 of 8,668 early GitHub programs (1,704 without library names)",
+     "calibration": "held-out author's other program ranks 1st in 11.8 %, top 1 % in 33.8 %, median 469 of 8,668; three unrelated Windows C++ controls rank 5-44",
+     "verdict": "neutral (inside the range of true pairs and of strangers)"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2008-11-02",
+     "event": "first public reply to the white paper"
+    },
+    {
+     "date": "2025-03-18",
+     "event": "Wallace's book"
+    }
+   ]
+  },
+  "ian-grigg": {
+   "display_name": "Ian Grigg",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "ian_grigg",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Author of Ricardian contracts and the 2005 triple-entry accounting paper",
+   "proposed_by": [
+    {
+     "who": "Michael Chon, Towards Data Science",
+     "year": 2017,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    },
+    {
+     "who": "Graham Smith, Bitcoin.com",
+     "year": 2019,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "A knowledge factor from his own pre-2009 list text; writing match neutral; no hard item.",
+   "summary": "Grigg's score comes from proof-of-work and digital-cash topics in his own pre-2009 list text (knowledge, damped); his writing match is neutral. His 2005 triple-entry paper is a dated idea precursor but not one of the model's 20 precursor slots. His 2016 'member of the Satoshi team' tweet about Craig Wright was corrected by him and is description only.",
+   "for": [
+    "Writing verifier: raw LR 2.02.",
+    "Proof-of-work topics in his own list text (knowledge)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): Chon's 0.99996 similarity to Satoshi's e-mails; his 2016 tweets about Wright."
+   ],
+   "tests": [
+    {
+     "name": "Writing verifier v6",
+     "result": "raw LR 2.02",
+     "calibration": "verifier ranks inside the crypto-list pool fall within 36-637 of 750 for this group (LEADS status table); the pool finds natural writers first in 95 % of cases; not calibrated for disguise",
+     "verdict": "neutral"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2005",
+     "event": "triple-entry accounting paper"
+    }
+   ]
+  },
+  "martti-malmi": {
+   "display_name": "Martti Malmi",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "martti_malmi",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Early Bitcoin developer and forum administrator ('sirius')",
+   "proposed_by": [
+    {
+     "who": "BitcoinTalk thread 'I think Sirius (Martti Malmi) is Satoshi Nakamoto'",
+     "year": 2013,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "No evidence either way beyond a negligible timing item; his published e-mails are two-party contact.",
+   "summary": "Malmi published 120 pages of his e-mails with Satoshi in 2024. The on-chain work of 24 Nov re-identified his 2009 mining wallet and his 10,000 BTC sale through the pre-release client fingerprint, which places him as a separate actor in the circle, not as Satoshi's wallet. His score is a negligible timing item on BitcoinTalk.",
+   "for": [
+    "BitcoinTalk timing coincidence: place 2 of 112 (raw LR 1.03)."
+   ],
+   "against": [
+    "No hard evidence against him is known; the ledger shows his wallet as distinct from Satoshi's, which is not an exclusion (one person can hold two wallets)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his denials."
+   ],
+   "tests": [
+    {
+     "name": "On-chain pre-release fingerprint (V66)",
+     "result": "re-identifies his 1 Dec 2009 wallet behaviour; no Satoshi coins",
+     "calibration": "dated client mechanics",
+     "verdict": "neutral"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2024-02-23",
+     "event": "publishes 120 pages of Satoshi e-mails"
+    }
+   ]
+  },
+  "len-sassaman": {
+   "display_name": "Len Sassaman",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "len_sassaman",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Mixmaster remailer maintainer and privacy researcher (KU Leuven)",
+   "proposed_by": [
+    {
+     "who": "Evan Hatch (Medium)",
+     "year": 2021,
+     "source": "research/literature_review.md, study 20"
+    },
+    {
+     "who": "Polymarket HBO market favourite",
+     "year": 2024,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    },
+    {
+     "who": "Finding Satoshi documentary (with Hal Finney)",
+     "year": 2026,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "REJECTED only if the 2014 Satoshi-account post is authentic (died 3 Jul 2011). That conditional counts only in the opp_full sensitivity column.",
+   "summary": "Sassaman maintained Mixmaster to its 3.0 release of 2008, whose tree ships a Visual Studio .NET 2003 solution and a Win32 build note with his own addendum, a real Windows-toolchain exposure; no C++ by him is public. Mixmaster carries none of the toolkit. His Black Hat talk of 28 Jul 2010 falls inside a four-hour Satoshi gap, which occurs on about 37 % of active days (LR at most about 2.7, not counted). His score is P2P knowledge offset by the 2014 conditional.",
+   "for": [
+    "Cryptography and P2P topics in his own list text (knowledge raw 3.0, damped).",
+    "Windows build pipeline for Mixmaster 3.0 (capability)."
+   ],
+   "against": [
+    "Sensitivity only (opp_full column; LR 1 in the main score): Under the 2014 conditional: the 7 Mar 2014 'I am not Dorian Nakamoto' post on Satoshi's P2P Foundation account, P(authentic and by the inventor) taken as 0.5; he died on 3 Jul 2011 (LR 0.5)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): Blackburn's activity profile, Patterson's and Cohen's testimony, his Dec 2010 'bunk' tweet."
+   ],
+   "tests": [
+    {
+     "name": "Toolkit scan (218): Satoshi-only items (CRITICAL_BLOCK, loop / BEGIN / END, PAIRTYPE, IMPLEMENT_SERIALIZE, CDataStream / CAutoFile, strprintf, ...)",
+     "result": "Mixmaster 3.0 (22.7k lines; maintainer, core by Ulf Moeller): none of the toolkit items",
+     "calibration": "Bitcoin v0.1.0 carries 12 of 12 (positive control); absence is neutral because Satoshi could have written fresh code",
+     "verdict": "neutral"
+    },
+    {
+     "name": "Identifier- and layout-blind code view (150) against Bitcoin v0.1",
+     "result": "rank 3,803 of 8,668 early GitHub programs (5,076 without library names)",
+     "calibration": "held-out author's other program ranks 1st in 11.8 %, top 1 % in 33.8 %, median 469 of 8,668; three unrelated Windows C++ controls rank 5-44",
+     "verdict": "neutral (inside the range of true pairs and of strangers)"
+    },
+    {
+     "name": "Timed-whereabouts test (Black Hat 2010; Berkeley photo)",
+     "result": "talk inside a 4-h Satoshi gap; photo between two Satoshi posts 32 / 31 min away",
+     "calibration": "gaps of that size on 37 % of active days",
+     "verdict": "null"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2008-03-03",
+     "event": "Mixmaster 3.0 released"
+    },
+    {
+     "date": "2010-07-28",
+     "event": "Black Hat talk"
+    },
+    {
+     "date": "2011-07-03",
+     "event": "died"
+    }
+   ]
+  },
+  "shinichi-mochizuki": {
+   "display_name": "Shinichi Mochizuki",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "shinichi_mochizuki",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Mathematician (inter-universal Teichmuller theory), RIMS Kyoto",
+   "proposed_by": [
+    {
+     "who": "Ted Nelson",
+     "year": 2013,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "A small damped writing match from his own papers; no knowledge or hard item of weight.",
+   "summary": "Nelson's case was capability, a habit of publishing outside peer review, and good English, all of which carry no weight under the rule. Mochizuki's only exact-time appearance in the window (a RIMS lecture on 29 Oct 2010, 01:00-02:00 UTC) falls in a gap of Satoshi's activity, so the whereabouts test is null. The first code of any kind associated with him is his group's 2026 Lean formalisation.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): Nelson's genius-and-English argument; the untraceable 2013 denial."
+   ],
+   "tests": [
+    {
+     "name": "Timed-whereabouts test (RIMS lecture 29 Oct 2010)",
+     "result": "inside a gap in Satoshi's activity",
+     "calibration": "physical test",
+     "verdict": "null"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2013-05-17",
+     "event": "Nelson's video"
+    }
+   ]
+  },
+  "peter-todd": {
+   "display_name": "Peter Todd",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "peter_todd",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Bitcoin Core developer; HBO 'Money Electric' suspect (2024)",
+   "proposed_by": [
+    {
+     "who": "Cullen Hoback, HBO 'Money Electric'",
+     "year": 2024,
+     "source": "research/literature_review.md, study 30"
+    },
+    {
+     "who": "Eric Jackson, EventHorizonIQ (rank 1 of 12)",
+     "year": 2026,
+     "source": "research/literature_review.md, study 39"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "No evidence either way; his 2008 pushes never coincide with Satoshi activity (null).",
+   "summary": "HBO read his 10 Dec 2010 reply to a Satoshi post as a slip into a personal account; that is a reading of controllable text. The project found that Todd did write C in 2008 (microcontroller firmware, Python, KiCad) in public GitHub repositories, a different genre from v0.1, so no code comparison was run; their push times never coincide with Satoshi activity.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): HBO's interpretation of the 2010 forum reply; spelling; his denial."
+   ],
+   "tests": [
+    {
+     "name": "Robust code comparison",
+     "result": "not run (2008 code is firmware / Python, a different genre)",
+     "calibration": "-",
+     "verdict": "not tested"
+    },
+    {
+     "name": "GitHub push timing",
+     "result": "no coincidence with Satoshi activity",
+     "calibration": "physical test",
+     "verdict": "null"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2010-12-10",
+     "event": "forum reply read by HBO"
+    },
+    {
+     "date": "2024-10-08",
+     "event": "HBO documentary"
+    }
+   ]
+  },
+  "dustin-trammell": {
+   "display_name": "Dustin Trammell",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "dustin_trammell",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Security researcher; early tester who received 25 BTC from Satoshi (Jan 2009)",
+   "proposed_by": [
+    {
+     "who": "implicitly, Dorit Ron and Adi Shamir's transaction-graph paper (retracted)",
+     "year": 2013,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    },
+    {
+     "who": "Aston University stylometry pool",
+     "year": 2014,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "No evidence either way; his published correspondence is two-party contact.",
+   "summary": "Trammell's early address was taken for Satoshi's in the 2013 Ron-Shamir paper, which was retracted. He published his full Satoshi correspondence. The 24 Nov ledger confirms Satoshi's 25 BTC payment to him on 15 Jan 2009 as a payment to a correspondent.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his 'I Am Not Satoshi' post of 26 Nov 2013."
+   ],
+   "tests": [
+    {
+     "name": "On-chain ledger (V62)",
+     "result": "Satoshi's 25 BTC to him matches the e-mails to the minute",
+     "calibration": "-",
+     "verdict": "neutral"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2009-01-15",
+     "event": "receives 25 BTC from Satoshi"
+    },
+    {
+     "date": "2013-11-26",
+     "event": "'I Am Not Satoshi' post"
+    }
+   ]
+  },
+  "gavin-andresen": {
+   "display_name": "Gavin Andresen",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "gavin_andresen",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Satoshi's successor as lead developer; holder of the alert key",
+   "proposed_by": [
+    {
+     "who": "Vice",
+     "year": 2013,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    },
+    {
+     "who": "'Doxer' (goldmonkey21, GitHub) stylometry",
+     "year": 2021,
+     "source": "research/literature_review.md, study 19"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "A small damped writing match only; his two-party e-mails and the alert-key handover are neutral.",
+   "summary": "Andresen received Satoshi's last known e-mail (26 Apr 2011) and the alert key. The ledger shows 100 BTC of Satoshi's reaching his faucet on 11 Jul 2010, a payment to a correspondent. No account of his before 2010 is linked in the universe.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the 2021 Doxer classification; his 2016 endorsement of Craig Wright (later called a mistake)."
+   ],
+   "tests": [
+    {
+     "name": "On-chain ledger (V62)",
+     "result": "100 BTC via a fresh address to his faucet",
+     "calibration": "-",
+     "verdict": "neutral"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2010-06-11",
+     "event": "announces the Bitcoin Faucet"
+    },
+    {
+     "date": "2011-04-26",
+     "event": "Satoshi's last known e-mail, to him"
+    }
+   ]
+  },
+  "mike-hearn": {
+   "display_name": "Mike Hearn",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "mike_hearn",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Early Bitcoin developer and Satoshi correspondent (2009-11)",
+   "proposed_by": [
+    {
+     "who": "second-hand BitcoinTalk / Steemit theorist",
+     "year": 2017,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "No evidence either way; used as a known-separate control in older stylometry, which is not an exclusion under the rule.",
+   "summary": "Hearn's e-mails with Satoshi run from 12 Apr 2009 to Apr 2011, and the ledger confirms Satoshi's 32.51 + 50 BTC to him on 18 Apr 2009. Lopp places him in Zurich on that date, which constrains Hearn only if his residence then is independently confirmed.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his denial under oath at COPA (22 Feb 2024)."
+   ],
+   "tests": [
+    {
+     "name": "On-chain ledger (V62)",
+     "result": "Satoshi's 18 Apr 2009 payment to him matches the e-mails",
+     "calibration": "-",
+     "verdict": "neutral"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2009-04-12",
+     "event": "first e-mail to Satoshi"
+    },
+    {
+     "date": "2009-04-18",
+     "event": "receives 32.51 + 50 BTC"
+    }
+   ]
+  },
+  "michael-clear": {
+   "display_name": "Michael Clear",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "michael_clear",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Trinity College Dublin cryptography student in 2008-11",
+   "proposed_by": [
+    {
+     "who": "Joshua Davis, The New Yorker",
+     "year": 2011,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Profile only; no evidence either way.",
+   "summary": "Davis named Clear on profile grounds (top TCD undergraduate in 2008, a P2P paper, a bank project). There is no documented contact with Satoshi and nothing hard for or against.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his denials ('I am certainly the wrong person')."
+   ],
+   "tests": [],
+   "key_dates": [
+    {
+     "date": "2011-10-10",
+     "event": "New Yorker article"
+    }
+   ]
+  },
+  "vili-lehdonvirta": {
+   "display_name": "Vili Lehdonvirta",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "vili_lehdonvirta",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Researcher of virtual currencies (HIIT, Helsinki); former game programmer",
+   "proposed_by": [
+    {
+     "who": "Joshua Davis, The New Yorker",
+     "year": 2011,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Profile only; no evidence either way.",
+   "summary": "Named in the same 2011 article on a tip from Clear. No contact with Satoshi, no pre-2009 code URL, nothing hard for or against.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his denial and his statement that he lacked crypto skills."
+   ],
+   "tests": [],
+   "key_dates": [
+    {
+     "date": "2011-10-10",
+     "event": "New Yorker article"
+    }
+   ]
+  },
+  "elon-musk": {
+   "display_name": "Elon Musk",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "elon_musk",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Entrepreneur (PayPal / X.com, SpaceX, Tesla)",
+   "proposed_by": [
+    {
+     "who": "Sahil Gupta, Medium",
+     "year": 2017,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "His own pre-2009 writing was measured: no evidence either way. A dated public-appearance test has not been run.",
+   "summary": "Gupta's case is profile and phrasing ('bloody hard', 'order of magnitude'), which carry no weight. Musk has no documented contact with Satoshi, no signature and no linked pre-2009 code. A timed-appearance test against Satoshi's activity, as Lopp did for Dorsey, has not been run.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his denial tweet of 28 Nov 2017; the Nov 2026 Grok stylometry placing him 30th of 66."
+   ],
+   "tests": [
+    {
+     "name": "Timed public appearances 2009-10",
+     "result": "not tested",
+     "calibration": "-",
+     "verdict": "not tested"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2017-11",
+     "event": "Gupta's Medium post"
+    }
+   ]
+  },
+  "mark-karpeles": {
+   "display_name": "Mark Karpeles",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "mark_karpeles",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Operator of the Mt. Gox exchange (2011-14)",
+   "proposed_by": [
+    {
+     "who": "forum rumour (BitcoinTalk)",
+     "year": 2020,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Proposed on rumour only. His own pre-2009 writing gives a small damped writing match and a small knowledge factor; nothing hard to fake.",
+   "summary": "A forum rumour, mostly attached to a claim that he was Dread Pirate Roberts. Nothing hard for or against.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his denials (2015, 2026)."
+   ],
+   "tests": [],
+   "key_dates": []
+  },
+  "dave-kleiman": {
+   "display_name": "Dave Kleiman",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "dave_kleiman",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Computer-forensics expert; linked to Bitcoin only through Craig Wright's documents",
+   "proposed_by": [
+    {
+     "who": "Wired and Gizmodo (with Craig Wright)",
+     "year": 2015,
+     "source": "research/literature_review.md, study 12"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "REJECTED only if the 2014 Satoshi-account post is authentic (died 26 Apr 2013). That conditional counts only in the opp_full sensitivity column.",
+   "summary": "Kleiman entered the story through Wright's leaked documents, which the UK High Court found forged. Trial testimony puts him in hospital almost continuously from late 2010 to 2013, but also says he controlled his computers remotely, so the stay is not an alibi. Only the 2014 conditional moves his score.",
+   "for": [],
+   "against": [
+    "Sensitivity only (opp_full column; LR 1 in the main score): Under the 2014 conditional: the 7 Mar 2014 'I am not Dorian Nakamoto' post on Satoshi's P2P Foundation account, P(authentic and by the inventor) taken as 0.5; he died on 26 Apr 2013 (LR 0.5)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): claims made in Wright's documents."
+   ],
+   "tests": [],
+   "key_dates": [
+    {
+     "date": "2013-04-26",
+     "event": "died"
+    },
+    {
+     "date": "2015-12",
+     "event": "named by Wired and Gizmodo"
+    }
+   ]
+  },
+  "ross-ulbricht": {
+   "display_name": "Ross Ulbricht",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "ross_ulbricht",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Founder of the Silk Road market",
+   "proposed_by": [
+    {
+     "who": "Dorit Ron and Adi Shamir (retracted)",
+     "year": 2013,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "REJECTED only if the 2014 Satoshi-account post is authentic (in custody from 1 Oct 2013); the only quantitative link was retracted. That conditional counts only in the opp_full sensitivity column.",
+   "summary": "The only link was a transaction-graph path whose 'Satoshi' address turned out to be Trammell's; the authors retracted it. Ulbricht was in custody from 1 Oct 2013, before the 2014 post.",
+   "for": [],
+   "against": [
+    "Sensitivity only (opp_full column; LR 1 in the main score): Under the 2014 conditional: the 7 Mar 2014 'I am not Dorian Nakamoto' post on Satoshi's P2P Foundation account, P(authentic and by the inventor) taken as 0.5; in custody from 1 Oct 2013 (LR 0.5)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his 'altoid' newcomer posts of 2011."
+   ],
+   "tests": [],
+   "key_dates": [
+    {
+     "date": "2013-10-01",
+     "event": "arrested"
+    },
+    {
+     "date": "2013-11-23",
+     "event": "Ron-Shamir paper reported"
+    }
+   ]
+  },
+  "jack-dorsey": {
+   "display_name": "Jack Dorsey",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "jack_dorsey",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Co-founder of Twitter and Square",
+   "proposed_by": [
+    {
+     "who": "Sean Murray (deBanked)",
+     "year": 2025,
+     "source": "research/literature_review.md, study 34"
+    },
+    {
+     "who": "Matthew Sigel (VanEck)",
+     "year": 2025,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "REJECTED_CONDITIONAL only if Lopp's eight dated public appearances are verified against primary timestamps; second-hand and contested, so the factor 0.3 counts only in the opp_full sensitivity column.",
+   "summary": "The proposals rest on date numerology. Lopp's pairs of Dorsey's dated public appearances with Satoshi posts are the only physical-conflict data in this group; deBanked contests them on the ground that posting does not require sitting at a keyboard. The 23 Nov model counted them at LR 0.3; the own-analysis main setting treats them as a soft opportunity item (opp_full column only).",
+   "for": [],
+   "against": [
+    "Sensitivity only (opp_full column; LR 1 in the main score): Lopp's eight dated activity pairs, e.g. 26 May 2010 (meeting) and 22 Aug 2010 (driving during five Satoshi posts): LR 0.3, conditional on the primary timestamps."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the numerology; his cypherpunk-list membership from 1996; his Nov 2025 remark."
+   ],
+   "tests": [
+    {
+     "name": "Dated activity pairs (Lopp)",
+     "result": "eight pairs, second-hand",
+     "calibration": "physical test if verified against BitcoinTalk timestamps",
+     "verdict": "against (conditional)"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2025-02-27",
+     "event": "Lopp's rebuttal"
+    }
+   ]
+  },
+  "craig-wright": {
+   "display_name": "Craig Wright",
+   "kind": "claimant",
+   "score": {
+    "type": "named217",
+    "slug": "craig_wright",
+    "label": "217 named-candidate score (23 Nov) + idiolect family of his own accounts"
+   },
+   "tagline": "Self-declared Satoshi (2016); found by the UK High Court not to be",
+   "proposed_by": [
+    {
+     "who": "Wired and Gizmodo",
+     "year": 2015,
+     "source": "research/literature_review.md, study 12"
+    },
+    {
+     "who": "himself ('Big Reveal')",
+     "year": 2016,
+     "source": "reports/Historical Satoshi candidates ranked.md"
+    }
+   ],
+   "status": "REJECTED",
+   "status_reason": "COPA v Wright [2024] EWHC 1198 (Ch): not the author of the white paper, not Satoshi; forged and anachronistic documents.",
+   "summary": "Wright is the only candidate whose case was tried. The High Court found him not to be Satoshi on extensive forgery, including 'Bitcoin code' using later C++ features, and found his mining-operation story an invention. A US magistrate found substantial credible evidence that documents he produced were fraudulent, and 145 addresses he had claimed signed a message calling him a fraud. The model counts the court finding at LR 0.01.",
+   "for": [],
+   "against": [
+    "COPA v Wright, High Court, 2024: not Satoshi, documents forged (LR 0.01).",
+    "Dated artefacts he could not have made in 2008 (e.g. C++11 features in '2007' code)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his own claims and private signing sessions."
+   ],
+   "tests": [
+    {
+     "name": "Court finding",
+     "result": "not Satoshi",
+     "calibration": "judicial finding after 23 trial days",
+     "verdict": "against (decisive)"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2016-05-02",
+     "event": "'Big Reveal'"
+    },
+    {
+     "date": "2024-03-14",
+     "event": "oral declarations in COPA v Wright"
+    },
+    {
+     "date": "2024-05",
+     "event": "written judgment"
+    }
+   ]
+  },
+  "stephen-mollah": {
+   "display_name": "Stephen Mollah",
+   "kind": "claimant",
+   "score": {
+    "type": "named217",
+    "slug": "self_claimants",
+    "label": "217 score 'each self-claimant' (input change 4: one entry per claimant)"
+   },
+   "tagline": "Self-claimant (2024)",
+   "proposed_by": [
+    {
+     "who": "self-claim",
+     "year": 2024,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Claimed publicly and produced no signature from any Satoshi key (LR 0.1); a claimant who is the inventor could sign.",
+   "summary": "Stephen Mollah: London press event, 31 Oct 2024: 'I wrote the white paper'; key 'split across eight computers'; moved no coins. None of the self-claimants produced a message signed with a key Satoshi demonstrably controlled, the one test that cannot be faked.",
+   "for": [],
+   "against": [
+    "Public claim without a signature from any early key (LR 0.1)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the content of the claim itself."
+   ],
+   "tests": [
+    {
+     "name": "Signature test",
+     "result": "no signature produced",
+     "calibration": "a key Satoshi demonstrably controlled",
+     "verdict": "against"
+    }
+   ],
+   "key_dates": []
+  },
+  "phil-wilson": {
+   "display_name": "Phil Wilson ('Scronty')",
+   "kind": "claimant",
+   "score": {
+    "type": "named217",
+    "slug": "self_claimants",
+    "label": "217 score 'each self-claimant' (input change 4: one entry per claimant)"
+   },
+   "tagline": "Self-claimant (2016)",
+   "proposed_by": [
+    {
+     "who": "self-claim",
+     "year": 2016,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Claimed publicly and produced no signature from any Satoshi key (LR 0.1); a claimant who is the inventor could sign.",
+   "summary": "Phil Wilson ('Scronty'): Reddit 2016 and 'Bitcoin Origins' (2017): claims to be one third of Satoshi with Wright and Kleiman; says all evidence was purged and that he backdated a PGP key. None of the self-claimants produced a message signed with a key Satoshi demonstrably controlled, the one test that cannot be faked. His story also depends on Wright being part of Satoshi, which the High Court rejected.",
+   "for": [],
+   "against": [
+    "Public claim without a signature from any early key (LR 0.1)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the content of the claim itself."
+   ],
+   "tests": [
+    {
+     "name": "Signature test",
+     "result": "no signature produced",
+     "calibration": "a key Satoshi demonstrably controlled",
+     "verdict": "against"
+    }
+   ],
+   "key_dates": []
+  },
+  "ronald-kua-maria": {
+   "display_name": "Ronald Keala Kua Maria",
+   "kind": "claimant",
+   "score": {
+    "type": "named217",
+    "slug": "self_claimants",
+    "label": "217 score 'each self-claimant' (input change 4: one entry per claimant)"
+   },
+   "tagline": "Self-claimant (2018)",
+   "proposed_by": [
+    {
+     "who": "self-claim",
+     "year": 2018,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Claimed publicly and produced no signature from any Satoshi key (LR 0.1); a claimant who is the inventor could sign.",
+   "summary": "Ronald Keala Kua Maria: USPTO trademark filings and a website, Jun 2018. None of the self-claimants produced a message signed with a key Satoshi demonstrably controlled, the one test that cannot be faked.",
+   "for": [],
+   "against": [
+    "Public claim without a signature from any early key (LR 0.1)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the content of the claim itself."
+   ],
+   "tests": [
+    {
+     "name": "Signature test",
+     "result": "no signature produced",
+     "calibration": "a key Satoshi demonstrably controlled",
+     "verdict": "against"
+    }
+   ],
+   "key_dates": []
+  },
+  "debo-guido": {
+   "display_name": "Debo Jurgen Etienne Guido",
+   "kind": "claimant",
+   "score": {
+    "type": "named217",
+    "slug": "self_claimants",
+    "label": "217 score 'each self-claimant' (input change 4: one entry per claimant)"
+   },
+   "tagline": "Self-claimant (2019)",
+   "proposed_by": [
+    {
+     "who": "self-claim",
+     "year": 2019,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Claimed publicly and produced no signature from any Satoshi key (LR 0.1); a claimant who is the inventor could sign.",
+   "summary": "Debo Jurgen Etienne Guido: letter to the court in Kleiman v Wright and social-media posts, 2019. None of the self-claimants produced a message signed with a key Satoshi demonstrably controlled, the one test that cannot be faked.",
+   "for": [],
+   "against": [
+    "Public claim without a signature from any early key (LR 0.1)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the content of the claim itself."
+   ],
+   "tests": [
+    {
+     "name": "Signature test",
+     "result": "no signature produced",
+     "calibration": "a key Satoshi demonstrably controlled",
+     "verdict": "against"
+    }
+   ],
+   "key_dates": []
+  },
+  "bilal-khalid": {
+   "display_name": "Bilal Khalid",
+   "kind": "claimant",
+   "score": {
+    "type": "named217",
+    "slug": "self_claimants",
+    "label": "217 score 'each self-claimant' (input change 4: one entry per claimant)"
+   },
+   "tagline": "Self-claimant (2019)",
+   "proposed_by": [
+    {
+     "who": "self-claim",
+     "year": 2019,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Claimed publicly and produced no signature from any Satoshi key (LR 0.1); a claimant who is the inventor could sign.",
+   "summary": "Bilal Khalid: press release, Aug 2019; says his cryptographic proof was lost. None of the self-claimants produced a message signed with a key Satoshi demonstrably controlled, the one test that cannot be faked.",
+   "for": [],
+   "against": [
+    "Public claim without a signature from any early key (LR 0.1)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the content of the claim itself."
+   ],
+   "tests": [
+    {
+     "name": "Signature test",
+     "result": "no signature produced",
+     "calibration": "a key Satoshi demonstrably controlled",
+     "verdict": "against"
+    }
+   ],
+   "key_dates": []
+  },
+  "jorg-molt": {
+   "display_name": "Jorg Molt",
+   "kind": "claimant",
+   "score": {
+    "type": "named217",
+    "slug": "self_claimants",
+    "label": "217 score 'each self-claimant' (input change 4: one entry per claimant)"
+   },
+   "tagline": "Self-claimant (2019)",
+   "proposed_by": [
+    {
+     "who": "self-claim",
+     "year": 2019,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Claimed publicly and produced no signature from any Satoshi key (LR 0.1); a claimant who is the inventor could sign.",
+   "summary": "Jorg Molt: WCC Vegas Blockchain Week, Nov 2019: 'co-founder of BitCoin'. None of the self-claimants produced a message signed with a key Satoshi demonstrably controlled, the one test that cannot be faked.",
+   "for": [],
+   "against": [
+    "Public claim without a signature from any early key (LR 0.1)."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the content of the claim itself."
+   ],
+   "tests": [
+    {
+     "name": "Signature test",
+     "result": "no signature produced",
+     "calibration": "a key Satoshi demonstrably controlled",
+     "verdict": "against"
+    }
+   ],
+   "key_dates": []
+  },
+  "kevin-hearn": {
+   "display_name": "Kevin Hearn",
+   "kind": "public_candidate",
+   "score": {
+    "type": "raw",
+    "raw": {
+     "know": 15.811,
+     "timing": 1.021
+    },
+    "in_universe": true,
+    "label": "215 universe unit person|kevin_hearn (22 Nov)",
+    "why": {
+     "know": "judgement: wrote two widely used P2P clients (WinMX; Tixati with DHT and UPnP) before 2010; share of plausible programmers 1 in 1,000",
+     "timing": "V50: 2 of 8 Tixati build sessions inside miner outages (0.5 expected; x3 statistics)"
+    },
+    "source": "analysis/results/fusion (215 units); research/LEADS_MASTER.md A1, V50"
+   },
+   "tagline": "Solo author of the WinMX and Tixati P2P clients (Windows C++)",
+   "proposed_by": [
+    {
+     "who": "whowrotebitcoin.com (code-analysis page, secondary)",
+     "year": 2026,
+     "source": "research/new_candidate_leads.md section 2.1"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Knowledge judgement only; build-stamp timing neutral.",
+   "summary": "Hearn is the most profile-congruent of the untested Windows C++ P2P authors: a solo developer of two widely used P2P clients, said to have written small cryptographic programs before WinMX. His code is closed. The fusion universe holds him as a linked person with a knowledge judgement (1 in 1,000, raw LR 15.8) and a negligible build-timing item. Seven archived Tixati 2009-10 builds were tested against Satoshi's events and miner outages and are neutral.",
+   "for": [
+    "Author of two widely used Windows P2P clients (knowledge judgement).",
+    "WinMX 3.53 Rich header: VC6 SP6, Satoshi's compiler family (capability)."
+   ],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): MFC-style class names in a Tixati binary; his reported unreachability 2005-09; US Eastern time."
+   ],
+   "tests": [
+    {
+     "name": "Tixati 2009-10 build stamps vs Satoshi events and outages (207)",
+     "result": "2 of 8 build sessions in outages (0.5 expected, p 0.08); none within 60 min of a Satoshi event (1.25 expected)",
+     "calibration": "week-shift null",
+     "verdict": "neutral"
+    },
+    {
+     "name": "Robust code comparison",
+     "result": "not possible (closed source)",
+     "calibration": "-",
+     "verdict": "not tested"
+    }
+   ],
+   "key_dates": [],
+   "unscored": false
+  },
+  "david-schwartz": {
+   "display_name": "David Schwartz",
+   "kind": "public_candidate",
+   "score": {
+    "type": "raw",
+    "raw": {
+     "prose": 1.66,
+     "know": 1.657
+    },
+    "in_universe": true,
+    "label": "215 universe unit of his documented Usenet address",
+    "why": {
+     "prose": "writing verifier, forum account -> Usenet + lists: score -2.55",
+     "know": "topic 'time-stamping' in his pre-2009 Usenet text"
+    },
+    "source": "research/ranking/universe_stats.json (box lookup of his documented address)"
+   },
+   "tagline": "C++ concurrency expert; Ripple architect and CTO (2011-25)",
+   "proposed_by": [
+    {
+     "who": "July 2025 social-media 'Ripple Satoshi' theory (reported by Forbes, 5 Jul 2025)",
+     "year": 2025,
+     "source": "research/new_candidate_leads.md section 2.2"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Small damped prose and knowledge items; the older code-convention verdict is controllable and void under the rule.",
+   "summary": "Schwartz was named in a 2025 social-media theory about Ripple's founders and has said that nearly everything Satoshi did was within his capabilities. His documented Usenet address is a unit of the fusion universe with a small damped prose factor and a time-stamping knowledge item. An older project row 'rejected on code' rests on code conventions, which are controllable, and no longer stands. A co-activity test of his dated 2009-10 Usenet posts against Satoshi's activity is the cheap open test.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): single spacing and American spelling in quoted samples; 12 coding conventions (code LR -2.88 in LEADS B, 14 Nov)."
+   ],
+   "tests": [
+    {
+     "name": "Co-activity of dated 2009-10 Usenet posts",
+     "result": "not tested",
+     "calibration": "-",
+     "verdict": "not tested"
+    }
+   ],
+   "key_dates": [
+    {
+     "date": "2022-10",
+     "event": "'I certainly could have been part of Satoshi' remark"
+    }
+   ],
+   "unscored": false
+  },
+  "michael-stokes": {
+   "display_name": "Michael Stokes",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "michael_stokes",
+    "label": "217 named-candidate score from his own public corpus/code (298, 1 Dec 2026; same scorers as universe accounts)"
+   },
+   "tagline": "Author of the Shareaza Windows MFC P2P client",
+   "proposed_by": [
+    {
+     "who": "Adam Fisk, whowrotebitcoin.com (code-trait scorecard, 11 of 12)",
+     "year": 2026,
+     "source": "research/literature_review.md, study 38 and section 3.24"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "His Shareaza code was compared on the robust code metric: a negligible factor. No public text; no hard item.",
+   "summary": "Stokes had the best score (11 of 12) on a 2026 code-convention scorecard. Such conventions identify the Windows MFC ecosystem rather than a person and are controllable under the rule. Since 1 Dec 2026 Shareaza is compared on the robust whole-program code metric: a negligible factor.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): code conventions; his reported residence in Australia."
+   ],
+   "tests": [
+    {
+     "name": "Robust code comparison",
+     "result": "not tested",
+     "calibration": "-",
+     "verdict": "not tested"
+    }
+   ],
+   "key_dates": [],
+   "unscored": false
+  },
+  "vinnie-falco": {
+   "display_name": "Vinnie Falco",
+   "kind": "public_candidate",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Author of the BearShare Gnutella client (Windows C++); later a Ripple engineer",
+   "proposed_by": [
+    {
+     "who": "Adam Fisk, whowrotebitcoin.com (code-trait scorecard, 9 of 11)",
+     "year": 2026,
+     "source": "research/new_candidate_leads.md section 2.3"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Untested on robust channels.",
+   "summary": "Falco scored 9 of 11 on the 2026 code-convention scorecard. The project counted his 2009 DSPFilters code as using m_-member style without Satoshi's naming, which is controllable and therefore description only. No robust test has been run.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his 2009 naming style."
+   ],
+   "tests": [
+    {
+     "name": "Robust code comparison",
+     "result": "not tested",
+     "calibration": "-",
+     "verdict": "not tested"
+    }
+   ],
+   "key_dates": [],
+   "unscored": false
+  },
+  "john-marshall": {
+   "display_name": "John Marshall ('swabby')",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "john_marshall",
+    "label": "217 named-candidate score from his own public corpus/code (298, 1 Dec 2026; same scorers as universe accounts)"
+   },
+   "tagline": "Author of the Gnucleus / GnucDNA Windows MFC Gnutella client",
+   "proposed_by": [
+    {
+     "who": "whowrotebitcoin.com (code-analysis page, secondary)",
+     "year": 2026,
+     "source": "research/new_candidate_leads.md section 2.7"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "His Gnucleus code was compared on the robust code metric: a negligible factor. No public text; no hard item.",
+   "summary": "Marshall's open-source Gnucleus client uses C-prefix classes and Hungarian notation, the MFC dialect. The project's count found m_-heavy, tab-indented code, which is controllable and description only. Since 1 Dec 2026 Gnucleus is compared on the robust whole-program code metric: a negligible factor.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): m_ prefixes and tabs in Gnucleus; his age."
+   ],
+   "tests": [
+    {
+     "name": "Robust code comparison",
+     "result": "not tested",
+     "calibration": "-",
+     "verdict": "not tested"
+    }
+   ],
+   "key_dates": [],
+   "unscored": false
+  },
+  "erik-westra": {
+   "display_name": "Erik Westra",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "erik_westra",
+    "label": "217 named-candidate score from his own public corpus/code (298, 1 Dec 2026; same scorers as universe accounts)"
+   },
+   "tagline": "Reported lead programmer at Dnet / despatchNet, a dispatch-payments start-up",
+   "proposed_by": [
+    {
+     "who": "decashed.eth.loan (Jack Dorsey theory)",
+     "year": 2024,
+     "source": "research/new_candidate_leads.md section 2.4"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "His own public writing was measured: no evidence either way. His public code is Python, outside the code metric.",
+   "summary": "Speculative Dorsey-theory sources describe Westra as the lead programmer of Dnet, whose software was Windows-only, and report a nine-month social-media gap from Jul 2008. Residence, code and identity with a namesake are unverified.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the reported social-media gap."
+   ],
+   "tests": [],
+   "key_dates": [],
+   "unscored": false
+  },
+  "michael-weber": {
+   "display_name": "Michael Weber",
+   "kind": "public_candidate",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Reported operator of AnonymousSpeech and Vistomail, the services Satoshi used in 2008",
+   "proposed_by": [
+    {
+     "who": "Business Insider (as excerpted; original not fetched) and forum threads",
+     "year": 2014,
+     "source": "research/new_candidate_leads.md section 2.5"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Infrastructure witness; untested as a candidate.",
+   "summary": "Weber was reported as the operator of both services Satoshi used in 2008 (the bitcoin.org registrant and the first e-mail addresses). That makes him a potential witness; operating a service Satoshi used is what a vendor looks like. Malmi said Weber was only the domain contact.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): his reported Tokyo residence (UTC+9) against Satoshi's quiet hours."
+   ],
+   "tests": [],
+   "key_dates": [],
+   "unscored": false
+  },
+  "aaron-swartz": {
+   "display_name": "Aaron Swartz",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "aaron_swartz",
+    "label": "217 named-candidate score from his own public corpus/code (298, 1 Dec 2026; same scorers as universe accounts)"
+   },
+   "tagline": "Programmer and activist (died 2013)",
+   "proposed_by": [
+    {
+     "who": "fringe theory (original proposer not recorded in the repo)",
+     "year": null,
+     "source": "research/new_candidate_leads.md section 4"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Fringe theory. His own pre-2009 blog and Hacker News account give small damped writing and knowledge factors; nothing hard to fake.",
+   "summary": "A fringe theory only; the repo records no proposer. Since 1 Dec 2026 he is scored from his own pre-2009 blog and his Hacker News account (aaronsw) with the same scorers as every account: small damped writing and knowledge factors. He died in 2013, before the 7 Mar 2014 post on Satoshi's P2P Foundation account, so 217's 2014 conditional (LR 0.5) applies in the opp_full sensitivity column; the main score is LR 1.",
+   "for": [],
+   "against": [
+    "Sensitivity only (opp_full column; LR 1 in the main score): Under the 2014 conditional: the 7 Mar 2014 'I am not Dorian Nakamoto' post on Satoshi's P2P Foundation account, P(authentic and by the inventor) taken as 0.5; he died in 2013 (LR 0.5)."
+   ],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": false,
+   "evidence_extra": [
+    {
+     "channel": "hard_item",
+     "controllable": false,
+     "direction": "against",
+     "log10_lr": -0.301,
+     "raw_lr": 0.5,
+     "title": "Hard two-sided item (sensitivity only: opp_full)",
+     "detail": "died in 2013, before the 7 Mar 2014 Satoshi-account post (conditional on its authenticity), as 217 scores Sassaman, Kleiman and Kaneko",
+     "source": "analysis/results/fusion/named_candidates.json (2014 conditional); research/new_candidate_leads.md",
+     "counts": false
+    }
+   ]
+  },
+  "john-nash": {
+   "display_name": "John Nash",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "john_nash",
+    "label": "217 named-candidate score from his own public corpus/code (298, 1 Dec 2026; same scorers as universe accounts)"
+   },
+   "tagline": "Mathematician; 'Ideal Money' lectures 2002-15",
+   "proposed_by": [
+    {
+     "who": "Steemit 'Nash is Satoshi' campaign (author later disowned it); Bryan Solstin (podcast)",
+     "year": null,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "His own writing was measured: no evidence either way; no programming record.",
+   "summary": "The Steemit campaigner later admitted running it without caring about its truth. Nash has no programming record and no contact with Satoshi. Since 1 Dec 2026 his own writing is scored with the same writing scorer as every account: no evidence either way.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": false
+  },
+  "gavin-wood": {
+   "display_name": "Gavin Wood",
+   "kind": "public_candidate",
+   "score": {
+    "type": "named217",
+    "slug": "gavin_wood",
+    "label": "217 named-candidate score from his own public corpus/code (298, 1 Dec 2026; same scorers as universe accounts)"
+   },
+   "tagline": "Ethereum co-founder",
+   "proposed_by": [
+    {
+     "who": "Polymarket HBO market outcome (no published argument)",
+     "year": 2024,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Proposed only as a market option. His own pre-2009 writing and code were measured: no evidence either way.",
+   "summary": "Wood appeared only as a betting option in the Oct 2024 HBO market; no published argument was found. Since 1 Dec 2026 his thesis and early C++ library are scored with the same methods as every account: no evidence either way.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": false
+  },
+  "lachesis": {
+   "display_name": "'Lachesis' (BitcoinTalk handle)",
+   "kind": "public_candidate",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Early BitcoinTalk account",
+   "proposed_by": [
+    {
+     "who": "'Doxer' (goldmonkey21, GitHub) stylometry: classified as Satoshi by 9 of 13 models",
+     "year": 2021,
+     "source": "research/literature_review.md, study 19"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Stylometry only (controllable); no hard item.",
+   "summary": "A 2020-21 open-source stylometry project classified this early forum account as Satoshi in 9 of 13 models; forum noise and topic contamination make that weak. The handle appears in the project's BitcoinTalk timing screen without a calibrated hit. Not scored by 217; LR 1.",
+   "for": [],
+   "against": [
+    "No hard evidence against him is known."
+   ],
+   "description": [
+    "Description only, not evidence (controllable under the obfuscation rule): the Doxer classification."
+   ],
+   "tests": [],
+   "key_dates": [],
+   "unscored": false
+  },
+  "finney-sassaman-pair": {
+   "display_name": "Finney and Sassaman as a pair",
+   "kind": "group",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Group or institutional theory (2026)",
+   "proposed_by": [
+    {
+     "who": "Finding Satoshi documentary",
+     "year": 2026,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Not scored by the model: shown at LR 1 with the prior mass of one unit (nominal).",
+   "summary": "The pair absorbs Finney's race alibi, because Sassaman could have been at the keyboard on 18 Apr 2009, but brings no positive evidence beyond what each member has. A pair starts from a far smaller prior (there are M^2 pairs). Not scored.",
+   "for": [],
+   "against": [],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": true
+  },
+  "wright-kleiman-wilson": {
+   "display_name": "Wright, Kleiman and Wilson as a trio",
+   "kind": "group",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Group or institutional theory (2017)",
+   "proposed_by": [
+    {
+     "who": "Phil Wilson (self-claim)",
+     "year": 2017,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Not scored by the model: shown at LR 1 with the prior mass of one unit (nominal).",
+   "summary": "Wilson's three-person story depends on Wright being part of Satoshi, which the UK High Court rejected. Not scored.",
+   "for": [],
+   "against": [],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": true
+  },
+  "small-group-composite": {
+   "display_name": "A small group of developers (composite Satoshi)",
+   "kind": "group",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Group or institutional theory (2025)",
+   "proposed_by": [
+    {
+     "who": "Benjamin Wallace, The Mysterious Mr. Nakamoto; DHS agent Rana Saoud's 2019 'four people in California' claim (hearsay)",
+     "year": 2025,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Not scored by the model: shown at LR 1 with the prior mass of one unit (nominal).",
+   "summary": "Group hypotheses are typically invoked ad hoc to absorb counter-evidence. A single consistent voice across 2.5 years and the single-clock Patoshi miner fit one operator but do not exclude a small team. The DHS FOIA suit (filed 7 Apr 2025) has no ruling found. Not scored.",
+   "for": [],
+   "against": [],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": true
+  },
+  "nsa-us-government": {
+   "display_name": "NSA / US government",
+   "kind": "group",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Group or institutional theory (2013)",
+   "proposed_by": [
+    {
+     "who": "1996 NSA paper 'How to Make a Mint'; Vice 2013; viral 2023 post; Nic Carter's 'lab leak' variant",
+     "year": 2013,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Not scored by the model: shown at LR 1 with the prior mass of one unit (nominal).",
+   "summary": "The 1996 NSA paper is a bank-centred e-cash survey without proof-of-work. Glomar FOIA answers (CIA 2018, FBI) feed the theory but are not evidence. An institution is not a unit of the model. Not scored.",
+   "for": [],
+   "against": [],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": true
+  },
+  "ripple-founders": {
+   "display_name": "Ripple founders (Britto, Schwartz, Bougalis)",
+   "kind": "group",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Group or institutional theory (2025)",
+   "proposed_by": [
+    {
+     "who": "July 2025 social-media theory (reported by Forbes)",
+     "year": 2025,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Not scored by the model: shown at LR 1 with the prior mass of one unit (nominal).",
+   "summary": "The theory followed a large dormant-BTC transfer and a founder's return to social media in July 2025; the repo holds no evidence for it. David Schwartz is also listed individually. Not scored.",
+   "for": [],
+   "against": [],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": true
+  },
+  "corporate-blockstream": {
+   "display_name": "'Corporate Satoshi' / Blockstream",
+   "kind": "group",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Group or institutional theory (2024)",
+   "proposed_by": [
+    {
+     "who": "HBO 'Money Electric' (as noted in the literature review)",
+     "year": 2024,
+     "source": "research/literature_review.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Not scored by the model: shown at LR 1 with the prior mass of one unit (nominal).",
+   "summary": "Mentioned as a group reading in 2024; no evidence. Not scored.",
+   "for": [],
+   "against": [],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": true
+  },
+  "benelux-ecosystem": {
+   "display_name": "Benelux cryptography ecosystem",
+   "kind": "group",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Group or institutional theory (2022)",
+   "proposed_by": [
+    {
+     "who": "Jens Ducree, arXiv:2206.10257",
+     "year": 2022,
+     "source": "research/literature_review.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Not scored by the model: shown at LR 1 with the prior mass of one unit (nominal).",
+   "summary": "A qualitative profile pointing to a Benelux cryptography ecosystem with transatlantic links; speculative and not a named person. Not scored.",
+   "for": [],
+   "against": [],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": true
+  },
+  "european-computer-collective": {
+   "display_name": "'European computer collective'",
+   "kind": "group",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Group or institutional theory (2013)",
+   "proposed_by": [
+    {
+     "who": "International Business Times",
+     "year": 2013,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Not scored by the model: shown at LR 1 with the prior mass of one unit (nominal).",
+   "summary": "Cited by Wikipedia; the article was not read by the project, so its content is unverified. Not scored.",
+   "for": [],
+   "against": [],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": true
+  },
+  "samsung-toshiba-nakamichi-motorola": {
+   "display_name": "Samsung-Toshiba-Nakamichi-Motorola",
+   "kind": "group",
+   "score": {
+    "type": "fixed",
+    "log10": 0.0,
+    "label": "not scored by 217; entered at LR 1 (no evidence either way)"
+   },
+   "tagline": "Group or institutional theory (2022)",
+   "proposed_by": [
+    {
+     "who": "meme (tweeted by Elon Musk, 9 Mar 2022)",
+     "year": 2022,
+     "source": "research_notes/Historical Satoshi candidates ranked/other_candidates_census.md"
+    }
+   ],
+   "status": "OPEN",
+   "status_reason": "Not scored by the model: shown at LR 1 with the prior mass of one unit (nominal).",
+   "summary": "The name read as syllables of four brands; universally treated as a joke. Not scored.",
+   "for": [],
+   "against": [],
+   "description": [],
+   "tests": [],
+   "key_dates": [],
+   "unscored": true
+  }
+ }
+}

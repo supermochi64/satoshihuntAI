@@ -1,0 +1,12 @@
+row label 2008Q4 2009Q1 2009Q2 2009Q3 2009Q4 2010Q1 2010Q2 2010Q3 2010Q4 note
+0 {Satoshi (reference)} 1 1 1 1 2 2 2 2 2 {--}
+1 {1\enspace L-591, Slashdot} 2 2 1 2 1 0 1 0 0 {$-0.40$ / 0.018}
+2 {2\enspace L-564, Usenet} 2 2 2 2 2 1 1 1 1 {$-0.26$ / 0.269}
+3 {3\enspace L-349, Reddit} 1 2 1 0 0 0 0 2 2 {${+}0.07$ / 0.475}
+4 {4\enspace L-796, no source} nan nan nan nan nan nan nan nan nan {no data}
+5 {5\enspace L-686, no source} nan nan nan nan nan nan nan nan nan {no data}
+6 {6\enspace L-834, no source} nan nan nan nan nan nan nan nan nan {no data}
+7 {7\enspace L-847, no source} nan nan nan nan nan nan nan nan nan {no data}
+8 {8\enspace L-223, Usenet} 0 0 0 0 2 0 0 0 0 {$-0.05$ / 0.638}
+9 {9\enspace L-522, no source} nan nan nan nan nan nan nan nan nan {no data}
+10 {10\enspace L-772, Usenet} 2 2 1 2 2 2 1 1 1 {$-0.46$ / 0.034}

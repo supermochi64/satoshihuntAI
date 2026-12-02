@@ -1,0 +1,128 @@
+{
+ "min_words": 3000,
+ "keep": "all",
+ "usenet_early_pool": 33623,
+ "usenet_all_pool": 38308,
+ "lists_early_pool": 2940,
+ "era_pairs_train": 957,
+ "cross_venue_pairs_train": 78,
+ "usenet_cross_era_heldout": {
+  "n": 957,
+  "pool": 33623,
+  "median_rank": 7,
+  "top1": 0.294,
+  "top10": 0.541,
+  "top100": 0.766,
+  "top1pct": 0.853
+ },
+ "list_to_usenet_cross_venue_heldout": {
+  "n": 79,
+  "pool": 38308,
+  "median_rank": 49,
+  "top1": 0.127,
+  "top10": 0.354,
+  "top100": 0.557,
+  "top1pct": 0.684
+ },
+ "cross_venue_true_score_p10_p50_p90": [
+  -5.2,
+  2.05,
+  6.68
+ ],
+ "cross_venue_best_stranger_p10_p50_p90": [
+  3.8,
+  6.17,
+  10.42
+ ],
+ "named_email_cross_era": [
+  {
+   "who": "adam_back",
+   "target": "email:1",
+   "query": "email:2",
+   "rank": 60,
+   "score": 0.63
+  },
+  {
+   "who": "hal_finney",
+   "target": "email:1",
+   "query": "email:2",
+   "rank": 2,
+   "score": 9.0
+  },
+  {
+   "who": "hal_finney",
+   "target": "email:1",
+   "query": "email:3",
+   "rank": 38,
+   "score": 4.72
+  },
+  {
+   "who": "hal_finney",
+   "target": "email:2",
+   "query": "email:3",
+   "rank": 79,
+   "score": 3.97
+  },
+  {
+   "who": "wei_dai",
+   "target": "email:1",
+   "query": "email:2",
+   "rank": 310,
+   "score": 1.8
+  },
+  {
+   "who": "mike_hearn_pre2009",
+   "target": "email:1",
+   "query": "email:2",
+   "rank": 10,
+   "score": -0.1
+  },
+  {
+   "who": "james_a_donald",
+   "target": "email:1",
+   "query": "email:2",
+   "rank": 1,
+   "score": 8.14
+  },
+  {
+   "who": "james_a_donald",
+   "target": "email:1",
+   "query": "email:3",
+   "rank": 5,
+   "score": 4.8
+  },
+  {
+   "who": "james_a_donald",
+   "target": "email:2",
+   "query": "email:3",
+   "rank": 1,
+   "score": 9.82
+  },
+  {
+   "who": "dave_kleiman",
+   "target": "email:1",
+   "query": "email:2",
+   "rank": 1413,
+   "score": -3.33
+  },
+  {
+   "who": "ian_grigg",
+   "target": "email:1",
+   "query": "email:2",
+   "rank": 2,
+   "score": 9.7
+  }
+ ],
+ "named_summary": {
+  "n": 11,
+  "pool": 41248,
+  "median_rank": 10,
+  "top1": 0.182,
+  "top10": 0.545,
+  "top100": 0.818,
+  "top1pct": 0.909
+ },
+ "satoshi_email_vs_forum_score": -0.09,
+ "satoshi_email_rank_of_own_forum_profile": 566,
+ "satoshi_email_best_score": 12.69
+}

@@ -1,0 +1,6 @@
+x label plain obf
+0 {Layout} 0.8096 0.0037
+1 {Naming} 0.3708 0.0779
+2 {Layout+naming} 0.7849 0.0037
+3 {Robust (struct.)} 0.5600 0.5476
+4 {Robust fusion} 0.7454 0.7466

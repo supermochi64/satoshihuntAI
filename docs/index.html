@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satoshi Case File: Candidate Ranking</title>
+<meta name="description" content="A probabilistic ranking of the people publicly proposed or found by screens as Satoshi Nakamoto. No one is identified.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06090f">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306090f'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='%23e3ad55' stroke-width='2.4'/%3E%3Cpath d='M19 19l7 7' stroke='%23e3ad55' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the ranking</a>
+<div class="scan" aria-hidden="true"></div>
+
+<header class="topbar" id="top">
+  <div class="topbar-in">
+    <a class="brand" href="#board" aria-label="Satoshi case file, back to the ranking">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span class="brand-text"><span class="brand-case">CASE 2008-10-31</span><span class="brand-title">The Satoshi File</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#board">Ranking</a>
+      <a href="#activity" hidden>Activity</a>
+      <a href="#atlas" hidden>Zones</a>
+      <a href="#method">Method</a>
+      <a href="paper.pdf">Paper</a>
+    </nav>
+    <span class="data-badge" id="dataBadge" role="status">loading data</span>
+  </div>
+</header>
+
+<main id="main">
+  <!-- RANKING BOARD -->
+  <section class="section" id="board" aria-labelledby="boardTitle">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow mono">FILE 100 · SUSPECT BOARD</p>
+        <h2 id="boardTitle" class="display">The ranking</h2>
+        <p class="section-sub" id="boardSub"></p>
+      </header>
+
+      <form class="controls" id="controls" role="search" aria-label="Filter the ranking">
+        <div class="ctl ctl-search">
+          <label for="q" class="ctl-label mono">Search</label>
+          <input id="q" type="search" placeholder="name, codename, tagline…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="ctl">
+          <label for="fKind" class="ctl-label mono">Kind</label>
+          <select id="fKind"><option value="">All kinds</option></select>
+        </div>
+        <div class="ctl">
+          <label for="fStatus" class="ctl-label mono">Status</label>
+          <select id="fStatus">
+            <option value="">All statuses</option>
+            <option value="OPEN">Open</option>
+            <option value="WEAK">Weak</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+        </div>
+        <div class="ctl">
+          <span class="ctl-label mono" id="scaleLabel">Share scale</span>
+          <div class="seg" role="group" aria-labelledby="scaleLabel">
+            <button type="button" id="scaleLog" aria-pressed="true">log</button>
+            <button type="button" id="scaleLin" aria-pressed="false">linear</button>
+          </div>
+        </div>
+        <p class="count mono" id="count" aria-live="polite"></p>
+      </form>
+
+      <div class="table-wrap">
+        <table class="rank-table" id="rankTable">
+          <caption class="sr-only">Candidates ranked by posterior probability. Select a name to open the case file.</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="c-rank" data-sort="rank"><button type="button">#</button></th>
+              <th scope="col" class="c-name" data-sort="name"><button type="button">Name or codename</button></th>
+              <th scope="col" class="c-kind" data-sort="kind"><button type="button">Kind</button></th>
+              <th scope="col" class="c-zone" data-sort="zone" hidden><button type="button" title="Most likely UTC offset (named entries, private build) or region band (codenamed leads, public build). Description only (controllable).">Zone</button></th>
+              <th scope="col" class="c-status" data-sort="status"><button type="button">Status</button></th>
+              <th scope="col" class="c-lr num" data-sort="lr"><button type="button">log<sub>10</sub> LR</button></th>
+              <th scope="col" class="c-post num" data-sort="posterior"><button type="button">Posterior</button></th>
+              <th scope="col" class="c-share" data-sort="share"><button type="button">Share of listed</button></th>
+            </tr>
+          </thead>
+          <tbody id="rowsTop"></tbody>
+          <tbody id="rowsBeyond"></tbody>
+        </table>
+        <p class="empty" id="emptyMsg" hidden>No entry matches these filters.</p>
+      </div>
+      <p class="table-foot" id="tableFoot"></p>
+    </div>
+  </section>
+
+  <!-- ACTIVITY LEDGER -->
+  <section class="section act-section" id="activity" aria-labelledby="actTitle" hidden>
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow mono">FILE 150 · ACTIVITY LEDGER</p>
+        <h2 id="actTitle" class="display">Activity ledger</h2>
+        <p class="section-sub" id="actSub"></p>
+        <p class="act-flag" id="actFlag" hidden></p>
+      </header>
+
+      <div class="act-panel">
+        <h3 class="panel-h">Satoshi's calendar <span>daily events, UTC, Aug 2008 to Apr 2011 · hover a day</span></h3>
+        <div class="act-scroll" id="actCalendar"></div>
+        <div class="cal-foot" id="actCalFoot"></div>
+      </div>
+
+      <div class="act-panel">
+        <h3 class="panel-h">Comparison grid <span>same month axis for every row · amber curtain = Satoshi's monthly intensity</span></h3>
+        <div class="controls act-controls" id="actControls" role="group" aria-label="Comparison grid options">
+          <div class="ctl">
+            <span class="ctl-label mono" id="actShowL">Show</span>
+            <div class="seg" role="group" aria-labelledby="actShowL">
+              <button type="button" data-show="top" aria-pressed="true">top 25</button>
+              <button type="button" data-show="testable" aria-pressed="false">all testable</button>
+              <button type="button" data-show="named" aria-pressed="false">named only</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label mono" id="actSortL">Sort</span>
+            <div class="seg" role="group" aria-labelledby="actSortL">
+              <button type="button" data-sort="rank" aria-pressed="true">rank</button>
+              <button type="button" data-sort="r" aria-pressed="false" title="Most complementary first; press again to reverse">r ↑</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label mono" id="actOvL">Overlay</span>
+            <div class="seg" role="group" aria-labelledby="actOvL">
+              <button type="button" id="actOverlay" aria-pressed="true" title="Show Satoshi's monthly intensity behind every row">Satoshi curtain</button>
+            </div>
+          </div>
+          <p class="count mono" id="actCount" aria-live="polite"></p>
+        </div>
+        <p class="act-legend">
+          <span class="lg"><i class="sw a3"></i>Satoshi</span>
+          <span class="lg"><i class="sw c3"></i>entry, scaled to its own peak</span>
+          <span class="lg"><i class="lg-bar neg"></i><b>Complementary</b> r&nbsp;&lt;&nbsp;0: busy when Satoshi is quiet</span>
+          <span class="lg"><i class="lg-bar pos"></i><b>Co-active</b> r&nbsp;&gt;&nbsp;0: busy together, often topical</span>
+          <span class="lg lg-ctrl">Controllable family: damped, can only raise a score</span>
+        </p>
+        <div class="act-scroll act-gridwrap" id="actGrid"></div>
+        <p class="table-foot" id="actFoot"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIME-ZONE ATLAS -->
+  <section class="section act-section" id="atlas" aria-labelledby="tzTitle" hidden>
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow mono">FILE 160 · TIME-ZONE ATLAS</p>
+        <h2 id="tzTitle" class="display">Time-zone atlas</h2>
+        <p class="section-sub" id="tzSub"></p>
+        <p class="act-flag" id="tzFlag" hidden></p>
+      </header>
+      <div class="act-panel">
+        <h3 class="panel-h">Most likely UTC offset per entry <span>description only (controllable) · amber ridge = Satoshi's posterior</span></h3>
+        <div class="controls act-controls" id="tzControls" role="group" aria-label="Time-zone atlas options">
+          <div class="ctl">
+            <span class="ctl-label mono" id="tzShowL">Show</span>
+            <div class="seg" role="group" aria-labelledby="tzShowL">
+              <button type="button" data-show="top" aria-pressed="true">top 25</button>
+              <button type="button" data-show="all" aria-pressed="false">all</button>
+              <button type="button" data-show="named" aria-pressed="false">named only</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label mono" id="tzSortL">Sort</span>
+            <div class="seg" role="group" aria-labelledby="tzSortL">
+              <button type="button" data-sort="rank" aria-pressed="true">rank</button>
+              <button type="button" data-sort="zone" aria-pressed="false">zone</button>
+            </div>
+          </div>
+          <p class="count mono" id="tzCount" aria-live="polite"></p>
+        </div>
+        <p class="act-legend">
+          <span class="lg"><i class="lg-ridge"></i>Satoshi's offset posterior</span>
+          <span class="lg"><i class="lg-dot"></i>entry MAP and 68&nbsp;% interval</span>
+          <span class="lg"><i class="lg-cap"></i>region band only (codenamed, public)</span>
+          <span class="lg"><i class="lg-grad"></i>hour-profile r with Satoshi: low → high</span>
+          <span class="lg lg-ctrl">Description only (controllable): never counts against anyone</span>
+        </p>
+        <div class="act-scroll act-gridwrap" id="tzGrid"></div>
+        <p class="table-foot" id="tzFoot"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section class="section" id="method" aria-labelledby="methodTitle">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow mono">FILE 200 · METHOD</p>
+        <h2 id="methodTitle" class="display">How the numbers are made</h2>
+        <p class="section-sub">A Bayesian model over every identity in the data. Each piece of evidence becomes a likelihood ratio (LR); the posterior says how much the evidence moves one identity against everyone else, including people who are not in the data at all.</p>
+      </header>
+      <aside class="weighting" id="weighting" aria-label="Weighting change of 26 November" hidden></aside>
+      <div class="method-grid" id="methodModel"></div>
+      <div class="formula-block" id="formula"></div>
+
+      <h3 class="sub-h">Evidence channels</h3>
+      <p class="sub-p">The obfuscation rule: Satoshi is assumed to have disguised his writing, code layout, clock and hours. Channels he could control may only raise a score, through the disguise mixture. They never count against anyone.</p>
+      <div class="table-wrap"><table class="data-table" id="channelsTable"></table></div>
+
+      <h3 class="sub-h" id="actMethodH" hidden>Activity family</h3>
+      <div id="actMethod" hidden></div>
+
+      <h3 class="sub-h" id="tzMethodH" hidden>Timing profile (description only)</h3>
+      <div id="tzMethod" hidden></div>
+
+      <h3 class="sub-h">Distribution of log<sub>10</sub> LR</h3>
+      <div id="histogram" class="chart-box"></div>
+
+      <h3 class="sub-h">Sensitivity</h3>
+      <p class="sub-p">How the headline numbers move when the model's assumptions change. PI is the share of the prior given to precursor authors, Q the weight of the disguise mixture, EPS the chance of publishing under one's real name.</p>
+      <div id="sensTables"></div>
+
+      <h3 class="sub-h">Nulls: methods that found nothing</h3>
+      <ul class="nulls" id="nulls"></ul>
+
+      <div class="links-row">
+        <a class="btn btn-primary" href="paper.pdf">Read the paper (PDF)</a>
+        <a class="btn" href="#" id="repoLink">Source code and data on GitHub</a>
+      </div>
+
+      <aside class="disclaimer" id="disclaimer" aria-labelledby="discTitle">
+        <p class="disc-stamp" aria-hidden="true">NOTICE</p>
+        <h3 id="discTitle" class="mono">Disclaimer</h3>
+        <p id="disclaimerText"></p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p class="mono" id="footMeta"></p>
+    <p>Public data only. Private individuals who entered through our own screens are codenamed. <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<!-- CASE FILE (dossier) -->
+<div class="dossier-layer" id="dossierLayer" hidden>
+  <div class="dossier-scrim" data-close="1"></div>
+  <div class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" tabindex="-1"></div>
+</div>
+
+<noscript><p class="noscript">This page needs JavaScript to draw the ranking. The raw data is in <a href="data/candidates.json">data/candidates.json</a>.</p></noscript>
+
+<script src="data/candidates.js"></script>
+<script src="data/activity.js"></script>
+<script src="data/timezone.js"></script>
+<script src="assets/site.js"></script>
+<script>
+/* Boot: public data -> optional private override -> mock fallback -> activity (public, private overlay, mock) -> start. No fetch(), so file:// works. */
+(function () {
+  var pub = window.SATOSHI_RANKING;
+  var info = { source: pub ? "public" : "none", publicData: pub || null, activity: window.SATOSHI_ACTIVITY ? "public" : "none", timezone: window.SATOSHI_TIMEZONE ? "public" : "none" };
+  function load(src, done) {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { done(true); };
+    s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); done(false); };
+    document.body.appendChild(s);
+  }
+  function start() { if (window.SatoshiSite) window.SatoshiSite.start(info); }
+  /* The private files are never published, so do not request them on GitHub Pages or with ?public */
+  var pages = /\.github\.io$/i.test(location.hostname);
+  var skip = /(^|[?&])public\b/.test(location.search) || pages;
+  /* optional data family: private overlay (local only) -> mock fallback (never on GitHub Pages) */
+  function family(key, pubVar, privSrc, privVar, mockSrc, done) {
+    function mock() {
+      if (window[pubVar] || window[privVar] || pages) return done();
+      load(mockSrc, function (ok) { if (ok && window[pubVar]) info[key] = "mock"; done(); });
+    }
+    if (skip) return mock();
+    load(privSrc, function (ok) { if (ok && window[privVar]) info[key] = "private"; mock(); });
+  }
+  function activity() {
+    family("activity", "SATOSHI_ACTIVITY", "data/activity.private.js", "SATOSHI_ACTIVITY_PRIVATE", "assets/mock-activity.js", function () {
+      family("timezone", "SATOSHI_TIMEZONE", "data/timezone.private.js", "SATOSHI_TIMEZONE_PRIVATE", "assets/mock-timezone.js", start);
+    });
+  }
+  function afterPrivate() {
+    if (window.SATOSHI_RANKING) return activity();
+    load("assets/mock-data.js", function (ok) { if (ok && window.SATOSHI_RANKING) info.source = "mock"; activity(); });
+  }
+  if (skip) return afterPrivate();
+  load("data/candidates.private.js", function (ok) {
+    if (ok && (window.SATOSHI_RANKING_PRIVATE || (window.SATOSHI_RANKING && window.SATOSHI_RANKING !== pub))) info.source = "private";
+    afterPrivate();
+  });
+})();
+</script>
+</body>
+</html>

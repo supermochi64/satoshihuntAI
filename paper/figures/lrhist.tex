@@ -1,0 +1,18 @@
+% Histogram of log10 LR over the universe units (LR > 1 only; LR = 1 count in the caption).
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=6.2cm, ymode=log, ymin=0.5, ymax=1e6, xmin=0, xmax=7.2,
+  xlabel={$\log_{10}\mathrm{LR}_i$ (main setting)}, ylabel={Number of universe units},
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  axis x line*=bottom, axis y line*=left, tick align=outside, ymajorgrids, grid style={black!12},
+  log origin=infty, xtick={0,1,...,7},
+  legend style={font=\tiny, at={(0.40,0.98)}, anchor=north west, draw=black!25}, legend cell align=left,
+]
+\addplot[ybar interval, fill=colData!55, draw=colData!90!black] table[x=lo, y=count] {figures/data/lrhist_closed.dat};
+\addlegendentry{main setting}
+\draw[colLead, thick] (axis cs:\TopLogExact,0.5) -- (axis cs:\TopLogExact,3e3) node[above, font=\tiny, align=center, text=colLead!80!black] {best\\lead};
+\draw[colPre, thick] (axis cs:4.58,0.5) -- (axis cs:4.58,3e2) node[above, font=\tiny, align=center, text=colPre!80!black] {precursor\\term, PI 0.2};
+\draw[colPub, thick] (axis cs:2.383,0.5) -- (axis cs:2.383,3e3) node[above, font=\tiny, align=center, text=colPub!80!black] {Back};
+\draw[black, thick, densely dotted] (axis cs:\LogM,0.5) -- (axis cs:\LogM,3e4) node[above, font=\tiny, align=center] {even odds\\$M(1-C)/C$};
+\end{axis}
+\end{tikzpicture}

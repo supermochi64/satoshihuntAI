@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, data summaries or paper, please cite it as below."
+type: software
+title: "Who was Satoshi Nakamoto? A disguise-aware, public-data search"
+abstract: >-
+  An open, reproducible attempt to identify the author of Bitcoin from public
+  data alone, under the explicit assumption that the author disguised every
+  controllable feature. Obfuscation-robust prose and code comparisons,
+  server-side timing, on-chain records and physical alibis are calibrated and
+  fused in a likelihood-ratio model over 7.4 million identities.
+  Nobody is identified: in the main setting, which weights the project's own
+  measurements (no precursor prior), the best single posterior is 0.148 %,
+  and 48 % of the probability remains with people outside the data. The
+  earlier precursor-weighted setting (best 0.75 %, 45 % outside) is kept as a
+  sensitivity analysis.
+authors:
+  - name: "Satoshi Identification Project"
+version: "1.1"
+date-released: "2026-12-02"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Satoshi Nakamoto
+  - Bitcoin
+  - authorship attribution
+  - stylometry
+  - adversarial stylometry
+  - code authorship
+  - Bayesian evidence fusion
+  - blockchain forensics

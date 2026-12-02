@@ -1,0 +1,1455 @@
+[
+  {
+    "slug": "nick-szabo",
+    "name": "Nick Szabo",
+    "birth_year": 1964,
+    "residence_2008_2011": "UNVERIFIED. US-based; JD from GWU (Washington DC) 2006; Popper (2015) said he grew up in Washington state and 'now lives in California'. No source for 2008-2011.",
+    "utc_offset_2008_2011": [
+      -5,
+      -4,
+      -8,
+      -7
+    ],
+    "utc_offset_note": "UNVERIFIED: if DC area, EST -5/EDT -4; if West Coast, PST -8/PDT -7 (US DST 2nd Sun Mar to 1st Sun Nov).",
+    "english_variety": "American",
+    "english_variety_note": "US-born and US-educated (inference). No spelling-habit study found. Aston Univ. 2014 stylometry found him the closest match to the whitepaper.",
+    "cpp_windows_evidence": {
+      "level": "none",
+      "note": "No evidence found. Wei Dai: 'Nick isn't known for being a C++ programmer.'"
+    },
+    "prior_ecash_work": "bit gold (designed 1998, blog post Dec 2005, never implemented); smart contracts (1997); Secure Property Titles (1998).",
+    "knew_satoshi": "No documented contact. Satoshi's 2008 draft omitted bit gold, and Wei Dai told Satoshi about it in Aug 2008. Satoshi credited Bitgold on bitcointalk on 20 Jul 2010 (secondary sources).",
+    "alive_after_2011": true,
+    "death_date": null,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2005-12-29T22:16:00Z",
+        "event": "The first comment on the 'Bit gold' post (URL /2005/12/) dates from 2005, but the post header now shows 27 Dec 2008. This shows the post was re-dated after the whitepaper. It is a conflict, not an alibi.",
+        "source": "https://unenumerated.blogspot.com/2005/12/bit-gold.html",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2008-04 (URL date) / displayed 2008-12-27",
+        "event": "'Bit gold markets' post (URL /2008/04/) re-dated to 27 Dec 2008. It contains the comment 'Anybody want to help me code one up?', which the page labels Anonymous and the press attributes to Szabo.",
+        "source": "https://unenumerated.blogspot.com/2008/04/bit-gold-markets.html",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2026-04-22",
+        "event": "Blackburn activity-rhythm analysis (Finding Satoshi) calls Szabo 'inconceivable' as Satoshi.",
+        "source": "https://www.theblock.co/news/ecosystems/2026-04-22-finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators-398423",
+        "strength": "weak"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2014-07",
+        "quote_or_summary": "\"I'm afraid you got it wrong doxing me as Satoshi, but I'm used to it\" (email to Dominic Frisby)",
+        "source": "https://en.wikipedia.org/wiki/Nick_Szabo"
+      },
+      {
+        "date": "2015-05",
+        "quote_or_summary": "\"I'm not Satoshi\" (to Nathaniel Popper, NYT)",
+        "source": "https://gizmodo.com/nick-szabo-is-probably-satoshi-nakamoto-1704755126"
+      },
+      {
+        "date": "2015",
+        "quote_or_summary": "\"All this speculation is flattering, but wrong—I am not Satoshi\" (as quoted by Fortune)",
+        "source": "https://fortune.com/2018/10/31/satoshi-identity/"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nick_Szabo",
+      "https://knkx.org/post/author-says-mysterious-bitcoin-creator-may-be-programmer-washington-state",
+      "https://gizmodo.com/nick-szabo-is-probably-satoshi-nakamoto-1704755126",
+      "https://www.nbcnews.com/id/wbna54968214",
+      "https://gwern.net/doc/bitcoin/2008-nakamoto",
+      "https://unenumerated.blogspot.com/2005/12/bit-gold.html",
+      "https://unenumerated.blogspot.com/2008/04/bit-gold-markets.html",
+      "http://unenumerated.blogspot.com/2011/05/bitcoin-what-took-ye-so-long.html",
+      "https://coinmarketcap.com/academy/article/satoshi-files-nick-szabo",
+      "https://fortune.com/2018/10/31/satoshi-identity/",
+      "https://miseschrist.com/2014/04/30/satoshi-revealed-an-inside-look-at-the-man-behind-bitcoin/",
+      "https://www.dlnews.com/articles/people-culture/polymarket-punters-bet-usd-13-million-on-bitcoin-creator/"
+    ]
+  },
+  {
+    "slug": "hal-finney",
+    "name": "Hal Finney",
+    "birth_year": 1956,
+    "residence_2008_2011": "Santa Barbara, California (moved there in 1991; worked for PGP Corp. from home until retiring in early 2011).",
+    "utc_offset_2008_2011": [
+      -8,
+      -7
+    ],
+    "utc_offset_note": "US Pacific: PST UTC-8, PDT UTC-7 (2nd Sun Mar to 1st Sun Nov).",
+    "english_variety": "American",
+    "english_variety_note": "US-born and educated (Caltech). No spelling study found. Juola (2014) found his writing the closest yet to Satoshi's, but Satoshi's emails to Finney matched Satoshi's other writing more than Finney's.",
+    "cpp_windows_evidence": {
+      "level": "unknown",
+      "note": "No MSVC/Windows evidence found. Lopp: RPOW code uses tabs, snake_case and block comments, unlike Satoshi's spaces, camelCase and // comments. Finney: 'my style is completely different from Satoshi's.'"
+    },
+    "prior_ecash_work": "RPOW (reusable proof of work, 2004); PGP developer; cypherpunk remailers.",
+    "knew_satoshi": "Documented correspondence: he received the first tx (10 BTC, block 170, 12 Jan 2009) and emailed Satoshi for several days around the Jan 2009 launch with bug reports. Forbes saw the emails.",
+    "alive_after_2011": true,
+    "death_date": "2014-08-28",
+    "key_alibis": [
+      {
+        "timestamp_utc": "2009-04-18T15:00:00Z/16:18:00Z",
+        "event": "Ran a 10-mile race in Santa Barbara (bib 591, photographed), 08:00 to about 09:18 PDT. Satoshi emailed Mike Hearn at 16:16 UTC (2 minutes before Finney finished). Block 11408 (Patoshi) was mined at 15:55 UTC and confirmed the tx to Hearn.",
+        "source": "https://blog.lopp.net/hal-finney-was-not-satoshi-nakamoto/",
+        "strength": "strong"
+      },
+      {
+        "timestamp_utc": "2009-01-10",
+        "event": "Debug log shows Finney's node (207.71.226.132, Silicon Beach Communications) and Satoshi's node (68.164.57.219, a different CA ISP) as separate peers.",
+        "source": "https://blog.lopp.net/hal-finney-was-not-satoshi-nakamoto/",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2010-08-14/2010-08-15",
+        "event": "Attended the Singularity Summit while Satoshi made 4 code check-ins and 17 forum posts.",
+        "source": "https://blog.lopp.net/hal-finney-was-not-satoshi-nakamoto/",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2009-01-12",
+        "event": "Received the first Bitcoin tx (block 170) from Satoshi. For a sole-Satoshi theory he would have been transacting and emailing with himself.",
+        "source": "https://bitcointalk.org/index.php?topic=155054.0",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2009-08",
+        "event": "ALS diagnosis (announced 5 Oct 2009). He stopped running in Nov 2009, his typing slowed sharply, and he retired in early 2011, yet Satoshi stayed very active through 2010.",
+        "source": "https://bitcointalk.org/index.php?topic=155054.0",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2026-04-22",
+        "event": "Finding Satoshi argues the race alibi is compatible with a two-person Satoshi (Finney code, Sassaman prose).",
+        "source": "https://decrypt.co/365075/finding-satoshi-makes-the-case-for-hal-finney-len-sassaman-as-bitcoin-co-creators",
+        "strength": "disputed"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2014-03-25",
+        "quote_or_summary": "Denied inventing Bitcoin in an email to Forbes; \"I've done some changes to the Bitcoin code, and my style is completely different from Satoshi's.\"",
+        "source": "https://www.forbes.com/sites/andygreenberg/2014/03/25/satoshi-nakamotos-neighbor-the-bitcoin-ghostwriter-who-wasnt/"
+      },
+      {
+        "date": "2013-03-19",
+        "quote_or_summary": "'Bitcoin and me': treats Satoshi as a separate person ('Satoshi's true identity has become a mystery'); no explicit denial.",
+        "source": "https://bitcointalk.org/index.php?topic=155054.0"
+      },
+      {
+        "date": "2026-04-22",
+        "quote_or_summary": "Widow Fran Finney: he 'just laughed and said no' when asked; but 'Yes, I think he did help build it.'",
+        "source": "https://www.theblock.co/news/ecosystems/2026-04-22-finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators-398423"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hal_Finney_(computer_scientist)",
+      "https://www.independent.com/obits/2014/09/02/hal-finney/",
+      "https://www.bostonglobe.com/metro/obituaries/2014/08/31/hal-finney-cryptographer-and-bitcoin-pioneer-dies/7aFf8qJ1ixkF98m7QU76RP/story.html",
+      "https://blog.lopp.net/hal-finney-was-not-satoshi-nakamoto/",
+      "https://bitcointalk.org/index.php?topic=155054.0",
+      "https://www.lesswrong.com/posts/bshZiaLefDejvPKuS/dying-outside",
+      "https://www.forbes.com/sites/andygreenberg/2014/03/25/satoshi-nakamotos-neighbor-the-bitcoin-ghostwriter-who-wasnt/",
+      "https://www.techmeme.com/140325/p44",
+      "https://www.tradingview.com/news/cointelegraph:0ffdf9060094b:0-bitcoin-pioneer-hal-finney-can-t-be-satoshi-nakamoto-new-analysis-suggests/",
+      "https://developers.slashdot.org/story/14/08/30/0018221/hal-finney-pgp-and-bitcoin-pioneer-dies-at-58",
+      "https://www.theblock.co/news/ecosystems/2026-04-22-finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators-398423",
+      "https://decrypt.co/365075/finding-satoshi-makes-the-case-for-hal-finney-len-sassaman-as-bitcoin-co-creators"
+    ]
+  },
+  {
+    "slug": "adam-back",
+    "name": "Adam Back",
+    "birth_year": 1970,
+    "residence_2008_2011": "Malta from 2009 (Telegraph, 2026). 2008 residence (presumably UK) and the exact move month are UNVERIFIED.",
+    "utc_offset_2008_2011": [
+      0,
+      1,
+      2
+    ],
+    "utc_offset_note": "Malta CET UTC+1 / CEST UTC+2 (last Sun Mar to last Sun Oct) from 2009; if in the UK in 2008, GMT UTC+0 / BST UTC+1.",
+    "english_variety": "British",
+    "english_variety_note": "London-born, Exeter PhD. The NYT 2026 analysis cites British spellings, double spaces after full stops, 'bloody', and mixed e-mail/email. Satoshi also mixed British and American spellings.",
+    "cpp_windows_evidence": {
+      "level": "some",
+      "note": "Known pre-2009 code (hashcash) is Unix C/snake_case; an advocacy-site analysis finds 1/12 traits matching Bitcoin v0.1's Windows/MFC-style C++. He wrote C++ at Blockstream post-2014. No pre-2009 MSVC evidence found."
+    },
+    "prior_ecash_work": "Hashcash proof-of-work (1997, cited in the whitepaper); 1997 posts combining hashcash with b-money; Zero-Knowledge Systems (Freedom network); Credentica consulting.",
+    "knew_satoshi": "Documented: Satoshi emailed him on 20 Aug 2008 about the hashcash citation; he replied on 21 Aug 2008 pointing to b-money; Satoshi wrote again on 10 Jan 2009 announcing the release. Released in the COPA v Wright trial (Feb 2024). Back declined to provide metadata to the NYT.",
+    "alive_after_2011": true,
+    "death_date": null,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2008-08-20/2008-08-21",
+        "event": "Received and answered Satoshi's first known email. Exculpatory unless self-sent (the NYT speculates a ruse, with no evidence).",
+        "source": "https://www.opencrypto.org/2024-02-22-witnesses-satoshi-correspondence/",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2008-11 to 2011-04",
+        "event": "Near-silent on the Cryptography list during Satoshi's activity; first public Bitcoin comment June 2011, about 6 weeks after Satoshi's last message. This is a conflict pattern, not an alibi.",
+        "source": "https://bravenewcoin.com/insights/new-york-times-names-adam-back-as-bitcoins-creator-but-the-evidence-falls-short",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2026-04-22",
+        "event": "Blackburn: Satoshi active about 06:00-22:00 PST (15:00-07:00 Malta time); Back 'inconceivable'.",
+        "source": "https://www.theblock.co/news/ecosystems/2026-04-22-finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators-398423",
+        "strength": "moderate"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2020",
+        "quote_or_summary": "Denied the Barely Sociable claim.",
+        "source": "https://en.wikipedia.org/wiki/Adam_Back"
+      },
+      {
+        "date": "2024-10-08",
+        "quote_or_summary": "HBO Money Electric: \"I thought you might think I'm Satoshi. And I don't want that to be on the record, really.\"",
+        "source": "https://web.archive.org/web/20251118194937/https://www.theregister.com/2024/10/09/satoshi_nakamoto_suspect_hbo_bitcoin/"
+      },
+      {
+        "date": "2026-04-08",
+        "quote_or_summary": "X: \"i'm not satoshi, but I was early in laser focus on the positive societal implications of cryptography\"; evidence is a \"combination of coincidence and similar phrases from people with similar experience and interests\".",
+        "source": "https://techcrunch.com/2026/04/08/british-cryptographer-adam-back-denies-nyt-report-that-he-is-bitcoin-creator-satoshi-nakamoto/"
+      },
+      {
+        "date": "2026-04-08",
+        "quote_or_summary": "Blockstream: \"Dr. Adam Back has consistently stated that he is not Satoshi Nakamoto.\"",
+        "source": "https://bravenewcoin.com/insights/new-york-times-names-adam-back-as-bitcoins-creator-but-the-evidence-falls-short"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Adam_Back",
+      "https://www.yahoo.com/news/articles/british-computer-scientist-suspected-bitcoin-122354440.html",
+      "https://www.nytimes.com/2026/04/08/business/bitcoin-satoshi-nakamoto-identity-adam-back.html",
+      "https://www.theblock.co/post/396663/nyt-investigation-suggests-adam-back-may-be-satoshi-nakamoto",
+      "https://bravenewcoin.com/insights/new-york-times-names-adam-back-as-bitcoins-creator-but-the-evidence-falls-short",
+      "https://techcrunch.com/2026/04/08/british-cryptographer-adam-back-denies-nyt-report-that-he-is-bitcoin-creator-satoshi-nakamoto/",
+      "https://fortune.com/2026/04/08/who-is-the-real-inventor-of-bitcoin-satoshi-nakamoto/",
+      "https://www.opencrypto.org/2024-02-22-witnesses-satoshi-correspondence/",
+      "https://news.bit2me.com/en/copa-vs-wright-unpublished-emails-between-satoshi-nakamoto-and-adam-back-are-exposed",
+      "https://whowrotebitcoin.com/nyt-response",
+      "https://web.archive.org/web/20251118194937/https://www.theregister.com/2024/10/09/satoshi_nakamoto_suspect_hbo_bitcoin/",
+      "https://www.theblock.co/news/ecosystems/2026-04-22-finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators-398423",
+      "https://bitcoin.org/bitcoin.pdf"
+    ]
+  },
+  {
+    "slug": "wei-dai",
+    "name": "Wei Dai",
+    "birth_year": null,
+    "residence_2008_2011": "UNVERIFIED. Former Microsoft (Redmond) employee and UW graduate suggest the Seattle area, but no source covers 2008-2011.",
+    "utc_offset_2008_2011": [
+      -8,
+      -7
+    ],
+    "utc_offset_note": "UNVERIFIED: if Seattle area, PST UTC-8 / PDT UTC-7.",
+    "english_variety": "unknown",
+    "english_variety_note": "Chinese name (戴维); US-educated (Univ. of Washington). No spelling study found.",
+    "cpp_windows_evidence": {
+      "level": "strong",
+      "note": "Author of the Crypto++ C++ library (1995-2015), which shipped MSVC project files (cryptest.dsw/.sln for MSVC 6 to 2010). Former Microsoft Cryptography Research Group engineer; Microsoft patents 5724279 and 6081598."
+    },
+    "prior_ecash_work": "b-money (1998, cited in the Bitcoin whitepaper); Crypto++; VMAC.",
+    "knew_satoshi": "Documented: 3 emails total. Satoshi wrote on 22 Aug 2008 4:38 PM ('Citation of your b-money page'); Dai replied that b-money was from 1998 and pointed to bit gold; Satoshi wrote on 10 Jan 2009 11:17 AM ('I got bitcoin.org launched'). Published on gwern.net.",
+    "alive_after_2011": true,
+    "death_date": null,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2008-08-22",
+        "event": "Satoshi's draft mis-dated b-money as 2006 and asked Dai for the year. Odd if Dai were the author.",
+        "source": "https://gwern.net/doc/bitcoin/2008-nakamoto",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2011-02",
+        "event": "Said he bought a Radeon 5870 to start mining. Odd for the holder of Satoshi's coins.",
+        "source": "https://www.lesswrong.com/posts/ijr8rsyvJci2edxot/making-money-with-bitcoin",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2026-04-22",
+        "event": "Blackburn activity-rhythm analysis calls Dai 'inconceivable'.",
+        "source": "https://www.theblock.co/news/ecosystems/2026-04-22-finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators-398423",
+        "strength": "weak"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2011-02",
+        "quote_or_summary": "\"I didn't create Bitcoin but only described a similar idea more than a decade ago... the creator of Bitcoin... didn't even read my article before reinventing the idea himself.\"",
+        "source": "https://www.lesswrong.com/posts/ijr8rsyvJci2edxot/making-money-with-bitcoin"
+      },
+      {
+        "date": "2014-03",
+        "quote_or_summary": "To the Sunday Times: said his communications with Satoshi consist of 3 emails; said of Szabo: \"No, I'm pretty sure it's not him.\"",
+        "source": "https://gwern.net/doc/bitcoin/2008-nakamoto"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wei_Dai",
+      "https://gwern.net/doc/bitcoin/2008-nakamoto",
+      "https://en.bitcoin.it/wiki/Wei_Dai",
+      "https://github.com/weidai11/cryptopp/blob/master/Readme.txt",
+      "https://github.com/floodyberry/supercop/tree/master/cryptopp-562",
+      "https://www.codeguru.com/visual-studio/compiling-and-integrating-crypto-into-the-microsoft-visual-c-environment/",
+      "https://www.lesswrong.com/posts/ijr8rsyvJci2edxot/making-money-with-bitcoin",
+      "https://www.lesswrong.com/posts/YdfpDyRpNyypivgdu/aalwa-ask-any-lesswronger-anything?commentId=8areHq9CdmRzHE8xQ",
+      "https://web.archive.org/web/20180328204908/http://www.weidai.com/bmoney.txt",
+      "http://www.weidai.com/"
+    ]
+  },
+  {
+    "slug": "len-sassaman",
+    "name": "Len Sassaman",
+    "birth_year": 1980,
+    "residence_2008_2011": "Leuven, Belgium (PhD candidate, KU Leuven COSIC; lived there with wife Meredith Patterson; died there in 2011). Year-by-year residence is not individually documented.",
+    "utc_offset_2008_2011": [
+      1,
+      2
+    ],
+    "utc_offset_note": "Belgium CET UTC+1 / CEST UTC+2 (last Sun Mar to last Sun Oct).",
+    "english_variety": "American",
+    "english_variety_note": "US-born native speaker. Hatch and Finding Satoshi coverage claim some British spellings or phrases from his years in Europe (not independently verified).",
+    "cpp_windows_evidence": {
+      "level": "none",
+      "note": "Widow: he was 'a Mac user'. A rebuttal says he did not use Windows or C++. His Mixmaster work was in C."
+    },
+    "prior_ecash_work": "No direct e-cash product. Mixmaster remailer maintainer, PGP (Network Associates), Anonymizer, CodeCon co-founder; PhD under David Chaum and Bart Preneel.",
+    "knew_satoshi": "No documented contact. Patterson says he and Finney were 'certainly still interacting online' in 2008.",
+    "alive_after_2011": false,
+    "death_date": "2011-07-03",
+    "key_alibis": [
+      {
+        "timestamp_utc": "2011-04-26",
+        "event": "Satoshi's last known email, 68 days before Sassaman's death. Circumstantial support for the theory, not an alibi.",
+        "source": "https://bitcoin-institute.pages.dev/participants/len-sassaman/",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2014-03-07",
+        "event": "P2P Foundation 'I am not Dorian Nakamoto' post after his death; used to rule him out, but its authenticity is disputed.",
+        "source": "https://davidzmorris.substack.com/p/why-len-sassaman-was-not-satoshi",
+        "strength": "disputed"
+      },
+      {
+        "timestamp_utc": "2026-04-22",
+        "event": "Blackburn says Satoshi was active about 06:00-22:00 PST (15:00-07:00 Belgium time) and claims a match to Sassaman. Back disputes this on time-zone grounds.",
+        "source": "https://www.theblock.co/news/ecosystems/2026-04-22-finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators-398423",
+        "strength": "disputed"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2021-02",
+        "quote_or_summary": "Widow Meredith Patterson on X, replying to Hatch: to her knowledge he was not Satoshi.",
+        "source": "https://bitcoin-institute.pages.dev/participants/len-sassaman/"
+      },
+      {
+        "date": "2024-10-07",
+        "quote_or_summary": "Patterson to DL News: \"The best case against him being Satoshi is some newbie mistakes in the design of the original protocol, like being able to send to an IP address\"; said he was a Mac user.",
+        "source": "https://www.dlnews.com/articles/people-culture/len-sassaman-the-bitcoin-creator-satoshi-nakamoto/"
+      },
+      {
+        "date": "2026-04-22",
+        "quote_or_summary": "Patterson in Finding Satoshi, asked if he could have helped Finney without telling anyone: \"Oh, yes, absolutely.\"",
+        "source": "https://www.theblock.co/news/ecosystems/2026-04-22-finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators-398423"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Len_Sassaman",
+      "https://www.theregister.com/2011/07/06/len_sassaman/",
+      "https://evanhatch.medium.com/len-sassaman-and-satoshi-e483c85c2b10",
+      "https://davidzmorris.substack.com/p/why-len-sassaman-was-not-satoshi",
+      "https://www.dlnews.com/articles/people-culture/len-sassaman-the-bitcoin-creator-satoshi-nakamoto/",
+      "https://www.coindesk.com/markets/2024/10/08/polymarket-bettors-shuffle-odds-of-bitcoins-creator-reveal-ahead-of-hbo-documentary",
+      "https://www.bloomberg.com/news/articles/2024-10-09/hbo-documentary-suggests-bitcoin-creator-satoshi-nakamoto-is-peter-todd",
+      "https://plisio.net/blog/len-sassaman-satoshi-nakamoto",
+      "https://bitcoin-institute.pages.dev/participants/len-sassaman/",
+      "https://www.theblock.co/news/ecosystems/2026-04-22-finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators-398423",
+      "https://decrypt.co/365075/finding-satoshi-makes-the-case-for-hal-finney-len-sassaman-as-bitcoin-co-creators",
+      "https://medium.com/@tgof137/len-sassaman-was-not-satoshi-nakamoto-935f95695bd9"
+    ]
+  },
+  {
+    "slug": "peter-todd",
+    "name": "Peter Todd",
+    "birth_year": 1985,
+    "residence_2008_2011": "Toronto, Ontario, Canada (inferred: OCAD BA Integrated Media 2005-2011; Electronics Designer at Gedex Inc. 2008-2014). Birth year 1985 is from BitcoinWiki only; TIME gives age 39 in Oct 2024.",
+    "utc_offset_2008_2011": [
+      -5,
+      -4
+    ],
+    "utc_offset_note": "Eastern Time: EST UTC-5; EDT UTC-4 from the 2nd Sunday of March to the 1st Sunday of November.",
+    "english_variety": "mixed",
+    "english_variety_note": "Canadian English (mixes British and American forms). Hoback cites Satoshi's 'favour'/'neighbour' as fitting; TIME notes Satoshi also used 'realize'. Todd's own spelling was not analysed (UNVERIFIED).",
+    "cpp_windows_evidence": {
+      "level": "some",
+      "note": "C++ Bitcoin Core contributions only from April 2012 (BIP65, BIP125); python-bitcoinlib maintainer 2013-14. No documented pre-2012 C++ work and no Windows/MSVC evidence. Todd told TIME his coding isn't at the level of Bitcoin's codebase. Background before then was fine arts plus analog electronics design."
+    },
+    "prior_ecash_work": "Emailed Adam Back in 2001 (as a teen) asking how hashcash could apply to a 'real currency'. No pre-2008 e-cash, timestamping or PoW work documented; OpenTimestamps (2016), RBF/BIP125 and BIP65 all came later.",
+    "knew_satoshi": "No documented private contact. One public forum reply to Satoshi (10 Dec 2010, bitcointalk topic 2181). Long association with Adam Back.",
+    "alive_after_2011": true,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2010-12-07",
+        "event": "Account 'retep' registered on bitcointalk; first post 41 s later offered $2 USD for a Diaspora invite. Consistent with a newcomer, but read by Hoback as suspicious.",
+        "source": "https://bitcoin-institute.pages.dev/participants/peter-todd/",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2010-12-09T23:58:54Z",
+        "event": "Satoshi posts transaction-replacement (proto-RBF) idea in 'Fees in BitDNS confusion'.",
+        "source": "https://bitcointalk.org/index.php?topic=2181.0",
+        "strength": "disputed"
+      },
+      {
+        "timestamp_utc": "2010-12-10T01:27:59Z",
+        "event": "Todd (retep) replies 89 minutes later: 'the inputs and outputs can't match *exactly* if the second transaction has a transaction fee'. HBO calls it Satoshi finishing his own post from the wrong account; Todd says it was a correction.",
+        "source": "https://bitcointalk.org/index.php?topic=2181.0",
+        "strength": "disputed"
+      },
+      {
+        "timestamp_utc": "2008-2011",
+        "event": "Full-time Electronics Designer at Gedex (2008-2014) while completing an OCAD BA (2005-2011): a competing workload. Self-reported LinkedIn data.",
+        "source": "https://www.ivey.uwo.ca/media/3784305/coinkite-profile.pdf",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2010-10",
+        "event": "Todd says he bought his first bitcoin around Oct 2010 at about $0.20 (2019 podcast, reported by CoinDesk). Self-reported.",
+        "source": "https://finance.yahoo.com/news/former-bitcoin-dev-peter-todd-213413439.html",
+        "strength": "weak"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2024-10-08",
+        "quote_or_summary": "'Of course, I'm not Satoshi'; Hoback is 'grasping at straws'; 'QAnon style coincidence-based conspiracy thinking' (email to CoinDesk).",
+        "source": "https://finance.yahoo.com/news/former-bitcoin-dev-peter-todd-213413439.html"
+      },
+      {
+        "date": "2024-10-08",
+        "quote_or_summary": "In the film he called the theory 'ludicrous' and joked 'of course I'm Satoshi. And I'm Craig Wright.'",
+        "source": "https://finance.yahoo.com/news/former-bitcoin-dev-peter-todd-213413439.html"
+      },
+      {
+        "date": "2024-10",
+        "quote_or_summary": "Email to TIME: he is not Satoshi and discovered Bitcoin through the whitepaper; his coding isn't at the level of Bitcoin's codebase.",
+        "source": "https://time.com/7064841/satoshi-nakamoto-hbo-money-electric/"
+      },
+      {
+        "date": "2019",
+        "quote_or_summary": "'I am Satoshi, as is everyone else' (What Bitcoin Did podcast), a joking non-claim.",
+        "source": "https://finance.yahoo.com/news/former-bitcoin-dev-peter-todd-213413439.html"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Peter_Todd_(programmer)",
+      "https://bitcoinwiki.org/wiki/Peter_Todd",
+      "https://www.ivey.uwo.ca/media/3784305/coinkite-profile.pdf",
+      "https://bitcoin-institute.pages.dev/participants/peter-todd/",
+      "https://bitcointalk.org/index.php?topic=2181.0",
+      "https://satoshi.nakamotoinstitute.org/posts/bitcointalk/threads/255/",
+      "https://time.com/7064841/satoshi-nakamoto-hbo-money-electric/",
+      "https://finance.yahoo.com/news/former-bitcoin-dev-peter-todd-213413439.html",
+      "https://en.wikipedia.org/wiki/Money_Electric:_The_Bitcoin_Mystery",
+      "https://forklog.com/en/peter-todd-denies-being-bitcoins-creator-amidst-hbo-documentary-claims/",
+      "https://www.moneyweb.co.za/news-fast-news/documentary-suggests-bitcoin-creator-is-developer-peter-todd/",
+      "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2014-March/004714.html"
+    ],
+    "death_date": null
+  },
+  {
+    "slug": "craig-wright",
+    "name": "Craig Steven Wright",
+    "birth_year": 1970,
+    "residence_2008_2011": "New South Wales, Australia: lived in Australia until 2015 (COPA judgment para 25). Wright's own account places him at a Port Macquarie/Bagnoo farm after leaving BDO in 2009; other accounts say Lisarow (UNVERIFIED). Moved to the UK in late 2015.",
+    "utc_offset_2008_2011": [
+      10,
+      11
+    ],
+    "utc_offset_note": "NSW: AEST UTC+10; AEDT UTC+11 from early October to early April (Oct 2008-Apr 2009, Oct 2009-Apr 2010, Oct 2010-Apr 2011).",
+    "english_variety": "Australian",
+    "english_variety_note": "Native Australian English (British-derived spelling). No court finding on spelling located in the portions read (UNVERIFIED).",
+    "cpp_windows_evidence": {
+      "level": "some",
+      "note": "Claimed C++ expertise, but the COPA court accepted Hinnant and Stroustrup evidence that his purported 2007 C++ code used C++11 features (<chrono>, sleep_for), and found he was lying (paras 258-263, 273-274). His background is IT security/audit, including BDO Kendalls 2004-2008."
+    },
+    "prior_ecash_work": "None established independently. Documents he produced to show it were found forged 'on a grand scale' by the UK High Court.",
+    "knew_satoshi": "No documented contact. Early Satoshi correspondents (Trammell, Bohm) contradicted his accounts; Lynn Wright testified he never mentioned Bitcoin to her (COPA paras 271, 275).",
+    "alive_after_2011": true,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2024-03-14",
+        "event": "COPA v Wright, oral declarations by Mellor J: Wright is not the White Paper author; not the person operating as Satoshi in 2008-2011; not the creator of Bitcoin; not the author of the initial software.",
+        "source": "https://caselaw.nationalarchives.gov.uk/ewhc/ch/2024/1198",
+        "strength": "strong"
+      },
+      {
+        "timestamp_utc": "2024-05-20",
+        "event": "Written judgment [2024] EWHC 1198 (Ch): Wright 'lied to the Court extensively and repeatedly' and forged documents.",
+        "source": "https://www.coindesk.com/policy/2024/05/20/craig-wright-lied-to-uk-court-extensively-and-repeatedly-judge-writes",
+        "strength": "strong"
+      },
+      {
+        "timestamp_utc": "2009-01-10",
+        "event": "Wright blog post said Bitcoin would go live 'tomorrow', a week after the 3 Jan genesis block. Authenticity and backdating disputed.",
+        "source": "https://coinmarketcap.com/academy/article/craig-wrights-origin-a-prequel-to-his-cryptocurrency-involvement",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2016-05-02",
+        "event": "'Proof' signature on his blog was a reused 2009 transaction signature and proves nothing.",
+        "source": "https://www.vice.com/en/article/craig-wright-satoshi-nakamoto-evidence-signature-is-worthless/",
+        "strength": "strong"
+      },
+      {
+        "timestamp_utc": "2021-12-06",
+        "event": "Kleiman v Wright jury: no partnership; $100M conversion damages to W&K Info Defense Research; 0 BTC. Does not establish Satoshi identity.",
+        "source": "https://www.cnbc.com/2021/12/06/miami-jury-rules-in-favor-of-craig-wright-bitcoin-claimed-inventor.html",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2024-12-19",
+        "event": "Found in contempt for breaching the COPA injunction (£911bn claim); 12 months' imprisonment suspended for 2 years.",
+        "source": "https://www.coindesk.com/policy/2024/12/19/craig-wright-faces-demand-for-two-year-prison-sentence-in-contempt-of-court-case",
+        "strength": "strong"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2016-05-02",
+        "quote_or_summary": "Not a denial: he publicly CLAIMED to be Satoshi (blog post and BBC interview); the claim was later rejected by the UK High Court.",
+        "source": "https://www.bbc.com/news/technology-36168863"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Craig_Steven_Wright",
+      "https://caselaw.nationalarchives.gov.uk/ewhc/ch/2024/1198",
+      "https://www.twobirds.com/en/news-and-deals/2024/uk/written-judgment-delivered-in-copa-v-wright-trial",
+      "https://www.coindesk.com/policy/2024/05/20/craig-wright-lied-to-uk-court-extensively-and-repeatedly-judge-writes",
+      "https://www.coindesk.com/policy/2024/12/19/craig-wright-faces-demand-for-two-year-prison-sentence-in-contempt-of-court-case",
+      "https://www.forbes.com/sites/digital-assets/2024/12/20/fake-bitcoin-creator-sentenced-for-contempt/",
+      "https://www.cnbc.com/2021/12/06/miami-jury-rules-in-favor-of-craig-wright-bitcoin-claimed-inventor.html",
+      "https://www.theblock.co/post/126475/craig-wright-incredibly-relieved-after-jury-orders-him-to-pay-100-million-in-billion-dollar-bitcoin-lawsuit",
+      "https://www.lrb.co.uk/the-paper/v38/n13/andrew-o-hagan/the-satoshi-affair",
+      "https://coinmarketcap.com/academy/article/craig-wrights-origin-a-prequel-to-his-cryptocurrency-involvement",
+      "https://www.vice.com/en/article/craig-wright-satoshi-nakamoto-evidence-signature-is-worthless/",
+      "https://www.theage.com.au/business/markets/alleged-bitcoin-founders-dealings-with-the-asx-and-news-ltd-got-him-in-trouble-20151210-glk5ef.html"
+    ],
+    "death_date": null
+  },
+  {
+    "slug": "dave-kleiman",
+    "name": "Dave Kleiman",
+    "birth_year": 1967,
+    "residence_2008_2011": "Palm Beach County, Florida, USA (Riviera Beach / Palm Beach Gardens; sources differ). From late 2010 he was repeatedly hospitalised, mainly at the Miami VA Medical Center.",
+    "utc_offset_2008_2011": [
+      -5,
+      -4
+    ],
+    "utc_offset_note": "US Eastern: EST UTC-5; EDT UTC-4 (2nd Sunday of March to 1st Sunday of November).",
+    "english_variety": "American",
+    "english_variety_note": "Native US English speaker; no spelling analysis found.",
+    "cpp_windows_evidence": {
+      "level": "some",
+      "note": "Strong Windows security and administration expertise: Microsoft MVP Windows-Security from 2007, S-Lok Windows lockdown tool, co-author of Microsoft Log Parser Toolkit, MCSE. No documented C++ development; Gizmodo's profile does not mention programming."
+    },
+    "prior_ecash_work": "None documented. Long-time member of and contributor to the metzdowd cryptography mailing list.",
+    "knew_satoshi": "No documented contact. Link exists only via Craig Wright's claims and leaked 2015 documents (e.g. a draft 1.1M BTC trust); the UK court found Wright's documents forged on a grand scale.",
+    "alive_after_2011": false,
+    "death_date": "2013-04-26",
+    "key_alibis": [
+      {
+        "timestamp_utc": "2010 (late)",
+        "event": "Fell in his shower and was hospitalised; MRSA sores kept him in and out of care, mainly at the Miami VA, until 2013. Satoshi's emails continued to April 2011.",
+        "source": "https://gizmodo.com/the-strange-life-and-death-of-dave-kleiman-a-computer-1747092460",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2024-03-14",
+        "event": "COPA declarations discredit Wright's account (the source of all Kleiman-Satoshi links) but make no finding on Kleiman himself.",
+        "source": "https://caselaw.nationalarchives.gov.uk/ewhc/ch/2024/1198",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2013-04-26",
+        "event": "Died at home, near-insolvent: house in foreclosure, partners writing him checks. Inconsistent with access to a Satoshi fortune, but not discriminating.",
+        "source": "https://gizmodo.com/the-strange-life-and-death-of-dave-kleiman-a-computer-1747092460",
+        "strength": "weak"
+      }
+    ],
+    "denials": [
+      {
+        "date": "n/a",
+        "quote_or_summary": "No public claim or denial by Kleiman. His estate (brother Ira) sued Wright in Feb 2018 on the premise of Dave's involvement.",
+        "source": "https://en.wikipedia.org/wiki/Dave_Kleiman"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dave_Kleiman",
+      "https://gizmodo.com/the-strange-life-and-death-of-dave-kleiman-a-computer-1747092460",
+      "https://gizmodo.com/this-australian-says-he-and-his-dead-friend-invented-bi-1746958692",
+      "https://www.browardpalmbeach.com/news/riviera-beach-man-helped-invent-bitcoin-7443127/",
+      "https://cointelegraph.com/news/in-search-of-bitcoins-mysterious-creator-can-david-kleiman-be-satoshi-nakamoto",
+      "https://shop.elsevier.com/books/the-official-chfi-study-guide-exam-312-49/kleiman/978-1-59749-197-6",
+      "https://www.cnbc.com/2021/12/06/miami-jury-rules-in-favor-of-craig-wright-bitcoin-claimed-inventor.html",
+      "https://caselaw.nationalarchives.gov.uk/ewhc/ch/2024/1198"
+    ]
+  },
+  {
+    "slug": "paul-le-roux",
+    "name": "Paul Calder Le Roux",
+    "birth_year": 1972,
+    "residence_2008_2011": "Manila (Dasmariñas), Philippines from 2007, with Hong Kong as his financial hub; Rio de Janeiro, Brazil around 2010-2012 (dates conflict); also Phuket, Thailand. Arrested in Monrovia, Liberia on 26 Sep 2012.",
+    "utc_offset_2008_2011": [
+      8,
+      -3,
+      -2
+    ],
+    "utc_offset_note": "Manila/Hong Kong UTC+8, no DST; Rio UTC-3, UTC-2 under Brazilian summer time (approx. Oct/Nov-Feb); Phuket UTC+7.",
+    "english_variety": "British",
+    "english_variety_note": "Native English speaker raised in Rhodesia/Zimbabwe and South Africa (Commonwealth spelling); lived in the UK from 18. Bitcoin.com claims Satoshi's 'analyse/colour/defence/bloody' fit 'Rhodesian English' (not forensic). CoinMarketCap says his writing is casual, unlike Satoshi's, and no stylometric match has been found.",
+    "cpp_windows_evidence": {
+      "level": "strong",
+      "note": "Author of E4M (1997-2000), on-the-fly disk encryption for Windows 9x/NT, which became the basis of TrueCrypt; worked on the DriveCrypt engine for SecurStar. E4M's exact language (C/C++) is UNVERIFIED in fetched sources. Greg Maxwell found E4M and Bitcoin formatting and commenting styles different."
+    },
+    "prior_ecash_work": "None documented. A former employee says 'online currency' was discussed in 2007-2008 (Ratliff via CoinMarketCap). In 2020 he said he planned a Bitcoin-miner hosting business with a custom SHA ASIC.",
+    "knew_satoshi": "No documented contact. The 2022 Shkreli message was signed with Hal Finney's (not Satoshi's) key, and Wuille and Maxwell dispute its significance. No PGP-signed Le Roux/Satoshi message found (UNVERIFIED/likely nonexistent).",
+    "alive_after_2011": true,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2009-04",
+        "event": "Began supplying arms to Somali militias while running RX Limited, call centres and logging/farm ventures from Manila. A competing workload, hard to reconcile with Satoshi's output.",
+        "source": "https://en.wikipedia.org/wiki/Paul_Le_Roux",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2010",
+        "event": "By 2010 he ran ~10 call centres with 1,000+ staff and shipped cocaine; he is wanted in the Philippines for a 2010 murder.",
+        "source": "https://coinmarketcap.com/academy/article/satoshi-files-paul-le-roux",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2019 (date not given)",
+        "event": "Greg Maxwell's code comparison: 'If they were written by the same person that person's styles changed a lot.'",
+        "source": "https://coinmarketcap.com/academy/article/satoshi-files-paul-le-roux",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2022-12-13",
+        "event": "Shkreli-published signed message ('made by Paul Leroux to Hal Finney') was signed with Hal Finney's key, a key active after Hal's death, using a message type that postdates Hal; rebutted by Wuille and Maxwell.",
+        "source": "https://news.bitcoin.com/another-mysterious-person-signs-a-2009-btc-address-message-shared-by-martin-shkreli-mentions-convicted-felon-paul-le-roux/",
+        "strength": "disputed"
+      },
+      {
+        "timestamp_utc": "2012-09-26",
+        "event": "Arrested by the DEA in Liberia; in US custody thereafter (sentenced to 25 years on 12 Jun 2020). Satoshi's coins remained unmoved before and after.",
+        "source": "https://en.wikipedia.org/wiki/Paul_Le_Roux",
+        "strength": "weak"
+      }
+    ],
+    "denials": [
+      {
+        "date": "n/a",
+        "quote_or_summary": "No public claim or denial by Le Roux found (UNVERIFIED). In March 2016 he testified he wrote E4M but denied writing TrueCrypt.",
+        "source": "https://en.wikipedia.org/wiki/TrueCrypt"
+      },
+      {
+        "date": "2024-11",
+        "quote_or_summary": "Ratliff (not Le Roux): his 2019 Wired piece is 'about the siren song of confirmation bias', not a claim that Le Roux is Satoshi.",
+        "source": "https://x.com/ev_rat/status/1858603317808468413"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Paul_Le_Roux",
+      "https://coinmarketcap.com/academy/article/satoshi-files-paul-le-roux",
+      "https://en.wikipedia.org/wiki/E4M",
+      "https://en.wikipedia.org/wiki/TrueCrypt",
+      "https://news.bitcoin.com/satoshi-nakamoto-could-be-criminal-mastermind-paul-le-roux/",
+      "https://news.bitcoin.com/another-mysterious-person-signs-a-2009-btc-address-message-shared-by-martin-shkreli-mentions-convicted-felon-paul-le-roux/",
+      "https://crypto.news/martin-shkreli-claims-paul-le-roux-is-satoshi-nakamoto/",
+      "https://sick.codes/paul-calder-le-roux-is-satoshi-nakamoto/",
+      "https://x.com/ev_rat/status/1858603317808468413",
+      "https://cryptonews.net/news/other/190865/",
+      "https://www.nasdaq.com/articles/drug-dealer-just-sentenced-to-25-years-hoped-to-build-a-better-bitcoin-miner-2020-06-12",
+      "https://www.govinfo.gov/content/pkg/USCOURTS-ca2-20-03410/pdf/USCOURTS-ca2-20-03410-0.pdf",
+      "https://medium.com/@bitcoinlobo/is-paul-le-roux-satoshi-9716d9f7702b"
+    ],
+    "death_date": null
+  },
+  {
+    "slug": "dorian-nakamoto",
+    "name": "Dorian Prentice Satoshi Nakamoto",
+    "birth_year": 1949,
+    "residence_2008_2011": "Temple City, California, USA (living with his mother; a few blocks from Hal Finney per Forbes).",
+    "utc_offset_2008_2011": [
+      -8,
+      -7
+    ],
+    "utc_offset_note": "US Pacific: PST UTC-8; PDT UTC-7 (2nd Sunday of March to 1st Sunday of November).",
+    "english_variety": "non-native",
+    "english_variety_note": "Born in Japan and moved to the US at age 10. The AP says his 'English isn't flawless'; his wife says he mixes spellings and learned English partly from model-train material.",
+    "cpp_windows_evidence": {
+      "level": "unknown",
+      "note": "Physics graduate and systems/computer engineer (Hughes, RCA, Quotron, Nortel, FAA). No C++ or Windows evidence. His 2014 statement says he had found no steady programming work since the FAA job (laid off after 9/11)."
+    },
+    "prior_ecash_work": "None documented; he says his Quotron work had 'nothing to do with skipping financial institutions'.",
+    "knew_satoshi": "no documented contact",
+    "alive_after_2011": true,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2014-03-07T01:17:00Z",
+        "event": "Satoshi's P2P Foundation account posts 'I am not Dorian Nakamoto'. Authenticity disputed: the account and GMX email were compromised around 8 Sep 2014, with no clear sign of compromise before then.",
+        "source": "https://satoshi.nakamotoinstitute.org/posts/p2pfoundation/4/",
+        "strength": "disputed"
+      },
+      {
+        "timestamp_utc": "2001-2014",
+        "event": "Self-reported: no steady engineering or programming work after the FAA layoff; worked as a laborer, poll-taker and substitute teacher; first heard the word 'Bitcoin' in mid-Feb 2014.",
+        "source": "https://huffingtonpost.com/2014/03/17/nakamoto-denies-being-bitcoin-creator_n_4979130.html",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2014-03-06",
+        "event": "The ambiguous Newsweek quote ('no longer involved in that') was clarified to the AP as referring to engineering; he also called the currency 'Bitcom'.",
+        "source": "https://sg.finance.yahoo.com/news/ap-exclusive-man-denies-hes-035124495--finance.html",
+        "strength": "moderate"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2014-03-06",
+        "quote_or_summary": "'I'm not involved in bitcoin' (outside his home).",
+        "source": "https://www.nbcnews.com/tech/tech-news/alleged-bitcoin-creator-im-not-involved-bitcoin-n46401"
+      },
+      {
+        "date": "2014-03-06",
+        "quote_or_summary": "AP interview: 'I got nothing to do with it'; 'I'm saying I'm no longer in engineering. That's it.'",
+        "source": "https://sg.finance.yahoo.com/news/ap-exclusive-man-denies-hes-035124495--finance.html"
+      },
+      {
+        "date": "2014-03-17",
+        "quote_or_summary": "Statement via lawyer Ethan Kirschner: 'I did not create, invent or otherwise work on Bitcoin. I unconditionally deny the Newsweek report.'",
+        "source": "https://huffingtonpost.com/2014/03/17/nakamoto-denies-being-bitcoin-creator_n_4979130.html"
+      }
+    ],
+    "sources": [
+      "https://www.newsweek.com/2014/03/14/face-behind-bitcoin-247957.html",
+      "https://sg.finance.yahoo.com/news/ap-exclusive-man-denies-hes-035124495--finance.html",
+      "https://huffingtonpost.com/2014/03/17/nakamoto-denies-being-bitcoin-creator_n_4979130.html",
+      "https://www.nbcnews.com/tech/tech-news/alleged-bitcoin-creator-im-not-involved-bitcoin-n46401",
+      "https://www.fastcompany.com/3027766/dorian-satoshi-nakamoto-my-prospects-harmed-because-of-newsweeks-article",
+      "https://techcrunch.com/2014/03/17/dorian-satoshi-nakamoto-denies-having-created-bitcoin-says-hes-not-been-coding-for-over-a-decade/",
+      "https://satoshi.nakamotoinstitute.org/posts/p2pfoundation/4/",
+      "https://x.com/intangiblecoins/status/2048343208338378917",
+      "https://news.ycombinator.com/item?id=8287905",
+      "https://en.wikipedia.org/wiki/Dorian_Nakamoto"
+    ],
+    "death_date": null
+  },
+  {
+    "slug": "gavin-andresen",
+    "name": "Gavin Andresen",
+    "birth_year": 1966,
+    "residence_2008_2011": "Amherst, Massachusetts, USA (home office per MIT TR 2014). A dated source specifically for 2008-2009 is UNVERIFIED.",
+    "utc_offset_2008_2011": [
+      -5,
+      -4
+    ],
+    "utc_offset_note": "US Eastern: EST UTC-5; EDT UTC-4 from the 2nd Sunday of March to the 1st Sunday of November.",
+    "english_variety": "American",
+    "english_variety_note": "Born in Melbourne, Australia; moved to the US at age 5 and raised in Seattle, Anchorage and Santa Ynez Valley; Princeton 1988. No spelling corpus check done.",
+    "cpp_windows_evidence": {
+      "level": "some",
+      "note": "About 7-8 years at Silicon Graphics on 3D tools (VRML, Open Inventor, a C++ toolkit). SGI was IRIX/Unix. No documented MSVC/Windows specialism."
+    },
+    "prior_ecash_work": "None before 2010. ClearCoin escrow service (closed Jun 2011; Wikipedia marks it citation needed). Bitcoin Faucet, Jun 2010.",
+    "knew_satoshi": "Yes, by email and forum PMs from mid-2010 to 26 Apr 2011. Satoshi gave him commit access in 2010, the SourceForge repo and alert key from Sep 2010, and in Dec 2010 his 'With Satoshi's blessing' post. Last known Satoshi email (26 Apr 2011): 'I've moved on to other things and will probably be unavailable'. He says he never met Satoshi.",
+    "alive_after_2011": true,
+    "death_date": null,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2010-06-11",
+        "event": "Announces the Bitcoin Faucet as 'my first Bitcoin coding project'. Self-reported discovery of Bitcoin in 2010, about 18 months after the genesis block.",
+        "source": "https://www.historyofbitcoin.io/timeline/turning-on-the-tap",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2010-06-26T21:39:52Z",
+        "event": "Satoshi replies in Andresen's 'Bitcoin Faucet changes' thread, after Andresen posts at 2010-06-23 14:23:46 and 2010-06-24 18:17:36 / 23:13:45 UTC. Two separate personas interacting.",
+        "source": "https://satoshi.nakamotoinstitute.org/posts/bitcointalk/threads/74/",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2010-12-19T16:41:39Z",
+        "event": "'With Satoshi's blessing, and with great reluctance, I'm going to start doing more active project management' (forum time shown; zone assumed UTC).",
+        "source": "https://bitcointalk.org/index.php?topic=2367.msg31651",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2011-04-26",
+        "event": "Satoshi emails Andresen the alert key: 'I've moved on to other things'. Andresen's reply about the In-Q-Tel/CIA invite gets no answer.",
+        "source": "https://bitcoin-institute.pages.dev/entries/aftermath/2011-04-26-satoshi-final-known-email/",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2016-05-02",
+        "event": "Publicly endorses Craig Wright as Satoshi ('I believe Craig Steven Wright is the person who invented Bitcoin'), which would be self-defeating if he were Satoshi. Retracted Feb 2023: 'a mistake to trust Craig Wright'.",
+        "source": "https://gizmodo.com/gavin-andresen-i-was-not-hacked-and-i-believe-craig-w-1774226431",
+        "strength": "moderate"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2014-04",
+        "quote_or_summary": "'I am not Satoshi Nakamoto; I have never met him; I have had many e-mail conversations with him.'",
+        "source": "https://www.technologyreview.com/2014/08/15/12784/the-man-who-really-built-bitcoin/"
+      },
+      {
+        "date": "2013",
+        "quote_or_summary": "NPR Planet Money: 'I am not Satoshi Nakamoto.' (via search summary; page not fetched)",
+        "source": "https://www.npr.org/transcripts/246611393"
+      },
+      {
+        "date": "2019-02",
+        "quote_or_summary": "'I never talked with Satoshi privately - all our communication was via email (or a handful of message forum private messages).' (via search summary)",
+        "source": "https://x.com/gavinandresen/status/1096401069603725313?lang=en"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gavin_Andresen",
+      "https://www.technologyreview.com/2014/08/15/12784/the-man-who-really-built-bitcoin/",
+      "https://ramonquesada.com/english/who-is-gavin-andresen/",
+      "https://satoshi.nakamotoinstitute.org/posts/bitcointalk/threads/74/",
+      "https://bitcointalk.org/index.php?topic=2367.msg31651",
+      "https://bitcoin-institute.pages.dev/entries/aftermath/2011-04-26-satoshi-final-known-email/",
+      "https://www.historyofbitcoin.io/timeline/turning-on-the-tap",
+      "https://gizmodo.com/gavin-andresen-i-was-not-hacked-and-i-believe-craig-w-1774226431",
+      "https://ramonquesada.com/english/i-believe-craig-is-satoshi/",
+      "https://www.theguardian.com/technology/2016/may/06/bitcoin-project-blocks-out-gavin-andresen-over-satoshi-nakamoto-claims",
+      "https://cryptonews.com/news/former-bitcoin-dev-gavin-andresen-regrets-previous-support-for-craig-wright-calls-it-mistake-heres-why/",
+      "https://www.npr.org/transcripts/246611393",
+      "https://x.com/gavinandresen/status/1096401069603725313?lang=en"
+    ]
+  },
+  {
+    "slug": "mike-hearn",
+    "name": "Mike Hearn",
+    "birth_year": null,
+    "residence_2008_2011": "Google employee from 2006. Tech lead at Google Zurich, Switzerland, in 2010-2013 (BitcoinWednesday). Location in 2008-2009 is UNVERIFIED (Zurich or UK). From Macclesfield, England; Durham University from 2004.",
+    "utc_offset_2008_2011": [
+      1,
+      2
+    ],
+    "utc_offset_note": "Zurich: CET UTC+1 / CEST UTC+2 (last Sunday of March to last Sunday of October). If in the UK in 2008-09: UTC+0 / BST +1. Birth year about 1983-84 (aged 22 in 2006, per YourStory); exact year UNVERIFIED.",
+    "english_variety": "British",
+    "english_variety_note": "English; father worked in the UK TV industry; Durham University. No independent spelling corpus check.",
+    "cpp_windows_evidence": {
+      "level": "strong",
+      "note": "Wine developer from about 2003, CodeWeavers employee 2004-05 (DCOM/OLE marshalling, Win32 patches; Wine is written in C). Autopackage author (about 2002). bitcoinj written in Java. MSVC-specific C++ UNVERIFIED. Strong for Windows API internals, some for C++."
+    },
+    "prior_ecash_work": "None published. Says he was interested in new kinds of money since he was a teenager; read 'The Future of Money' before finding the Bitcoin paper in Apr 2009.",
+    "knew_satoshi": "Yes, by email: 12 Apr 2009 (first, 'I read your paper on BitCoin with great interest'; coin exchange 18 Apr 2009), 27 Dec 2010 to 10 Jan 2011 (SPV/Android; Satoshi asks whether it will be 'Google proprietary'), 18-23 Apr 2011. Satoshi's 23 Apr 2011, 15:40 UTC email: 'I've moved on to other things. It's in good hands with Gavin and everyone.' Hearn published the emails in 2017.",
+    "alive_after_2011": true,
+    "death_date": null,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2009-04-12",
+        "event": "First email to Satoshi asking newcomer questions (scaling, fees, supply). The next day he reports running the client under Wine on macOS. Satoshi answers as a separate party. Email times shown without a timezone.",
+        "source": "https://plan99.net/~mike/satoshi-emails/thread1.html",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2009-04-18",
+        "event": "Hearn sends Satoshi 32.51 coins; Satoshi returns 32.51 + 50. Hearn recommends protocol buffers 'citing their use at Google'; Satoshi explains his custom serialisation.",
+        "source": "https://plan99.net/~mike/satoshi-emails/thread1.html",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2011-01-07",
+        "event": "Satoshi asks whether Hearn's Java client will be open source or 'Google proprietary'; Hearn answers within about 24 minutes.",
+        "source": "https://plan99.net/~mike/satoshi-emails/thread3.html",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2011-04-23T15:40:00Z",
+        "event": "Satoshi tells Hearn 'I've moved on to other things.'",
+        "source": "https://bitcoin-institute.pages.dev/entries/aftermath/2011-04-26-satoshi-final-known-email/",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2016-01-14",
+        "event": "Declares Bitcoin failed and 'have sold all my coins'. Inconsistent with controlling Satoshi's coins.",
+        "source": "https://lwn.net/Articles/671980/",
+        "strength": "weak"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2024-02-22",
+        "quote_or_summary": "Under oath at COPA v Wright (Day 14), asked 'Are you Satoshi Nakamoto?': 'No!' (laughs).",
+        "source": "https://protos.com/craig-wright-trial-reveals-never-before-seen-emails-from-satoshi-nakamoto/"
+      },
+      {
+        "date": "2017",
+        "quote_or_summary": "Second-hand: a forum theorist reports Hearn denied it by email.",
+        "source": "https://bitcointalk.org/index.php?topic=2146520.20"
+      },
+      {
+        "date": "2017 (undated page)",
+        "quote_or_summary": "'None of these email discussions contain any clue as to his identity.' (Implicit; not a denial per se.)",
+        "source": "https://plan99.net/~mike/"
+      }
+    ],
+    "sources": [
+      "https://plan99.net/~mike/",
+      "https://plan99.net/~mike/satoshi-emails/thread1.html",
+      "https://plan99.net/~mike/satoshi-emails/thread3.html",
+      "https://plan99.net/~mike/satoshi-emails/thread5.html",
+      "https://yourstory.com/2021/02/techie-tuesday-mike-hearn-google-maps-gmail-bitcoin-startup-r3",
+      "https://www.bitcoinwednesday.com/nsa-gchq-tapped-security-system-designed-by-mike-hearn/",
+      "https://a16z.com/on-native-bitcoin-apps-open-source-communities-and-what-happened-before-satoshi-nakamoto-vanished/",
+      "https://www.winehq.org/interview/13",
+      "https://www.winehq.org/pipermail/wine-devel/2004-July/028054.html",
+      "https://gitlab.winehq.org/wine/wine/-/wikis/Who's-Who",
+      "https://news.ycombinator.com/item?id=31037419",
+      "https://en.wikipedia.org/wiki/Autopackage",
+      "https://lwn.net/Articles/671980/",
+      "https://protos.com/craig-wright-trial-reveals-never-before-seen-emails-from-satoshi-nakamoto/",
+      "https://bitcoin-institute.pages.dev/entries/aftermath/2011-04-26-satoshi-final-known-email/",
+      "https://github.com/mikehearn"
+    ]
+  },
+  {
+    "slug": "jed-mccaleb",
+    "name": "Jed McCaleb",
+    "birth_year": 1975,
+    "residence_2008_2011": "UNVERIFIED. American. MetaMachine (eDonkey) was based in Brooklyn/New York (2003 WIPO decision). Mt. Gox was run from the US until the 2011 sale to Karpeles, who moved it to Tokyo. City in 2010 is UNVERIFIED.",
+    "utc_offset_2008_2011": [
+      -5,
+      -4,
+      -8,
+      -7
+    ],
+    "utc_offset_note": "UNVERIFIED: if New York, EST -5 / EDT -4; if California, PST -8 / PDT -7 (US DST from 2nd Sunday of March to 1st Sunday of November).",
+    "english_variety": "American",
+    "english_variety_note": "Born in Arkansas; UC Berkeley (no degree). No spelling corpus check.",
+    "cpp_windows_evidence": {
+      "level": "some",
+      "note": "Wrote eDonkey2000 (Windows and Linux clients, 2000) and Overnet (Kademlia DHT). Implementation language undocumented in sources found. 2010 Mt.Gox was PHP and he tested bitcoind on a 'local Windows machine'."
+    },
+    "prior_ecash_work": "No digital cash before 2010. Large-scale P2P networks: eDonkey2000 (2000-2006) and Overnet/Kademlia (2002). Mt.Gox domain bought 2007 for Magic: The Gathering card trading.",
+    "knew_satoshi": "No documented private contact. Public forum interaction: Satoshi answered mtgox's RPC questions on 23-24 Jul 2010.",
+    "alive_after_2011": true,
+    "death_date": null,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2010-07",
+        "event": "Self-account: read a Slashdot article about Bitcoin in summer 2010 and put up Mt. Gox two weeks later.",
+        "source": "https://iq.wiki/wiki/jed-mccaleb",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2010-07-18",
+        "event": "'mtgox' announces the exchange on bitcointalk: 'I just put up a new bitcoin exchange.'",
+        "source": "https://bitcointalk.org/index.php?topic=444.0",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2010-07-23T17:23:47Z",
+        "event": "Satoshi answers mtgox's question about RPC HTTP 500 errors (mtgox posted 12:29:48 UTC). Satoshi follows up 2010-07-24 01:15:58 UTC. Separate personas in the same thread.",
+        "source": "https://satoshi.nakamotoinstitute.org/posts/bitcointalk/threads/128/",
+        "strength": "moderate"
+      }
+    ],
+    "denials": [],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jed_McCaleb",
+      "https://www.wipo.int/amc/en/domains/decisions/html/2003/d2003-0420.html",
+      "https://en.wikipedia.org/wiki/EDonkey2000",
+      "https://www.theregister.com/offbeat/2006/09/13/riaa-drops-the-dead-edonkey/634698",
+      "https://bitcointalk.org/index.php?topic=444.0",
+      "https://satoshi.nakamotoinstitute.org/posts/bitcointalk/threads/128/",
+      "https://iq.wiki/wiki/jed-mccaleb",
+      "https://en.wikipedia.org/wiki/Mt._Gox",
+      "https://www.newsbtc.com/news/mt-gox-founder-jed-mccaleb-clears-name-says-never-met-mark-karpeles-person/",
+      "https://www.coindesk.com/business/2021/10/05/7-crypto-billionaires-make-forbes-2021-list-of-richest-americans",
+      "https://www.dailydot.com/news/history-misidentifying-satoshi-nakamoto/",
+      "https://coinbureau.com/analysis/who-is-jed-mccaleb"
+    ]
+  },
+  {
+    "slug": "shinichi-mochizuki",
+    "name": "Shinichi Mochizuki",
+    "birth_year": 1969,
+    "residence_2008_2011": "Kyoto, Japan. At RIMS, Kyoto University since 1994; professor since 2002.",
+    "utc_offset_2008_2011": 9,
+    "utc_offset_note": "JST UTC+9; Japan observes no DST.",
+    "english_variety": "non-native",
+    "english_variety_note": "Japanese native speaker, fluent in English. US-educated from his teens (Phillips Exeter 1985; Princeton AB 1988 as salutatorian, PhD 1992), so if anything he would use American conventions. No spelling analysis done.",
+    "cpp_windows_evidence": {
+      "level": "none",
+      "note": "No programming record. All 2007-2012 publications are pure mathematics."
+    },
+    "prior_ecash_work": "None. Pure mathematician (anabelian geometry, Hodge-Arakelov theory, Frobenioids, IUT).",
+    "knew_satoshi": "no documented contact",
+    "alive_after_2011": true,
+    "death_date": null,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2008-06-11/2009-02-25",
+        "event": "Posted pure-math preprints during the window (page dates 2008-06-11, 2008-12-12, 2009-02-17, 2009-02-25; possibly last-updated dates). Shows continuous academic activity, but no conflict with Satoshi's activity.",
+        "source": "http://www.kurims.kyoto-u.ac.jp/~motizuki/papers-english.html",
+        "strength": "weak"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2013-05",
+        "quote_or_summary": "No response to Quartz's request for comment on Ted Nelson's claim; Nelson offered 1 BTC to charity if he denied it. (via search summary)",
+        "source": "https://qz.com/86255/the-mysterious-creator-of-bitcoin-could-be-japanese-mathematician-shinichi-mochizuki-says-the-inventor-of-hypertext"
+      },
+      {
+        "date": "2013-07",
+        "quote_or_summary": "UNVERIFIED: Cointelegraph says The Age reported that Mochizuki denied it, without a primary source. TNW (2015) says he has not denied it.",
+        "source": "https://cointelegraph.com/news/from-dorian-nakamoto-to-elon-musk-the-incomplete-list-of-people-speculated-to-be-satoshi-nakamoto"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shinichi_Mochizuki",
+      "http://www.kurims.kyoto-u.ac.jp/~motizuki/Curriculum%20Vitae.pdf",
+      "http://www.kurims.kyoto-u.ac.jp/~motizuki/papers-english.html",
+      "https://www.forbes.com/sites/timworstall/2013/05/19/ted-nelson-says-that-bitcons-satoshi-nakamoto-is-shinichi-mochizuki/",
+      "https://www.theregister.com/2013/05/19/ted_nelson_thinks_hes_outed_bitcoins_nakamoto/",
+      "https://www.coindesk.com/markets/2013/05/20/has-ted-nelson-named-the-real-satoshi-nakamoto",
+      "https://www.aip.org/inside-science/a-web-founding-father-says-mathematician-invented-bitcoin",
+      "https://www.forbes.com/sites/benjaminpirus/2020/05/30/internet-pioneer-argues-bitcoin-creator-satoshi-nakamoto-is-this-obscure-mathematician/",
+      "https://qz.com/86255/the-mysterious-creator-of-bitcoin-could-be-japanese-mathematician-shinichi-mochizuki-says-the-inventor-of-hypertext",
+      "https://thenextweb.com/news/bitcoins-creator-might-be-craig-wright-but-weve-been-wrong-15-times-before"
+    ]
+  },
+  {
+    "slug": "michael-clear",
+    "name": "Michael Clear",
+    "birth_year": null,
+    "residence_2008_2011": "Dublin, Ireland: undergraduate, then graduate student at Trinity College Dublin. Attended Crypto 2011 at UC Santa Barbara in Aug 2011.",
+    "utc_offset_2008_2011": [
+      0,
+      1
+    ],
+    "utc_offset_note": "Ireland: GMT UTC+0; IST UTC+1 from the last Sunday of March to the last Sunday of October. Birth year about 1987-88 (aged 23 in Aug-Oct 2011); exact year UNVERIFIED.",
+    "english_variety": "Irish",
+    "english_variety_note": "Irish ('pronounced brogue' per Davis). Davis noted his P2P paper 'employed British spelling'.",
+    "cpp_windows_evidence": {
+      "level": "some",
+      "note": "Davis: codes in several languages 'including C++'. Has programmed since age 10 (CoinMarketCap). Windows/MSVC UNVERIFIED."
+    },
+    "prior_ecash_work": "None on e-cash. 2009 P2P paper 'TinyTorrents' (WONS 2009). An undergraduate project with Allied Irish Banks on currency-trading software (Davis); Clear says he was never an employee. Later PhD (2016) on homomorphic encryption.",
+    "knew_satoshi": "no documented contact",
+    "alive_after_2011": true,
+    "death_date": null,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2008",
+        "event": "Named Trinity's top computer-science undergraduate in 2008, i.e. an undergraduate (about age 20) when the whitepaper appeared.",
+        "source": "https://gwern.net/doc/bitcoin/2011-davis",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2011-08",
+        "event": "Told Davis he had not followed Bitcoin closely and offered to review its code (as summarised by CoinMarketCap).",
+        "source": "https://coinmarketcap.com/academy/article/satoshi-files-michael-clear",
+        "strength": "weak"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2011-08",
+        "quote_or_summary": "'I'm not Satoshi. But even if I was I wouldn't tell you.' (at Crypto 2011, to Joshua Davis)",
+        "source": "https://gwern.net/doc/bitcoin/2011-davis"
+      },
+      {
+        "date": "2011-10-05",
+        "quote_or_summary": "'Although I am flattered that Josh had reason to think I could be Satoshi, I am certainly the wrong person.' Says the earlier quip was a joke.",
+        "source": "https://www.irishcentral.com/news/irish-cryptologist-denies-he-created-bitcoin-the-internet-currency-code-131130853-237416061"
+      },
+      {
+        "date": "2013-10-31",
+        "quote_or_summary": "Publicly denied it on the Web Summit (Dublin) main-stage Bitcoin panel, per TNW and CoinDesk. Exact words UNVERIFIED.",
+        "source": "https://thenextweb.com/news/bitcoins-creator-might-be-craig-wright-but-weve-been-wrong-15-times-before"
+      }
+    ],
+    "sources": [
+      "https://gwern.net/doc/bitcoin/2011-davis",
+      "https://www.irishcentral.com/news/irish-cryptologist-denies-he-created-bitcoin-the-internet-currency-code-131130853-237416061",
+      "https://www.irishcentral.com/news/the-secret-irishman-likely-behind-bitcoin-the-internet-currency-code-131039168-237415801",
+      "https://coinmarketcap.com/academy/article/satoshi-files-michael-clear",
+      "https://thenextweb.com/news/bitcoins-creator-might-be-craig-wright-but-weve-been-wrong-15-times-before",
+      "https://donncha.is/2013/12/bitcoin-panel-discussion-at-the-web-summit/",
+      "https://www.coindesk.com/people/satoshi-nakamoto",
+      "https://www.tara.tcd.ie/items/5288a25b-d8b2-4fae-8b33-07f089ec9b6b",
+      "https://people.tcd.ie/htewari",
+      "https://www.researchgate.net/profile/Michael-Clear"
+    ]
+  },
+  {
+    "slug": "ross-ulbricht",
+    "name": "Ross Ulbricht",
+    "birth_year": 1984,
+    "residence_2008_2011": "State College, PA (Penn State MS, to 2009), then Austin, TX (2009-2011+)",
+    "utc_offset_2008_2011": [
+      -5,
+      -4,
+      -6,
+      -5
+    ],
+    "utc_offset_note": "US Eastern (EST -5 / EDT -4) until 2009; US Central (CST -6 / CDT -5) in Austin 2009-2011",
+    "english_variety": "American",
+    "english_variety_note": "US-born and educated; no spelling analysis found",
+    "cpp_windows_evidence": {
+      "level": "none",
+      "note": "Self-described 'besides basic php and html, i've learned everything on the fly'; 2011 journal 'Patchwork php mysql'. Physics/materials science background."
+    },
+    "prior_ecash_work": "None. Bitcoin adopter/user; launched Silk Road (Bitcoin-paid market) Jan-Feb 2011.",
+    "knew_satoshi": "no documented contact",
+    "alive_after_2011": true,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2011-01-29",
+        "event": "As 'altoid' posts on bitcointalk 'Has anyone seen Silk Road yet?' - acting as a separate newcomer user while Satoshi persona still existed",
+        "source": "https://info.publicintelligence.net/SilkRoadComplaint.pdf",
+        "strength": "weak"
+      },
+      {
+        "timestamp_utc": "2008-10-31",
+        "event": "Aged 24, enrolled in Penn State materials-science MS (graduated 2009); no crypto/C++ record",
+        "source": "https://en.wikipedia.org/wiki/Ross_Ulbricht",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2013-11-25",
+        "event": "Only proposed quantitative Satoshi-DPR link (Ron & Shamir) retracted after early address shown to be Dustin Trammell's",
+        "source": "https://www.computerworld.com/article/1505172/link-between-satoshi-bitcoin-account-and-silk-road-dissolves.html",
+        "strength": "strong"
+      }
+    ],
+    "denials": [],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ross_Ulbricht",
+      "https://www.wired.com/2015/04/silk-road-1/",
+      "https://info.publicintelligence.net/SilkRoadComplaint.pdf",
+      "https://motherboard.vice.com/en_us/article/jp5bw8/journal-and-chat-logs-from-ross-ulbrichts-laptop",
+      "https://www.ibtimes.co.uk/diary-silk-road-kingpin-drug-dealing-website-will-become-phenomenon-1484551",
+      "https://caselaw.findlaw.com/court/us-2nd-circuit/1862572.html",
+      "https://www.computerworld.com/article/1505172/link-between-satoshi-bitcoin-account-and-silk-road-dissolves.html",
+      "https://www.forbes.com/sites/andygreenberg/2013/11/25/israeli-researchers-theory-debunked-no-clear-ties-between-bitcoins-creator-and-silk-road/",
+      "https://www.nytimes.com/2025/01/21/technology/trump-ross-ulbricht-silk-road.html",
+      "https://www.wired.com/story/ross-ulbricht-31-million-donation-alphabay/",
+      "https://www.binance.com/en/square/post/523764"
+    ],
+    "death_date": null
+  },
+  {
+    "slug": "james-a-donald",
+    "name": "James A. Donald",
+    "birth_year": null,
+    "residence_2008_2011": "UNVERIFIED; Nov 2008 email header +1000 suggests eastern Australia (Queensland/AEST). Long Silicon Valley residence (Palo Alto house) and Austin/Hawaii properties per Wallace (2025); later found in remote Australian town.",
+    "utc_offset_2008_2011": 10,
+    "utc_offset_note": "Only datum: 'Mon, 03 Nov 2008 09:46:23 +1000' header. In Nov 2008 NSW/VIC/TAS/ACT were on DST (+11), so +10 implies Queensland (no DST) or AEST-set clock - inference. If in California at other times: -8/-7.",
+    "english_variety": "mixed",
+    "english_variety_note": "Wallace (2025): sometimes American, sometimes Commonwealth spelling, like Satoshi; Votta (2021) cites 'favour'. Nationality conflicting: Australian (Wallace) vs Canadian (crypto.news/Bitcoin.com).",
+    "cpp_windows_evidence": {
+      "level": "strong",
+      "note": "Wrote Crypto Kong (1997-98), Windows 95/NT-only ECC signature/encryption tool; Wallace reports C++, Hungarian notation and long separator lines like Satoshi; worked at Apple, Epyx; posted VB elliptic-curve library 1997."
+    },
+    "prior_ecash_work": "echeque.com; 1990s cypherpunk ecash discussion; Crypto Kong ECC; used 'Chaumian' (2003); proposed 'bink'/account-money layer over bitcoin (Nov 2008).",
+    "knew_satoshi": "Yes - first public reply to the whitepaper (2 Nov 2008) and ~10 messages vs Satoshi's ~14 in the Nov 2008 Cryptography-list thread.",
+    "alive_after_2011": true,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2008-11-02T23:46:23Z",
+        "event": "Donald's first reply to Satoshi, header +1000 (Australian clock) while Satoshi's mails same month carry -0800",
+        "source": "https://diswww.mit.edu/bloom-picayune/crypto/136763",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2008-11-14T03:34:25Z",
+        "event": "Satoshi message dated Thu, 13 Nov 2008 19:34:25 -0800 in same thread (contrasting time zone)",
+        "source": "https://www.mail-archive.com/cryptography@metzdowd.com/msg09997.html",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2008-11-15T18:02:00Z",
+        "event": "Satoshi posts ('Right, it's ECC digital signatures'); Donald replies at 2008-11-16T00:00:04Z - sustained back-and-forth as distinct persons",
+        "source": "https://www.metzdowd.com/pipermail/cryptography/2008-November/014861.html",
+        "strength": "disputed"
+      }
+    ],
+    "denials": [
+      {
+        "date": "UNVERIFIED (c. 2023-2024, Wallace visit)",
+        "quote_or_summary": "Confronted by Benjamin Wallace in Australia, declined to engage; reportedly said only 'I cannot disclose' (another account: denied and closed the door)",
+        "source": "https://livecoins.com.br/revista-americana-apresenta-suspeito-improvavel-como-satoshi-nakamoto/"
+      }
+    ],
+    "sources": [
+      "https://www.metzdowd.com/pipermail/cryptography/2008-November/014814.html",
+      "https://diswww.mit.edu/bloom-picayune/crypto/136763",
+      "https://www.metzdowd.com/pipermail/cryptography/2008-November/thread.html",
+      "https://www.metzdowd.com/pipermail/cryptography/2008-November/014860.html",
+      "https://www.metzdowd.com/pipermail/cryptography/2008-November/014861.html",
+      "https://www.mail-archive.com/cryptography@metzdowd.com/msg09997.html",
+      "https://cryptome.org/jya/crypto-kong.htm",
+      "https://livecoins.com.br/revista-americana-apresenta-suspeito-improvavel-como-satoshi-nakamoto/",
+      "https://livecoins.com.br/pesquisador-diz-ter-descoberto-identidade-do-criador-do-bitcoin/",
+      "https://bitcoin-institute.pages.dev/participants/james-donald/",
+      "https://thefinanser.com/2025/04/who-created-bitcoin-have-we-found-satoshi-nakamoto",
+      "https://francistapon.com/Work/Reviews/benjamin-wallace-on-who-is-satoshi-nakamoto-bitcoins-creator/",
+      "https://crypto.news/the-long-history-of-the-fight-over-scaling-bitcoin/",
+      "https://successmagazine.com.br/busca-por-criador-do-bitcoin-volta-a-moda-com-longa-lista-de-suspeitos/"
+    ],
+    "death_date": null
+  },
+  {
+    "slug": "bram-cohen",
+    "name": "Bram Cohen",
+    "birth_year": 1975,
+    "residence_2008_2011": "San Francisco Bay Area (BitTorrent Inc.)",
+    "utc_offset_2008_2011": [
+      -8,
+      -7
+    ],
+    "utc_offset_note": "US Pacific: PST -8 / PDT -7",
+    "english_variety": "American",
+    "english_variety_note": "Born/raised NYC; no spelling analysis found (inference from biography)",
+    "cpp_windows_evidence": {
+      "level": "unknown",
+      "note": "Original BitTorrent written in Python; no documented personal C++/MSVC work found."
+    },
+    "prior_ecash_work": "MojoNation (encrypted P2P chunk distribution, 1990s); BitTorrent incentive design (2001); later Chia proof-of-space-and-time (2017). No e-cash/PoW code before 2008 documented.",
+    "knew_satoshi": "no documented contact (close friend/collaborator of Len Sassaman)",
+    "alive_after_2011": true,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2011-01 (CES)",
+        "event": "Publicly employed Chief Scientist at BitTorrent Inc., months into BitTorrent Live P2P streaming development",
+        "source": "https://www.streamingmedia.com/Articles/ReadArticle.aspx?ArticleID=73247&CategoryID=419",
+        "strength": "weak"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2018-02-06",
+        "quote_or_summary": "\"Could somebody please start saying I'm not Satoshi? I won't even sue you.\" (tweet 960666100026486785, as quoted by IQ.wiki; date from tweet ID)",
+        "source": "https://twitter.com/bramcohen/status/960666100026486785"
+      },
+      {
+        "date": "UNVERIFIED (cited to same tweet)",
+        "quote_or_summary": "\"If I had been Satoshi Nakamoto I wouldn't be having to rework these piece of crap data formats.\"",
+        "source": "https://iq.wiki/wiki/bram-cohen"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bram_Cohen",
+      "https://www.bloomberg.com/news/articles/2008-10-15/bittorrents-bram-cohen-isnt-limited-by-aspergers",
+      "https://iq.wiki/wiki/bram-cohen",
+      "https://www.dlnews.com/articles/people-culture/len-sassaman-the-bitcoin-creator-satoshi-nakamoto/",
+      "https://www.streamingmedia.com/Articles/ReadArticle.aspx?ArticleID=73247&CategoryID=419",
+      "https://www.vice.com/en/article/bittorrent-pirates-dilemma-matt-mason-interview/",
+      "https://techcrunch.com/2017/11/08/chia-network-cryptocurrency/",
+      "https://www.theblock.co/news/ecosystems/2026-04-22-finding-satoshi-documentary-makes-case-hal-finney-len-sassaman-bitcoins-co-creators-398423"
+    ],
+    "death_date": null
+  },
+  {
+    "slug": "phil-zimmermann",
+    "name": "Phil Zimmermann",
+    "birth_year": 1954,
+    "residence_2008_2011": "Santa Cruz, California per RFC 6189 (Apr 2011); 2008-2010 location UNVERIFIED",
+    "utc_offset_2008_2011": [
+      -8,
+      -7
+    ],
+    "utc_offset_note": "US Pacific: PST -8 / PDT -7 (based on 2011 RFC address)",
+    "english_variety": "American",
+    "english_variety_note": "US-born and educated; no spelling analysis found",
+    "cpp_windows_evidence": {
+      "level": "some",
+      "note": "PGP 1.0 (1991) written in C for MS-DOS; ZRTP/Zfone systems work since 2004; no specific C++/MSVC evidence found."
+    },
+    "prior_ecash_work": "None; PGP encryption and ZRTP secure telephony. Stated he 'never had any ideas about doing cryptocurrencies'.",
+    "knew_satoshi": "no documented contact (Hal Finney was PGP's first employee)",
+    "alive_after_2011": true,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2008-10-25",
+        "event": "Publishing ZRTP IETF draft -10 under own name (Zfone Project); working on secure telephony, per own account too busy to look at Bitcoin early",
+        "source": "https://www.ietf.org/archive/id/draft-zimmermann-avt-zrtp-10.txt",
+        "strength": "weak"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2023-09-26",
+        "quote_or_summary": "Asked if he knows who Satoshi is: 'wouldn't care to speculate'; 'never had any ideas about doing cryptocurrencies'; heard of Bitcoin early but 'figured I'd get to it later'",
+        "source": "https://bitcoin-takeover.com/s14-e15-phil-zimmermann-on-bitcoin-cryptography-pgp/"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Phil_Zimmermann",
+      "http://www.philzimmermann.com/EN/background/background.html",
+      "https://www.rfc-editor.org/rfc/rfc6189.txt",
+      "https://www.ietf.org/archive/id/draft-zimmermann-avt-zrtp-10.txt",
+      "https://bitcoin-takeover.com/s14-e15-phil-zimmermann-on-bitcoin-cryptography-pgp/",
+      "https://philzimmermann.com/EN/essays/PGP_30thAnniversary.html",
+      "https://cgi.csc.liv.ac.uk/~dominik/teaching/oldcomp516/_downloads/PGP_essay_4.pdf",
+      "https://www.animalsmag.com/phil-zimmermann"
+    ],
+    "death_date": null
+  },
+  {
+    "slug": "jack-dorsey",
+    "name": "Jack Dorsey",
+    "birth_year": 1976,
+    "residence_2008_2011": "San Francisco; bi-coastal SF/New York City 2009-2010",
+    "utc_offset_2008_2011": [
+      -8,
+      -7,
+      -5,
+      -4
+    ],
+    "utc_offset_note": "Pacific (-8/-7 DST) and Eastern (-5/-4 DST) alternating",
+    "english_variety": "American",
+    "english_variety_note": "US-born/educated (St. Louis, Missouri-Rolla, NYU)",
+    "cpp_windows_evidence": {
+      "level": "some",
+      "note": "1990s page listed C, C++, Python, Java, Perl etc.; but 6,200 tweets 2009-2010 show Apple products, no Windows/Microsoft (Lopp)."
+    },
+    "prior_ecash_work": "Cypherpunks list member from 1996; 2003 blog wish to 'end my dependence on the American Dollar'; no e-cash/PoW code. Square (2009-10) payments.",
+    "knew_satoshi": "no documented contact",
+    "alive_after_2011": true,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2009-11-06 (exact time per Lopp, PT)",
+        "event": "Dorsey tweets late lunch with Fred Wilson; Satoshi SourceForge commit ~5 min later",
+        "source": "https://blog.lopp.net/jack-dorsey-is-not-satoshi-nakamoto/",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2009-12-09",
+        "event": "Dorsey walking to meet Mayor of Paris; Satoshi bitcointalk post 18 min later",
+        "source": "https://blog.lopp.net/jack-dorsey-is-not-satoshi-nakamoto/",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2010-05-26",
+        "event": "Dorsey meeting Cory Booker; two Satoshi forum posts during meeting",
+        "source": "https://blog.lopp.net/jack-dorsey-is-not-satoshi-nakamoto/",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2010-07-14",
+        "event": "Dorsey in 1-hour meeting with President of Chile; Satoshi posts during meeting",
+        "source": "https://blog.lopp.net/jack-dorsey-is-not-satoshi-nakamoto/",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2010-08-22",
+        "event": "Dorsey driving on California highway; five Satoshi posts within the hour",
+        "source": "https://blog.lopp.net/jack-dorsey-is-not-satoshi-nakamoto/",
+        "strength": "moderate"
+      },
+      {
+        "timestamp_utc": "2010-09-19",
+        "event": "Dorsey walking 1-6 PM PT; Satoshi two posts and a code commit",
+        "source": "https://blog.lopp.net/jack-dorsey-is-not-satoshi-nakamoto/",
+        "strength": "moderate"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2020",
+        "quote_or_summary": "Lex Fridman interview: 'If I were, I will tell you.' (secondary quote)",
+        "source": "https://www.benzinga.com/25/02/43803016/is-jack-dorsey-the-mysterious-satoshi-nakamoto-vanecks-matthew-sigel-points-key-evidence-linking-twitter-founder-"
+      },
+      {
+        "date": "2025-11-19",
+        "quote_or_summary": "Block Investor Day non-denial: question 'does not matter at all anymore... if it was important to Satoshi, there's a simple way they can prove who they are'",
+        "source": "https://debanked.com/2025/11/jack-dorsey-enters-his-final-words-on-the-satoshi-nakamoto-identity-question/"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jack_Dorsey",
+      "https://blog.lopp.net/jack-dorsey-is-not-satoshi-nakamoto/",
+      "https://cointelegraph.com/magazine/jack-dorsey-could-he-be-satoshi-nakamoto-big-questions/",
+      "https://cryptonews.com/exclusives/is-twitters-jack-dorsey-the-bitcoin-creator-satoshi-nakamoto/",
+      "https://debanked.com/2025/11/jack-dorsey-enters-his-final-words-on-the-satoshi-nakamoto-identity-question/",
+      "https://www.benzinga.com/25/02/43803016/is-jack-dorsey-the-mysterious-satoshi-nakamoto-vanecks-matthew-sigel-points-key-evidence-linking-twitter-founder-",
+      "https://bits.blogs.nytimes.com/2008/10/16/ttwitter-sidelines-one-founder-and-promotes-another/",
+      "https://x.com/financeguy74/status/2041880327195406814"
+    ],
+    "death_date": null
+  },
+  {
+    "slug": "stephen-mollah",
+    "name": "Stephen Mollah",
+    "birth_year": 1966,
+    "residence_2008_2011": "UNVERIFIED (2024: Pimlico, London)",
+    "utc_offset_2008_2011": [
+      0,
+      1
+    ],
+    "utc_offset_note": "Only if UK-resident in 2008-2011 (UNVERIFIED): GMT 0 / BST +1. Birth year approximate (age 58 in Oct 2024).",
+    "english_variety": "unknown",
+    "english_variety_note": "Described as British businessman; no writing analysis",
+    "cpp_windows_evidence": {
+      "level": "none",
+      "note": "No documented programming record; self-described economic/monetary scientist and businessman."
+    },
+    "prior_ecash_work": "None documented.",
+    "knew_satoshi": "no documented contact (claims to be Satoshi; claims pseudonym used since 5 Apr 2007)",
+    "alive_after_2011": true,
+    "key_alibis": [
+      {
+        "timestamp_utc": "2024-10-31",
+        "event": "Public 'reveal' at Frontline Club London: laptop failed, only easy-to-fake screenshots, no signature or coin movement",
+        "source": "https://www.dlnews.com/articles/opinion/i-went-to-see-the-real-satoshi-nakamoto-in-london/",
+        "strength": "strong"
+      },
+      {
+        "timestamp_utc": "2024-09 (plea); trial set 2025-11-03",
+        "event": "Pleaded not guilty to private-prosecution fraud charge alleging he dishonestly claimed to be Satoshi / own 165,000 BTC in Singapore; outcome UNVERIFIED",
+        "source": "https://ca.news.yahoo.com/british-businessman-accused-falsely-claiming-081511426.html",
+        "strength": "moderate"
+      }
+    ],
+    "denials": [
+      {
+        "date": "2024-10-31",
+        "quote_or_summary": "CLAIMS (not denial): 'I wrote the white paper'; says he will move Genesis-era coins 'in the next few months' - no such proof reported",
+        "source": "https://www.dlnews.com/articles/opinion/i-went-to-see-the-real-satoshi-nakamoto-in-london/"
+      }
+    ],
+    "sources": [
+      "https://www.dlnews.com/articles/opinion/i-went-to-see-the-real-satoshi-nakamoto-in-london/",
+      "https://ca.news.yahoo.com/british-businessman-accused-falsely-claiming-081511426.html",
+      "https://www.lexology.com/library/detail.aspx?g=c81ef84b-cd16-4ed8-ac69-c76caed78716",
+      "https://x.com/BitMEXResearch/status/1852001061768163334",
+      "https://news.bitcoin.com/this-man-claims-to-be-satoshi-yet-leaves-skeptics-unconvinced-as-they-walk-out-of-event/",
+      "https://tribune.com.pk/story/2506548/man-claims-to-be-bitcoin-creator-satoshi-nakamoto-at-london-press-conference",
+      "https://dailyhodl.com/2024/10/31/businessman-claiming-to-be-bitcoin-btc-creator-satoshi-nakamoto-holds-press-conference-in-london/",
+      "https://cryptobriefing.com/bitcoin-creator-claims-fall-short/"
+    ],
+    "death_date": null
+  }
+]

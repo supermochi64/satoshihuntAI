@@ -1,0 +1,1446 @@
+{
+ "S": {
+  "nap0": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.041,
+    "chance": 0.022,
+    "top1_of_5": 0.291,
+    "median_rank": 16.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.089,
+    "chance": 0.022,
+    "top1_of_5": 0.315,
+    "median_rank": 16.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.75,
+    "chance": 0.022,
+    "top1_of_5": 0.923,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.4,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.384,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.329,
+    "median_rank": 7.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.459,
+    "median_rank": 4.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.118,
+    "chance": 0.059,
+    "top1_of_5": 0.334,
+    "median_rank": 6.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.037,
+    "chance": 0.037,
+    "top1_of_5": 0.333,
+    "median_rank": 9.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.167,
+    "chance": 0.056,
+    "top1_of_5": 0.347,
+    "median_rank": 5.5
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.599,
+    "chance": 0.012,
+    "top1_of_5": 0.889,
+    "median_rank": 1.0
+   }
+  },
+  "nap2": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.082,
+    "chance": 0.022,
+    "top1_of_5": 0.361,
+    "median_rank": 11.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.111,
+    "chance": 0.022,
+    "top1_of_5": 0.335,
+    "median_rank": 18.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.756,
+    "chance": 0.022,
+    "top1_of_5": 0.925,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.392,
+    "median_rank": 5.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.404,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.32,
+    "median_rank": 6.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.238,
+    "chance": 0.048,
+    "top1_of_5": 0.422,
+    "median_rank": 6.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.0,
+    "chance": 0.059,
+    "top1_of_5": 0.284,
+    "median_rank": 6.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.185,
+    "chance": 0.037,
+    "top1_of_5": 0.414,
+    "median_rank": 7.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.333,
+    "chance": 0.056,
+    "top1_of_5": 0.489,
+    "median_rank": 4.0
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.602,
+    "chance": 0.012,
+    "top1_of_5": 0.884,
+    "median_rank": 1.0
+   }
+  },
+  "nap5": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.082,
+    "chance": 0.022,
+    "top1_of_5": 0.356,
+    "median_rank": 12.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.089,
+    "chance": 0.022,
+    "top1_of_5": 0.337,
+    "median_rank": 17.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.767,
+    "chance": 0.022,
+    "top1_of_5": 0.927,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.354,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.405,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.322,
+    "median_rank": 6.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.43,
+    "median_rank": 6.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.118,
+    "chance": 0.059,
+    "top1_of_5": 0.289,
+    "median_rank": 6.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.185,
+    "chance": 0.037,
+    "top1_of_5": 0.406,
+    "median_rank": 8.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.278,
+    "chance": 0.056,
+    "top1_of_5": 0.479,
+    "median_rank": 3.0
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.605,
+    "chance": 0.012,
+    "top1_of_5": 0.888,
+    "median_rank": 1.0
+   }
+  },
+  "nap10": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.082,
+    "chance": 0.022,
+    "top1_of_5": 0.373,
+    "median_rank": 11.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.089,
+    "chance": 0.022,
+    "top1_of_5": 0.334,
+    "median_rank": 17.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.789,
+    "chance": 0.022,
+    "top1_of_5": 0.932,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.365,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.406,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.315,
+    "median_rank": 6.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.443,
+    "median_rank": 5.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.059,
+    "chance": 0.059,
+    "top1_of_5": 0.27,
+    "median_rank": 7.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.185,
+    "chance": 0.037,
+    "top1_of_5": 0.397,
+    "median_rank": 10.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.333,
+    "chance": 0.056,
+    "top1_of_5": 0.464,
+    "median_rank": 4.5
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.614,
+    "chance": 0.012,
+    "top1_of_5": 0.888,
+    "median_rank": 1.0
+   }
+  },
+  "nap20": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.082,
+    "chance": 0.022,
+    "top1_of_5": 0.368,
+    "median_rank": 12.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.067,
+    "chance": 0.022,
+    "top1_of_5": 0.324,
+    "median_rank": 17.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.767,
+    "chance": 0.022,
+    "top1_of_5": 0.928,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.349,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.388,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.303,
+    "median_rank": 7.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.433,
+    "median_rank": 5.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.059,
+    "chance": 0.059,
+    "top1_of_5": 0.247,
+    "median_rank": 6.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.148,
+    "chance": 0.037,
+    "top1_of_5": 0.396,
+    "median_rank": 8.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.333,
+    "chance": 0.056,
+    "top1_of_5": 0.46,
+    "median_rank": 5.5
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.617,
+    "chance": 0.012,
+    "top1_of_5": 0.89,
+    "median_rank": 1.0
+   }
+  },
+  "nap40": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.061,
+    "chance": 0.022,
+    "top1_of_5": 0.357,
+    "median_rank": 13.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.067,
+    "chance": 0.022,
+    "top1_of_5": 0.321,
+    "median_rank": 17.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.761,
+    "chance": 0.022,
+    "top1_of_5": 0.926,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.354,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.238,
+    "chance": 0.048,
+    "top1_of_5": 0.398,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.312,
+    "median_rank": 6.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.286,
+    "chance": 0.048,
+    "top1_of_5": 0.443,
+    "median_rank": 5.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.059,
+    "chance": 0.059,
+    "top1_of_5": 0.246,
+    "median_rank": 7.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.148,
+    "chance": 0.037,
+    "top1_of_5": 0.376,
+    "median_rank": 8.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.278,
+    "chance": 0.056,
+    "top1_of_5": 0.435,
+    "median_rank": 6.0
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.614,
+    "chance": 0.012,
+    "top1_of_5": 0.886,
+    "median_rank": 1.0
+   }
+  },
+  "nap80": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.082,
+    "chance": 0.022,
+    "top1_of_5": 0.348,
+    "median_rank": 12.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.067,
+    "chance": 0.022,
+    "top1_of_5": 0.302,
+    "median_rank": 16.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.75,
+    "chance": 0.022,
+    "top1_of_5": 0.925,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.048,
+    "chance": 0.048,
+    "top1_of_5": 0.323,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.364,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.313,
+    "median_rank": 6.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.439,
+    "median_rank": 6.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.0,
+    "chance": 0.059,
+    "top1_of_5": 0.241,
+    "median_rank": 8.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.148,
+    "chance": 0.037,
+    "top1_of_5": 0.361,
+    "median_rank": 9.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.222,
+    "chance": 0.056,
+    "top1_of_5": 0.395,
+    "median_rank": 7.0
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.605,
+    "chance": 0.012,
+    "top1_of_5": 0.882,
+    "median_rank": 1.0
+   }
+  },
+  "wccn": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.041,
+    "chance": 0.022,
+    "top1_of_5": 0.327,
+    "median_rank": 14.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.044,
+    "chance": 0.022,
+    "top1_of_5": 0.277,
+    "median_rank": 16.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.667,
+    "chance": 0.022,
+    "top1_of_5": 0.874,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.359,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.353,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.26,
+    "median_rank": 8.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.396,
+    "median_rank": 6.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.118,
+    "chance": 0.059,
+    "top1_of_5": 0.294,
+    "median_rank": 6.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.148,
+    "chance": 0.037,
+    "top1_of_5": 0.427,
+    "median_rank": 6.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.167,
+    "chance": 0.056,
+    "top1_of_5": 0.449,
+    "median_rank": 3.5
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.56,
+    "chance": 0.012,
+    "top1_of_5": 0.836,
+    "median_rank": 1.0
+   }
+  }
+ },
+ "L": {
+  "nap0": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.082,
+    "chance": 0.022,
+    "top1_of_5": 0.401,
+    "median_rank": 12.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.089,
+    "chance": 0.022,
+    "top1_of_5": 0.421,
+    "median_rank": 11.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.678,
+    "chance": 0.022,
+    "top1_of_5": 0.91,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.277,
+    "median_rank": 9.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.264,
+    "median_rank": 8.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.048,
+    "chance": 0.048,
+    "top1_of_5": 0.267,
+    "median_rank": 10.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.345,
+    "median_rank": 8.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.0,
+    "chance": 0.059,
+    "top1_of_5": 0.174,
+    "median_rank": 10.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.037,
+    "chance": 0.037,
+    "top1_of_5": 0.434,
+    "median_rank": 7.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.222,
+    "chance": 0.056,
+    "top1_of_5": 0.318,
+    "median_rank": 8.0
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.596,
+    "chance": 0.012,
+    "top1_of_5": 0.873,
+    "median_rank": 1.0
+   }
+  },
+  "nap2": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.061,
+    "chance": 0.022,
+    "top1_of_5": 0.443,
+    "median_rank": 9.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.067,
+    "chance": 0.022,
+    "top1_of_5": 0.454,
+    "median_rank": 8.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.672,
+    "chance": 0.022,
+    "top1_of_5": 0.905,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.356,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.357,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.341,
+    "median_rank": 7.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.048,
+    "chance": 0.048,
+    "top1_of_5": 0.361,
+    "median_rank": 8.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.0,
+    "chance": 0.059,
+    "top1_of_5": 0.124,
+    "median_rank": 11.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.222,
+    "chance": 0.037,
+    "top1_of_5": 0.468,
+    "median_rank": 5.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.333,
+    "chance": 0.056,
+    "top1_of_5": 0.491,
+    "median_rank": 4.5
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.581,
+    "chance": 0.012,
+    "top1_of_5": 0.877,
+    "median_rank": 1.0
+   }
+  },
+  "nap5": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.102,
+    "chance": 0.022,
+    "top1_of_5": 0.408,
+    "median_rank": 10.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.133,
+    "chance": 0.022,
+    "top1_of_5": 0.422,
+    "median_rank": 13.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.656,
+    "chance": 0.022,
+    "top1_of_5": 0.884,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.436,
+    "median_rank": 5.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.389,
+    "median_rank": 6.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.355,
+    "median_rank": 8.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.4,
+    "median_rank": 5.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.0,
+    "chance": 0.059,
+    "top1_of_5": 0.128,
+    "median_rank": 10.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.222,
+    "chance": 0.037,
+    "top1_of_5": 0.499,
+    "median_rank": 5.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.444,
+    "chance": 0.056,
+    "top1_of_5": 0.609,
+    "median_rank": 2.5
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.557,
+    "chance": 0.012,
+    "top1_of_5": 0.861,
+    "median_rank": 1.0
+   }
+  },
+  "nap10": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.082,
+    "chance": 0.022,
+    "top1_of_5": 0.35,
+    "median_rank": 13.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.133,
+    "chance": 0.022,
+    "top1_of_5": 0.448,
+    "median_rank": 9.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.644,
+    "chance": 0.022,
+    "top1_of_5": 0.883,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.372,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.048,
+    "chance": 0.048,
+    "top1_of_5": 0.276,
+    "median_rank": 10.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.048,
+    "chance": 0.048,
+    "top1_of_5": 0.286,
+    "median_rank": 8.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.33,
+    "median_rank": 8.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.0,
+    "chance": 0.059,
+    "top1_of_5": 0.182,
+    "median_rank": 11.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.185,
+    "chance": 0.037,
+    "top1_of_5": 0.457,
+    "median_rank": 5.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.333,
+    "chance": 0.056,
+    "top1_of_5": 0.509,
+    "median_rank": 3.5
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.536,
+    "chance": 0.012,
+    "top1_of_5": 0.853,
+    "median_rank": 1.0
+   }
+  },
+  "nap20": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.041,
+    "chance": 0.022,
+    "top1_of_5": 0.357,
+    "median_rank": 12.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.133,
+    "chance": 0.022,
+    "top1_of_5": 0.445,
+    "median_rank": 11.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.639,
+    "chance": 0.022,
+    "top1_of_5": 0.872,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.371,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.048,
+    "chance": 0.048,
+    "top1_of_5": 0.303,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.33,
+    "median_rank": 8.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.39,
+    "median_rank": 8.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.118,
+    "chance": 0.059,
+    "top1_of_5": 0.198,
+    "median_rank": 11.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.148,
+    "chance": 0.037,
+    "top1_of_5": 0.488,
+    "median_rank": 6.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.444,
+    "chance": 0.056,
+    "top1_of_5": 0.58,
+    "median_rank": 2.0
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.542,
+    "chance": 0.012,
+    "top1_of_5": 0.841,
+    "median_rank": 1.0
+   }
+  },
+  "nap40": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.061,
+    "chance": 0.022,
+    "top1_of_5": 0.338,
+    "median_rank": 14.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.133,
+    "chance": 0.022,
+    "top1_of_5": 0.435,
+    "median_rank": 13.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.639,
+    "chance": 0.022,
+    "top1_of_5": 0.86,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.352,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.048,
+    "chance": 0.048,
+    "top1_of_5": 0.328,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.365,
+    "median_rank": 6.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.386,
+    "median_rank": 7.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.118,
+    "chance": 0.059,
+    "top1_of_5": 0.206,
+    "median_rank": 10.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.148,
+    "chance": 0.037,
+    "top1_of_5": 0.487,
+    "median_rank": 5.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.5,
+    "chance": 0.056,
+    "top1_of_5": 0.597,
+    "median_rank": 2.0
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.521,
+    "chance": 0.012,
+    "top1_of_5": 0.832,
+    "median_rank": 1.0
+   }
+  },
+  "nap80": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.082,
+    "chance": 0.022,
+    "top1_of_5": 0.331,
+    "median_rank": 14.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.133,
+    "chance": 0.022,
+    "top1_of_5": 0.426,
+    "median_rank": 13.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.622,
+    "chance": 0.022,
+    "top1_of_5": 0.844,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.351,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.048,
+    "chance": 0.048,
+    "top1_of_5": 0.306,
+    "median_rank": 7.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.143,
+    "chance": 0.048,
+    "top1_of_5": 0.343,
+    "median_rank": 6.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.19,
+    "chance": 0.048,
+    "top1_of_5": 0.386,
+    "median_rank": 8.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.118,
+    "chance": 0.059,
+    "top1_of_5": 0.204,
+    "median_rank": 11.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.148,
+    "chance": 0.037,
+    "top1_of_5": 0.482,
+    "median_rank": 5.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.389,
+    "chance": 0.056,
+    "top1_of_5": 0.577,
+    "median_rank": 2.5
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.512,
+    "chance": 0.012,
+    "top1_of_5": 0.822,
+    "median_rank": 1.0
+   }
+  },
+  "wccn": {
+   "ebg:imitation": {
+    "n": 49,
+    "authors": 45,
+    "top1": 0.041,
+    "chance": 0.022,
+    "top1_of_5": 0.37,
+    "median_rank": 12.0
+   },
+   "ebg:obfuscation": {
+    "n": 45,
+    "authors": 45,
+    "top1": 0.044,
+    "chance": 0.022,
+    "top1_of_5": 0.427,
+    "median_rank": 9.0
+   },
+   "ebg:ordinary": {
+    "n": 180,
+    "authors": 45,
+    "top1": 0.728,
+    "chance": 0.022,
+    "top1_of_5": 0.921,
+    "median_rank": 1.0
+   },
+   "rj:backtranslation_de": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.295,
+    "median_rank": 8.0
+   },
+   "rj:backtranslation_de_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.095,
+    "chance": 0.048,
+    "top1_of_5": 0.233,
+    "median_rank": 10.0
+   },
+   "rj:backtranslation_ja": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.0,
+    "chance": 0.048,
+    "top1_of_5": 0.268,
+    "median_rank": 8.0
+   },
+   "rj:control": {
+    "n": 21,
+    "authors": 21,
+    "top1": 0.048,
+    "chance": 0.048,
+    "top1_of_5": 0.29,
+    "median_rank": 8.0
+   },
+   "rj:imitation": {
+    "n": 17,
+    "authors": 17,
+    "top1": 0.0,
+    "chance": 0.059,
+    "top1_of_5": 0.186,
+    "median_rank": 10.0
+   },
+   "rj:obfuscation": {
+    "n": 27,
+    "authors": 27,
+    "top1": 0.111,
+    "chance": 0.037,
+    "top1_of_5": 0.446,
+    "median_rank": 7.0
+   },
+   "rj:special_english": {
+    "n": 18,
+    "authors": 18,
+    "top1": 0.222,
+    "chance": 0.056,
+    "top1_of_5": 0.46,
+    "median_rank": 4.5
+   },
+   "rj:ordinary": {
+    "n": 332,
+    "authors": 83,
+    "top1": 0.581,
+    "chance": 0.012,
+    "top1_of_5": 0.88,
+    "median_rank": 1.0
+   }
+  }
+ }
+}

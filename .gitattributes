@@ -1,0 +1,26 @@
+# Normalise line endings in text files; keep binaries untouched.
+* text=auto eol=lf
+
+*.py    text diff=python
+*.c     text diff=cpp
+*.md    text diff=markdown
+*.tex   text diff=tex
+*.bib   text
+*.json  text
+*.jsonl text
+*.js    text
+*.css   text
+*.html  text diff=html
+*.cff   text
+
+*.png   binary
+*.jpg   binary
+*.gif   binary
+*.pdf   binary
+*.npz   binary
+*.gz    binary
+*.zst   binary
+
+# GitHub language statistics: the paper and site are documentation.
+docs/** linguist-documentation
+paper/** linguist-documentation

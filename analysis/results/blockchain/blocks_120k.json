@@ -1,0 +1,2290 @@
+{
+ "verified_blocks": 120001,
+ "bad": [],
+ "published_patoshi_max": 49973,
+ "published_patoshi_last_utc": "2010-04-10T12:47:06+00:00",
+ "windows_1000": [
+  {
+   "from": 0,
+   "date": "2009-01-03",
+   "n": 1000,
+   "in_range": 879,
+   "share": 0.879,
+   "excess_over_random": 0.684,
+   "published_patoshi": 833
+  },
+  {
+   "from": 1000,
+   "date": "2009-01-19",
+   "n": 1000,
+   "in_range": 861,
+   "share": 0.861,
+   "excess_over_random": 0.666,
+   "published_patoshi": 829
+  },
+  {
+   "from": 2000,
+   "date": "2009-01-27",
+   "n": 1000,
+   "in_range": 765,
+   "share": 0.765,
+   "excess_over_random": 0.57,
+   "published_patoshi": 709
+  },
+  {
+   "from": 3000,
+   "date": "2009-02-04",
+   "n": 1000,
+   "in_range": 750,
+   "share": 0.75,
+   "excess_over_random": 0.555,
+   "published_patoshi": 688
+  },
+  {
+   "from": 4000,
+   "date": "2009-02-12",
+   "n": 1000,
+   "in_range": 764,
+   "share": 0.764,
+   "excess_over_random": 0.569,
+   "published_patoshi": 706
+  },
+  {
+   "from": 5000,
+   "date": "2009-02-20",
+   "n": 1000,
+   "in_range": 836,
+   "share": 0.836,
+   "excess_over_random": 0.641,
+   "published_patoshi": 806
+  },
+  {
+   "from": 6000,
+   "date": "2009-03-01",
+   "n": 1000,
+   "in_range": 831,
+   "share": 0.831,
+   "excess_over_random": 0.636,
+   "published_patoshi": 792
+  },
+  {
+   "from": 7000,
+   "date": "2009-03-10",
+   "n": 1000,
+   "in_range": 811,
+   "share": 0.811,
+   "excess_over_random": 0.616,
+   "published_patoshi": 763
+  },
+  {
+   "from": 8000,
+   "date": "2009-03-19",
+   "n": 1000,
+   "in_range": 798,
+   "share": 0.798,
+   "excess_over_random": 0.603,
+   "published_patoshi": 740
+  },
+  {
+   "from": 9000,
+   "date": "2009-03-28",
+   "n": 1000,
+   "in_range": 802,
+   "share": 0.802,
+   "excess_over_random": 0.607,
+   "published_patoshi": 755
+  },
+  {
+   "from": 10000,
+   "date": "2009-04-06",
+   "n": 1000,
+   "in_range": 849,
+   "share": 0.849,
+   "excess_over_random": 0.654,
+   "published_patoshi": 802
+  },
+  {
+   "from": 11000,
+   "date": "2009-04-15",
+   "n": 1000,
+   "in_range": 788,
+   "share": 0.788,
+   "excess_over_random": 0.593,
+   "published_patoshi": 731
+  },
+  {
+   "from": 12000,
+   "date": "2009-04-23",
+   "n": 1000,
+   "in_range": 797,
+   "share": 0.797,
+   "excess_over_random": 0.602,
+   "published_patoshi": 741
+  },
+  {
+   "from": 13000,
+   "date": "2009-05-02",
+   "n": 1000,
+   "in_range": 742,
+   "share": 0.742,
+   "excess_over_random": 0.547,
+   "published_patoshi": 688
+  },
+  {
+   "from": 14000,
+   "date": "2009-05-11",
+   "n": 1000,
+   "in_range": 768,
+   "share": 0.768,
+   "excess_over_random": 0.573,
+   "published_patoshi": 709
+  },
+  {
+   "from": 15000,
+   "date": "2009-05-19",
+   "n": 1000,
+   "in_range": 812,
+   "share": 0.812,
+   "excess_over_random": 0.617,
+   "published_patoshi": 771
+  },
+  {
+   "from": 16000,
+   "date": "2009-05-29",
+   "n": 1000,
+   "in_range": 805,
+   "share": 0.805,
+   "excess_over_random": 0.61,
+   "published_patoshi": 746
+  },
+  {
+   "from": 17000,
+   "date": "2009-06-12",
+   "n": 1000,
+   "in_range": 723,
+   "share": 0.723,
+   "excess_over_random": 0.528,
+   "published_patoshi": 661
+  },
+  {
+   "from": 18000,
+   "date": "2009-06-25",
+   "n": 1000,
+   "in_range": 699,
+   "share": 0.699,
+   "excess_over_random": 0.504,
+   "published_patoshi": 620
+  },
+  {
+   "from": 19000,
+   "date": "2009-07-07",
+   "n": 1000,
+   "in_range": 769,
+   "share": 0.769,
+   "excess_over_random": 0.574,
+   "published_patoshi": 708
+  },
+  {
+   "from": 20000,
+   "date": "2009-07-22",
+   "n": 1000,
+   "in_range": 650,
+   "share": 0.65,
+   "excess_over_random": 0.455,
+   "published_patoshi": 557
+  },
+  {
+   "from": 21000,
+   "date": "2009-08-10",
+   "n": 1000,
+   "in_range": 671,
+   "share": 0.671,
+   "excess_over_random": 0.476,
+   "published_patoshi": 581
+  },
+  {
+   "from": 22000,
+   "date": "2009-09-01",
+   "n": 1000,
+   "in_range": 774,
+   "share": 0.774,
+   "excess_over_random": 0.579,
+   "published_patoshi": 731
+  },
+  {
+   "from": 23000,
+   "date": "2009-09-16",
+   "n": 1000,
+   "in_range": 689,
+   "share": 0.689,
+   "excess_over_random": 0.494,
+   "published_patoshi": 620
+  },
+  {
+   "from": 24000,
+   "date": "2009-09-29",
+   "n": 1000,
+   "in_range": 508,
+   "share": 0.508,
+   "excess_over_random": 0.313,
+   "published_patoshi": 402
+  },
+  {
+   "from": 25000,
+   "date": "2009-10-14",
+   "n": 1000,
+   "in_range": 410,
+   "share": 0.41,
+   "excess_over_random": 0.215,
+   "published_patoshi": 225
+  },
+  {
+   "from": 26000,
+   "date": "2009-10-27",
+   "n": 1000,
+   "in_range": 453,
+   "share": 0.453,
+   "excess_over_random": 0.258,
+   "published_patoshi": 287
+  },
+  {
+   "from": 27000,
+   "date": "2009-11-13",
+   "n": 1000,
+   "in_range": 481,
+   "share": 0.481,
+   "excess_over_random": 0.286,
+   "published_patoshi": 336
+  },
+  {
+   "from": 28000,
+   "date": "2009-11-25",
+   "n": 1000,
+   "in_range": 460,
+   "share": 0.46,
+   "excess_over_random": 0.265,
+   "published_patoshi": 330
+  },
+  {
+   "from": 29000,
+   "date": "2009-12-07",
+   "n": 1000,
+   "in_range": 401,
+   "share": 0.401,
+   "excess_over_random": 0.206,
+   "published_patoshi": 275
+  },
+  {
+   "from": 30000,
+   "date": "2009-12-16",
+   "n": 1000,
+   "in_range": 319,
+   "share": 0.319,
+   "excess_over_random": 0.124,
+   "published_patoshi": 150
+  },
+  {
+   "from": 31000,
+   "date": "2009-12-22",
+   "n": 1000,
+   "in_range": 358,
+   "share": 0.358,
+   "excess_over_random": 0.163,
+   "published_patoshi": 200
+  },
+  {
+   "from": 32000,
+   "date": "2009-12-28",
+   "n": 1000,
+   "in_range": 350,
+   "share": 0.35,
+   "excess_over_random": 0.155,
+   "published_patoshi": 174
+  },
+  {
+   "from": 33000,
+   "date": "2010-01-04",
+   "n": 1000,
+   "in_range": 346,
+   "share": 0.346,
+   "excess_over_random": 0.151,
+   "published_patoshi": 178
+  },
+  {
+   "from": 34000,
+   "date": "2010-01-10",
+   "n": 1000,
+   "in_range": 369,
+   "share": 0.369,
+   "excess_over_random": 0.174,
+   "published_patoshi": 191
+  },
+  {
+   "from": 35000,
+   "date": "2010-01-16",
+   "n": 1000,
+   "in_range": 289,
+   "share": 0.289,
+   "excess_over_random": 0.094,
+   "published_patoshi": 127
+  },
+  {
+   "from": 36000,
+   "date": "2010-01-23",
+   "n": 1000,
+   "in_range": 340,
+   "share": 0.34,
+   "excess_over_random": 0.145,
+   "published_patoshi": 158
+  },
+  {
+   "from": 37000,
+   "date": "2010-01-29",
+   "n": 1000,
+   "in_range": 247,
+   "share": 0.247,
+   "excess_over_random": 0.052,
+   "published_patoshi": 70
+  },
+  {
+   "from": 38000,
+   "date": "2010-02-03",
+   "n": 1000,
+   "in_range": 293,
+   "share": 0.293,
+   "excess_over_random": 0.098,
+   "published_patoshi": 132
+  },
+  {
+   "from": 39000,
+   "date": "2010-02-08",
+   "n": 1000,
+   "in_range": 340,
+   "share": 0.34,
+   "excess_over_random": 0.145,
+   "published_patoshi": 149
+  },
+  {
+   "from": 40000,
+   "date": "2010-02-13",
+   "n": 1000,
+   "in_range": 279,
+   "share": 0.279,
+   "excess_over_random": 0.084,
+   "published_patoshi": 123
+  },
+  {
+   "from": 41000,
+   "date": "2010-02-18",
+   "n": 1000,
+   "in_range": 311,
+   "share": 0.311,
+   "excess_over_random": 0.116,
+   "published_patoshi": 118
+  },
+  {
+   "from": 42000,
+   "date": "2010-02-22",
+   "n": 1000,
+   "in_range": 309,
+   "share": 0.309,
+   "excess_over_random": 0.114,
+   "published_patoshi": 137
+  },
+  {
+   "from": 43000,
+   "date": "2010-02-28",
+   "n": 1000,
+   "in_range": 320,
+   "share": 0.32,
+   "excess_over_random": 0.125,
+   "published_patoshi": 139
+  },
+  {
+   "from": 44000,
+   "date": "2010-03-06",
+   "n": 1000,
+   "in_range": 326,
+   "share": 0.326,
+   "excess_over_random": 0.131,
+   "published_patoshi": 144
+  },
+  {
+   "from": 45000,
+   "date": "2010-03-12",
+   "n": 1000,
+   "in_range": 326,
+   "share": 0.326,
+   "excess_over_random": 0.131,
+   "published_patoshi": 165
+  },
+  {
+   "from": 46000,
+   "date": "2010-03-20",
+   "n": 1000,
+   "in_range": 313,
+   "share": 0.313,
+   "excess_over_random": 0.118,
+   "published_patoshi": 146
+  },
+  {
+   "from": 47000,
+   "date": "2010-03-25",
+   "n": 1000,
+   "in_range": 291,
+   "share": 0.291,
+   "excess_over_random": 0.096,
+   "published_patoshi": 123
+  },
+  {
+   "from": 48000,
+   "date": "2010-03-30",
+   "n": 1000,
+   "in_range": 288,
+   "share": 0.288,
+   "excess_over_random": 0.093,
+   "published_patoshi": 116
+  },
+  {
+   "from": 49000,
+   "date": "2010-04-05",
+   "n": 1000,
+   "in_range": 248,
+   "share": 0.248,
+   "excess_over_random": 0.053,
+   "published_patoshi": 71
+  },
+  {
+   "from": 50000,
+   "date": "2010-04-10",
+   "n": 1000,
+   "in_range": 205,
+   "share": 0.205,
+   "excess_over_random": 0.01,
+   "published_patoshi": 0
+  },
+  {
+   "from": 51000,
+   "date": "2010-04-15",
+   "n": 1000,
+   "in_range": 258,
+   "share": 0.258,
+   "excess_over_random": 0.063,
+   "published_patoshi": 0
+  },
+  {
+   "from": 52000,
+   "date": "2010-04-19",
+   "n": 1000,
+   "in_range": 281,
+   "share": 0.281,
+   "excess_over_random": 0.086,
+   "published_patoshi": 0
+  },
+  {
+   "from": 53000,
+   "date": "2010-04-25",
+   "n": 1000,
+   "in_range": 300,
+   "share": 0.3,
+   "excess_over_random": 0.105,
+   "published_patoshi": 0
+  },
+  {
+   "from": 54000,
+   "date": "2010-05-01",
+   "n": 1000,
+   "in_range": 225,
+   "share": 0.225,
+   "excess_over_random": 0.03,
+   "published_patoshi": 0
+  },
+  {
+   "from": 55000,
+   "date": "2010-05-08",
+   "n": 1000,
+   "in_range": 177,
+   "share": 0.177,
+   "excess_over_random": -0.018,
+   "published_patoshi": 0
+  },
+  {
+   "from": 56000,
+   "date": "2010-05-16",
+   "n": 1000,
+   "in_range": 179,
+   "share": 0.179,
+   "excess_over_random": -0.016,
+   "published_patoshi": 0
+  },
+  {
+   "from": 57000,
+   "date": "2010-05-22",
+   "n": 1000,
+   "in_range": 192,
+   "share": 0.192,
+   "excess_over_random": -0.003,
+   "published_patoshi": 0
+  },
+  {
+   "from": 58000,
+   "date": "2010-05-27",
+   "n": 1000,
+   "in_range": 201,
+   "share": 0.201,
+   "excess_over_random": 0.006,
+   "published_patoshi": 0
+  },
+  {
+   "from": 59000,
+   "date": "2010-06-02",
+   "n": 1000,
+   "in_range": 211,
+   "share": 0.211,
+   "excess_over_random": 0.016,
+   "published_patoshi": 0
+  },
+  {
+   "from": 60000,
+   "date": "2010-06-09",
+   "n": 1000,
+   "in_range": 219,
+   "share": 0.219,
+   "excess_over_random": 0.024,
+   "published_patoshi": 0
+  },
+  {
+   "from": 61000,
+   "date": "2010-06-15",
+   "n": 1000,
+   "in_range": 205,
+   "share": 0.205,
+   "excess_over_random": 0.01,
+   "published_patoshi": 0
+  },
+  {
+   "from": 62000,
+   "date": "2010-06-21",
+   "n": 1000,
+   "in_range": 179,
+   "share": 0.179,
+   "excess_over_random": -0.016,
+   "published_patoshi": 0
+  },
+  {
+   "from": 63000,
+   "date": "2010-06-27",
+   "n": 1000,
+   "in_range": 201,
+   "share": 0.201,
+   "excess_over_random": 0.006,
+   "published_patoshi": 0
+  },
+  {
+   "from": 64000,
+   "date": "2010-07-03",
+   "n": 1000,
+   "in_range": 216,
+   "share": 0.216,
+   "excess_over_random": 0.021,
+   "published_patoshi": 0
+  },
+  {
+   "from": 65000,
+   "date": "2010-07-09",
+   "n": 1000,
+   "in_range": 202,
+   "share": 0.202,
+   "excess_over_random": 0.007,
+   "published_patoshi": 0
+  },
+  {
+   "from": 66000,
+   "date": "2010-07-12",
+   "n": 1000,
+   "in_range": 190,
+   "share": 0.19,
+   "excess_over_random": -0.005,
+   "published_patoshi": 0
+  },
+  {
+   "from": 67000,
+   "date": "2010-07-14",
+   "n": 1000,
+   "in_range": 197,
+   "share": 0.197,
+   "excess_over_random": 0.002,
+   "published_patoshi": 0
+  },
+  {
+   "from": 68000,
+   "date": "2010-07-15",
+   "n": 1000,
+   "in_range": 192,
+   "share": 0.192,
+   "excess_over_random": -0.003,
+   "published_patoshi": 0
+  },
+  {
+   "from": 69000,
+   "date": "2010-07-19",
+   "n": 1000,
+   "in_range": 200,
+   "share": 0.2,
+   "excess_over_random": 0.005,
+   "published_patoshi": 0
+  },
+  {
+   "from": 70000,
+   "date": "2010-07-24",
+   "n": 1000,
+   "in_range": 198,
+   "share": 0.198,
+   "excess_over_random": 0.003,
+   "published_patoshi": 0
+  },
+  {
+   "from": 71000,
+   "date": "2010-07-29",
+   "n": 1000,
+   "in_range": 292,
+   "share": 0.292,
+   "excess_over_random": 0.097,
+   "published_patoshi": 0
+  },
+  {
+   "from": 72000,
+   "date": "2010-08-03",
+   "n": 1000,
+   "in_range": 321,
+   "share": 0.321,
+   "excess_over_random": 0.126,
+   "published_patoshi": 0
+  },
+  {
+   "from": 73000,
+   "date": "2010-08-08",
+   "n": 1000,
+   "in_range": 413,
+   "share": 0.413,
+   "excess_over_random": 0.218,
+   "published_patoshi": 0
+  },
+  {
+   "from": 74000,
+   "date": "2010-08-13",
+   "n": 1000,
+   "in_range": 398,
+   "share": 0.398,
+   "excess_over_random": 0.203,
+   "published_patoshi": 0
+  },
+  {
+   "from": 75000,
+   "date": "2010-08-18",
+   "n": 1000,
+   "in_range": 433,
+   "share": 0.433,
+   "excess_over_random": 0.238,
+   "published_patoshi": 0
+  },
+  {
+   "from": 76000,
+   "date": "2010-08-24",
+   "n": 1000,
+   "in_range": 446,
+   "share": 0.446,
+   "excess_over_random": 0.251,
+   "published_patoshi": 0
+  },
+  {
+   "from": 77000,
+   "date": "2010-08-29",
+   "n": 1000,
+   "in_range": 396,
+   "share": 0.396,
+   "excess_over_random": 0.201,
+   "published_patoshi": 0
+  },
+  {
+   "from": 78000,
+   "date": "2010-09-04",
+   "n": 1000,
+   "in_range": 388,
+   "share": 0.388,
+   "excess_over_random": 0.193,
+   "published_patoshi": 0
+  },
+  {
+   "from": 79000,
+   "date": "2010-09-10",
+   "n": 1000,
+   "in_range": 406,
+   "share": 0.406,
+   "excess_over_random": 0.211,
+   "published_patoshi": 0
+  },
+  {
+   "from": 80000,
+   "date": "2010-09-16",
+   "n": 1000,
+   "in_range": 390,
+   "share": 0.39,
+   "excess_over_random": 0.195,
+   "published_patoshi": 0
+  },
+  {
+   "from": 81000,
+   "date": "2010-09-20",
+   "n": 1000,
+   "in_range": 385,
+   "share": 0.385,
+   "excess_over_random": 0.19,
+   "published_patoshi": 0
+  },
+  {
+   "from": 82000,
+   "date": "2010-09-25",
+   "n": 1000,
+   "in_range": 337,
+   "share": 0.337,
+   "excess_over_random": 0.142,
+   "published_patoshi": 0
+  },
+  {
+   "from": 83000,
+   "date": "2010-10-01",
+   "n": 1000,
+   "in_range": 422,
+   "share": 0.422,
+   "excess_over_random": 0.227,
+   "published_patoshi": 0
+  },
+  {
+   "from": 84000,
+   "date": "2010-10-08",
+   "n": 1000,
+   "in_range": 434,
+   "share": 0.434,
+   "excess_over_random": 0.239,
+   "published_patoshi": 0
+  },
+  {
+   "from": 85000,
+   "date": "2010-10-14",
+   "n": 1000,
+   "in_range": 437,
+   "share": 0.437,
+   "excess_over_random": 0.242,
+   "published_patoshi": 0
+  },
+  {
+   "from": 86000,
+   "date": "2010-10-18",
+   "n": 1000,
+   "in_range": 410,
+   "share": 0.41,
+   "excess_over_random": 0.215,
+   "published_patoshi": 0
+  },
+  {
+   "from": 87000,
+   "date": "2010-10-23",
+   "n": 1000,
+   "in_range": 372,
+   "share": 0.372,
+   "excess_over_random": 0.177,
+   "published_patoshi": 0
+  },
+  {
+   "from": 88000,
+   "date": "2010-10-27",
+   "n": 1000,
+   "in_range": 370,
+   "share": 0.37,
+   "excess_over_random": 0.175,
+   "published_patoshi": 0
+  },
+  {
+   "from": 89000,
+   "date": "2010-11-01",
+   "n": 1000,
+   "in_range": 391,
+   "share": 0.391,
+   "excess_over_random": 0.196,
+   "published_patoshi": 0
+  },
+  {
+   "from": 90000,
+   "date": "2010-11-06",
+   "n": 1000,
+   "in_range": 403,
+   "share": 0.403,
+   "excess_over_random": 0.208,
+   "published_patoshi": 0
+  },
+  {
+   "from": 91000,
+   "date": "2010-11-10",
+   "n": 1000,
+   "in_range": 442,
+   "share": 0.442,
+   "excess_over_random": 0.247,
+   "published_patoshi": 0
+  },
+  {
+   "from": 92000,
+   "date": "2010-11-15",
+   "n": 1000,
+   "in_range": 459,
+   "share": 0.459,
+   "excess_over_random": 0.264,
+   "published_patoshi": 0
+  },
+  {
+   "from": 93000,
+   "date": "2010-11-20",
+   "n": 1000,
+   "in_range": 428,
+   "share": 0.428,
+   "excess_over_random": 0.233,
+   "published_patoshi": 0
+  },
+  {
+   "from": 94000,
+   "date": "2010-11-26",
+   "n": 1000,
+   "in_range": 440,
+   "share": 0.44,
+   "excess_over_random": 0.245,
+   "published_patoshi": 0
+  },
+  {
+   "from": 95000,
+   "date": "2010-12-02",
+   "n": 1000,
+   "in_range": 464,
+   "share": 0.464,
+   "excess_over_random": 0.269,
+   "published_patoshi": 0
+  },
+  {
+   "from": 96000,
+   "date": "2010-12-06",
+   "n": 1000,
+   "in_range": 437,
+   "share": 0.437,
+   "excess_over_random": 0.242,
+   "published_patoshi": 0
+  },
+  {
+   "from": 97000,
+   "date": "2010-12-11",
+   "n": 1000,
+   "in_range": 422,
+   "share": 0.422,
+   "excess_over_random": 0.227,
+   "published_patoshi": 0
+  },
+  {
+   "from": 98000,
+   "date": "2010-12-17",
+   "n": 1000,
+   "in_range": 361,
+   "share": 0.361,
+   "excess_over_random": 0.166,
+   "published_patoshi": 0
+  },
+  {
+   "from": 99000,
+   "date": "2010-12-23",
+   "n": 1000,
+   "in_range": 339,
+   "share": 0.339,
+   "excess_over_random": 0.144,
+   "published_patoshi": 0
+  },
+  {
+   "from": 100000,
+   "date": "2010-12-29",
+   "n": 1000,
+   "in_range": 371,
+   "share": 0.371,
+   "excess_over_random": 0.176,
+   "published_patoshi": 0
+  },
+  {
+   "from": 101000,
+   "date": "2011-01-04",
+   "n": 1000,
+   "in_range": 351,
+   "share": 0.351,
+   "excess_over_random": 0.156,
+   "published_patoshi": 0
+  },
+  {
+   "from": 102000,
+   "date": "2011-01-10",
+   "n": 1000,
+   "in_range": 349,
+   "share": 0.349,
+   "excess_over_random": 0.154,
+   "published_patoshi": 0
+  },
+  {
+   "from": 103000,
+   "date": "2011-01-16",
+   "n": 1000,
+   "in_range": 373,
+   "share": 0.373,
+   "excess_over_random": 0.178,
+   "published_patoshi": 0
+  },
+  {
+   "from": 104000,
+   "date": "2011-01-22",
+   "n": 1000,
+   "in_range": 363,
+   "share": 0.363,
+   "excess_over_random": 0.168,
+   "published_patoshi": 0
+  },
+  {
+   "from": 105000,
+   "date": "2011-01-28",
+   "n": 1000,
+   "in_range": 354,
+   "share": 0.354,
+   "excess_over_random": 0.159,
+   "published_patoshi": 0
+  },
+  {
+   "from": 106000,
+   "date": "2011-02-03",
+   "n": 1000,
+   "in_range": 351,
+   "share": 0.351,
+   "excess_over_random": 0.156,
+   "published_patoshi": 0
+  },
+  {
+   "from": 107000,
+   "date": "2011-02-09",
+   "n": 1000,
+   "in_range": 355,
+   "share": 0.355,
+   "excess_over_random": 0.16,
+   "published_patoshi": 0
+  },
+  {
+   "from": 108000,
+   "date": "2011-02-14",
+   "n": 1000,
+   "in_range": 348,
+   "share": 0.348,
+   "excess_over_random": 0.153,
+   "published_patoshi": 0
+  },
+  {
+   "from": 109000,
+   "date": "2011-02-18",
+   "n": 1000,
+   "in_range": 410,
+   "share": 0.41,
+   "excess_over_random": 0.215,
+   "published_patoshi": 0
+  },
+  {
+   "from": 110000,
+   "date": "2011-02-23",
+   "n": 1000,
+   "in_range": 450,
+   "share": 0.45,
+   "excess_over_random": 0.255,
+   "published_patoshi": 0
+  },
+  {
+   "from": 111000,
+   "date": "2011-02-28",
+   "n": 1000,
+   "in_range": 457,
+   "share": 0.457,
+   "excess_over_random": 0.262,
+   "published_patoshi": 0
+  },
+  {
+   "from": 112000,
+   "date": "2011-03-05",
+   "n": 1000,
+   "in_range": 429,
+   "share": 0.429,
+   "excess_over_random": 0.234,
+   "published_patoshi": 0
+  },
+  {
+   "from": 113000,
+   "date": "2011-03-10",
+   "n": 1000,
+   "in_range": 284,
+   "share": 0.284,
+   "excess_over_random": 0.089,
+   "published_patoshi": 0
+  },
+  {
+   "from": 114000,
+   "date": "2011-03-18",
+   "n": 1000,
+   "in_range": 260,
+   "share": 0.26,
+   "excess_over_random": 0.065,
+   "published_patoshi": 0
+  },
+  {
+   "from": 115000,
+   "date": "2011-03-25",
+   "n": 1000,
+   "in_range": 293,
+   "share": 0.293,
+   "excess_over_random": 0.098,
+   "published_patoshi": 0
+  },
+  {
+   "from": 116000,
+   "date": "2011-03-31",
+   "n": 1000,
+   "in_range": 282,
+   "share": 0.282,
+   "excess_over_random": 0.087,
+   "published_patoshi": 0
+  },
+  {
+   "from": 117000,
+   "date": "2011-04-06",
+   "n": 1000,
+   "in_range": 271,
+   "share": 0.271,
+   "excess_over_random": 0.076,
+   "published_patoshi": 0
+  },
+  {
+   "from": 118000,
+   "date": "2011-04-12",
+   "n": 1000,
+   "in_range": 261,
+   "share": 0.261,
+   "excess_over_random": 0.066,
+   "published_patoshi": 0
+  },
+  {
+   "from": 119000,
+   "date": "2011-04-18",
+   "n": 1000,
+   "in_range": 290,
+   "share": 0.29,
+   "excess_over_random": 0.095,
+   "published_patoshi": 0
+  }
+ ],
+ "fine_500_after_lastp": [
+  {
+   "from": 45973,
+   "date": "2010-03-19",
+   "share": 0.318,
+   "z": 6.92
+  },
+  {
+   "from": 46473,
+   "date": "2010-03-22",
+   "share": 0.298,
+   "z": 5.79
+  },
+  {
+   "from": 46973,
+   "date": "2010-03-25",
+   "share": 0.334,
+   "z": 7.82
+  },
+  {
+   "from": 47473,
+   "date": "2010-03-27",
+   "share": 0.26,
+   "z": 3.65
+  },
+  {
+   "from": 47973,
+   "date": "2010-03-30",
+   "share": 0.258,
+   "z": 3.54
+  },
+  {
+   "from": 48473,
+   "date": "2010-04-02",
+   "share": 0.312,
+   "z": 6.58
+  },
+  {
+   "from": 48973,
+   "date": "2010-04-05",
+   "share": 0.29,
+   "z": 5.34
+  },
+  {
+   "from": 49473,
+   "date": "2010-04-08",
+   "share": 0.204,
+   "z": 0.49
+  },
+  {
+   "from": 49973,
+   "date": "2010-04-10",
+   "share": 0.202,
+   "z": 0.38
+  },
+  {
+   "from": 50473,
+   "date": "2010-04-12",
+   "share": 0.218,
+   "z": 1.28
+  },
+  {
+   "from": 50973,
+   "date": "2010-04-15",
+   "share": 0.272,
+   "z": 4.33
+  },
+  {
+   "from": 51473,
+   "date": "2010-04-17",
+   "share": 0.234,
+   "z": 2.18
+  },
+  {
+   "from": 51973,
+   "date": "2010-04-19",
+   "share": 0.268,
+   "z": 4.1
+  },
+  {
+   "from": 52473,
+   "date": "2010-04-22",
+   "share": 0.294,
+   "z": 5.57
+  },
+  {
+   "from": 52973,
+   "date": "2010-04-25",
+   "share": 0.296,
+   "z": 5.68
+  },
+  {
+   "from": 53473,
+   "date": "2010-04-28",
+   "share": 0.306,
+   "z": 6.24
+  },
+  {
+   "from": 53973,
+   "date": "2010-05-01",
+   "share": 0.272,
+   "z": 4.33
+  },
+  {
+   "from": 54473,
+   "date": "2010-05-04",
+   "share": 0.182,
+   "z": -0.75
+  },
+  {
+   "from": 54973,
+   "date": "2010-05-08",
+   "share": 0.192,
+   "z": -0.19
+  },
+  {
+   "from": 55473,
+   "date": "2010-05-12",
+   "share": 0.164,
+   "z": -1.77
+  },
+  {
+   "from": 55973,
+   "date": "2010-05-16",
+   "share": 0.18,
+   "z": -0.86
+  },
+  {
+   "from": 56473,
+   "date": "2010-05-19",
+   "share": 0.18,
+   "z": -0.86
+  },
+  {
+   "from": 56973,
+   "date": "2010-05-22",
+   "share": 0.174,
+   "z": -1.2
+  },
+  {
+   "from": 57473,
+   "date": "2010-05-24",
+   "share": 0.202,
+   "z": 0.38
+  },
+  {
+   "from": 57973,
+   "date": "2010-05-27",
+   "share": 0.202,
+   "z": 0.38
+  },
+  {
+   "from": 58473,
+   "date": "2010-05-29",
+   "share": 0.196,
+   "z": 0.04
+  },
+  {
+   "from": 58973,
+   "date": "2010-06-02",
+   "share": 0.216,
+   "z": 1.17
+  },
+  {
+   "from": 59473,
+   "date": "2010-06-05",
+   "share": 0.212,
+   "z": 0.94
+  },
+  {
+   "from": 59973,
+   "date": "2010-06-08",
+   "share": 0.226,
+   "z": 1.73
+  },
+  {
+   "from": 60473,
+   "date": "2010-06-11",
+   "share": 0.214,
+   "z": 1.05
+  },
+  {
+   "from": 60973,
+   "date": "2010-06-15",
+   "share": 0.198,
+   "z": 0.15
+  },
+  {
+   "from": 61473,
+   "date": "2010-06-18",
+   "share": 0.212,
+   "z": 0.94
+  },
+  {
+   "from": 61973,
+   "date": "2010-06-21",
+   "share": 0.176,
+   "z": -1.09
+  },
+  {
+   "from": 62473,
+   "date": "2010-06-24",
+   "share": 0.184,
+   "z": -0.64
+  },
+  {
+   "from": 62973,
+   "date": "2010-06-27",
+   "share": 0.198,
+   "z": 0.15
+  },
+  {
+   "from": 63473,
+   "date": "2010-06-30",
+   "share": 0.196,
+   "z": 0.04
+  },
+  {
+   "from": 63973,
+   "date": "2010-07-03",
+   "share": 0.222,
+   "z": 1.51
+  },
+  {
+   "from": 64473,
+   "date": "2010-07-05",
+   "share": 0.222,
+   "z": 1.51
+  },
+  {
+   "from": 64973,
+   "date": "2010-07-09",
+   "share": 0.184,
+   "z": -0.64
+  },
+  {
+   "from": 65473,
+   "date": "2010-07-11",
+   "share": 0.208,
+   "z": 0.72
+  },
+  {
+   "from": 65973,
+   "date": "2010-07-12",
+   "share": 0.192,
+   "z": -0.19
+  },
+  {
+   "from": 66473,
+   "date": "2010-07-13",
+   "share": 0.192,
+   "z": -0.19
+  },
+  {
+   "from": 66973,
+   "date": "2010-07-14",
+   "share": 0.19,
+   "z": -0.3
+  },
+  {
+   "from": 67473,
+   "date": "2010-07-14",
+   "share": 0.202,
+   "z": 0.38
+  },
+  {
+   "from": 67973,
+   "date": "2010-07-15",
+   "share": 0.202,
+   "z": 0.38
+  },
+  {
+   "from": 68473,
+   "date": "2010-07-16",
+   "share": 0.19,
+   "z": -0.3
+  },
+  {
+   "from": 68973,
+   "date": "2010-07-19",
+   "share": 0.188,
+   "z": -0.41
+  },
+  {
+   "from": 69473,
+   "date": "2010-07-21",
+   "share": 0.216,
+   "z": 1.17
+  },
+  {
+   "from": 69973,
+   "date": "2010-07-24",
+   "share": 0.18,
+   "z": -0.86
+  },
+  {
+   "from": 70473,
+   "date": "2010-07-26",
+   "share": 0.204,
+   "z": 0.49
+  },
+  {
+   "from": 70973,
+   "date": "2010-07-29",
+   "share": 0.292,
+   "z": 5.45
+  },
+  {
+   "from": 71473,
+   "date": "2010-08-01",
+   "share": 0.294,
+   "z": 5.57
+  },
+  {
+   "from": 71973,
+   "date": "2010-08-03",
+   "share": 0.304,
+   "z": 6.13
+  },
+  {
+   "from": 72473,
+   "date": "2010-08-05",
+   "share": 0.328,
+   "z": 7.48
+  },
+  {
+   "from": 72973,
+   "date": "2010-08-08",
+   "share": 0.384,
+   "z": 10.64
+  },
+  {
+   "from": 73473,
+   "date": "2010-08-10",
+   "share": 0.442,
+   "z": 13.91
+  },
+  {
+   "from": 73973,
+   "date": "2010-08-13",
+   "share": 0.4,
+   "z": 11.55
+  },
+  {
+   "from": 74473,
+   "date": "2010-08-15",
+   "share": 0.396,
+   "z": 11.32
+  },
+  {
+   "from": 74973,
+   "date": "2010-08-18",
+   "share": 0.442,
+   "z": 13.91
+  },
+  {
+   "from": 75473,
+   "date": "2010-08-21",
+   "share": 0.424,
+   "z": 12.9
+  },
+  {
+   "from": 75973,
+   "date": "2010-08-23",
+   "share": 0.434,
+   "z": 13.46
+  },
+  {
+   "from": 76473,
+   "date": "2010-08-26",
+   "share": 0.46,
+   "z": 14.93
+  },
+  {
+   "from": 76973,
+   "date": "2010-08-29",
+   "share": 0.372,
+   "z": 9.97
+  },
+  {
+   "from": 77473,
+   "date": "2010-09-01",
+   "share": 0.424,
+   "z": 12.9
+  },
+  {
+   "from": 77973,
+   "date": "2010-09-04",
+   "share": 0.414,
+   "z": 12.33
+  },
+  {
+   "from": 78473,
+   "date": "2010-09-07",
+   "share": 0.358,
+   "z": 9.18
+  },
+  {
+   "from": 78973,
+   "date": "2010-09-10",
+   "share": 0.4,
+   "z": 11.55
+  },
+  {
+   "from": 79473,
+   "date": "2010-09-13",
+   "share": 0.408,
+   "z": 12.0
+  },
+  {
+   "from": 79973,
+   "date": "2010-09-16",
+   "share": 0.4,
+   "z": 11.55
+  },
+  {
+   "from": 80473,
+   "date": "2010-09-18",
+   "share": 0.382,
+   "z": 10.53
+  },
+  {
+   "from": 80973,
+   "date": "2010-09-20",
+   "share": 0.406,
+   "z": 11.88
+  },
+  {
+   "from": 81473,
+   "date": "2010-09-23",
+   "share": 0.37,
+   "z": 9.85
+  },
+  {
+   "from": 81973,
+   "date": "2010-09-25",
+   "share": 0.354,
+   "z": 8.95
+  },
+  {
+   "from": 82473,
+   "date": "2010-09-27",
+   "share": 0.326,
+   "z": 7.37
+  },
+  {
+   "from": 82973,
+   "date": "2010-09-30",
+   "share": 0.364,
+   "z": 9.51
+  },
+  {
+   "from": 83473,
+   "date": "2010-10-04",
+   "share": 0.472,
+   "z": 15.61
+  },
+  {
+   "from": 83973,
+   "date": "2010-10-07",
+   "share": 0.438,
+   "z": 13.69
+  },
+  {
+   "from": 84473,
+   "date": "2010-10-10",
+   "share": 0.436,
+   "z": 13.58
+  },
+  {
+   "from": 84973,
+   "date": "2010-10-14",
+   "share": 0.418,
+   "z": 12.56
+  },
+  {
+   "from": 85473,
+   "date": "2010-10-16",
+   "share": 0.444,
+   "z": 14.03
+  },
+  {
+   "from": 85973,
+   "date": "2010-10-18",
+   "share": 0.428,
+   "z": 13.12
+  },
+  {
+   "from": 86473,
+   "date": "2010-10-20",
+   "share": 0.402,
+   "z": 11.66
+  },
+  {
+   "from": 86973,
+   "date": "2010-10-22",
+   "share": 0.348,
+   "z": 8.61
+  },
+  {
+   "from": 87473,
+   "date": "2010-10-25",
+   "share": 0.388,
+   "z": 10.87
+  },
+  {
+   "from": 87973,
+   "date": "2010-10-27",
+   "share": 0.382,
+   "z": 10.53
+  },
+  {
+   "from": 88473,
+   "date": "2010-10-30",
+   "share": 0.354,
+   "z": 8.95
+  },
+  {
+   "from": 88973,
+   "date": "2010-11-01",
+   "share": 0.378,
+   "z": 10.3
+  },
+  {
+   "from": 89473,
+   "date": "2010-11-04",
+   "share": 0.408,
+   "z": 12.0
+  },
+  {
+   "from": 89973,
+   "date": "2010-11-06",
+   "share": 0.398,
+   "z": 11.43
+  },
+  {
+   "from": 90473,
+   "date": "2010-11-08",
+   "share": 0.402,
+   "z": 11.66
+  },
+  {
+   "from": 90973,
+   "date": "2010-11-10",
+   "share": 0.432,
+   "z": 13.35
+  },
+  {
+   "from": 91473,
+   "date": "2010-11-13",
+   "share": 0.452,
+   "z": 14.48
+  },
+  {
+   "from": 91973,
+   "date": "2010-11-15",
+   "share": 0.45,
+   "z": 14.37
+  },
+  {
+   "from": 92473,
+   "date": "2010-11-17",
+   "share": 0.478,
+   "z": 15.94
+  },
+  {
+   "from": 92973,
+   "date": "2010-11-20",
+   "share": 0.428,
+   "z": 13.12
+  },
+  {
+   "from": 93473,
+   "date": "2010-11-23",
+   "share": 0.422,
+   "z": 12.79
+  },
+  {
+   "from": 93973,
+   "date": "2010-11-26",
+   "share": 0.45,
+   "z": 14.37
+  },
+  {
+   "from": 94473,
+   "date": "2010-11-29",
+   "share": 0.442,
+   "z": 13.91
+  },
+  {
+   "from": 94973,
+   "date": "2010-12-01",
+   "share": 0.456,
+   "z": 14.7
+  },
+  {
+   "from": 95473,
+   "date": "2010-12-04",
+   "share": 0.458,
+   "z": 14.82
+  },
+  {
+   "from": 95973,
+   "date": "2010-12-06",
+   "share": 0.446,
+   "z": 14.14
+  },
+  {
+   "from": 96473,
+   "date": "2010-12-08",
+   "share": 0.448,
+   "z": 14.25
+  },
+  {
+   "from": 96973,
+   "date": "2010-12-11",
+   "share": 0.416,
+   "z": 12.45
+  },
+  {
+   "from": 97473,
+   "date": "2010-12-14",
+   "share": 0.422,
+   "z": 12.79
+  },
+  {
+   "from": 97973,
+   "date": "2010-12-17",
+   "share": 0.342,
+   "z": 8.27
+  },
+  {
+   "from": 98473,
+   "date": "2010-12-20",
+   "share": 0.38,
+   "z": 10.42
+  },
+  {
+   "from": 98973,
+   "date": "2010-12-23",
+   "share": 0.346,
+   "z": 8.5
+  },
+  {
+   "from": 99473,
+   "date": "2010-12-26",
+   "share": 0.334,
+   "z": 7.82
+  },
+  {
+   "from": 99973,
+   "date": "2010-12-29",
+   "share": 0.352,
+   "z": 8.84
+  },
+  {
+   "from": 100473,
+   "date": "2011-01-01",
+   "share": 0.38,
+   "z": 10.42
+  },
+  {
+   "from": 100973,
+   "date": "2011-01-04",
+   "share": 0.332,
+   "z": 7.71
+  },
+  {
+   "from": 101473,
+   "date": "2011-01-07",
+   "share": 0.366,
+   "z": 9.63
+  },
+  {
+   "from": 101973,
+   "date": "2011-01-10",
+   "share": 0.37,
+   "z": 9.85
+  },
+  {
+   "from": 102473,
+   "date": "2011-01-13",
+   "share": 0.334,
+   "z": 7.82
+  },
+  {
+   "from": 102973,
+   "date": "2011-01-16",
+   "share": 0.36,
+   "z": 9.29
+  },
+  {
+   "from": 103473,
+   "date": "2011-01-19",
+   "share": 0.384,
+   "z": 10.64
+  },
+  {
+   "from": 103973,
+   "date": "2011-01-22",
+   "share": 0.36,
+   "z": 9.29
+  },
+  {
+   "from": 104473,
+   "date": "2011-01-25",
+   "share": 0.37,
+   "z": 9.85
+  },
+  {
+   "from": 104973,
+   "date": "2011-01-28",
+   "share": 0.388,
+   "z": 10.87
+  },
+  {
+   "from": 105473,
+   "date": "2011-01-31",
+   "share": 0.322,
+   "z": 7.15
+  },
+  {
+   "from": 105973,
+   "date": "2011-02-03",
+   "share": 0.344,
+   "z": 8.39
+  },
+  {
+   "from": 106473,
+   "date": "2011-02-06",
+   "share": 0.358,
+   "z": 9.18
+  },
+  {
+   "from": 106973,
+   "date": "2011-02-08",
+   "share": 0.344,
+   "z": 8.39
+  },
+  {
+   "from": 107473,
+   "date": "2011-02-11",
+   "share": 0.364,
+   "z": 9.51
+  },
+  {
+   "from": 107973,
+   "date": "2011-02-14",
+   "share": 0.314,
+   "z": 6.69
+  },
+  {
+   "from": 108473,
+   "date": "2011-02-16",
+   "share": 0.38,
+   "z": 10.42
+  },
+  {
+   "from": 108973,
+   "date": "2011-02-18",
+   "share": 0.39,
+   "z": 10.98
+  },
+  {
+   "from": 109473,
+   "date": "2011-02-21",
+   "share": 0.438,
+   "z": 13.69
+  },
+  {
+   "from": 109973,
+   "date": "2011-02-23",
+   "share": 0.394,
+   "z": 11.21
+  },
+  {
+   "from": 110473,
+   "date": "2011-02-26",
+   "share": 0.494,
+   "z": 16.85
+  },
+  {
+   "from": 110973,
+   "date": "2011-02-27",
+   "share": 0.384,
+   "z": 10.64
+  },
+  {
+   "from": 111473,
+   "date": "2011-03-03",
+   "share": 0.52,
+   "z": 18.31
+  },
+  {
+   "from": 111973,
+   "date": "2011-03-05",
+   "share": 0.604,
+   "z": 23.05
+  },
+  {
+   "from": 112473,
+   "date": "2011-03-07",
+   "share": 0.272,
+   "z": 4.33
+  },
+  {
+   "from": 112973,
+   "date": "2011-03-10",
+   "share": 0.31,
+   "z": 6.47
+  },
+  {
+   "from": 113473,
+   "date": "2011-03-14",
+   "share": 0.268,
+   "z": 4.1
+  },
+  {
+   "from": 113973,
+   "date": "2011-03-18",
+   "share": 0.254,
+   "z": 3.31
+  },
+  {
+   "from": 114473,
+   "date": "2011-03-22",
+   "share": 0.264,
+   "z": 3.87
+  },
+  {
+   "from": 114973,
+   "date": "2011-03-25",
+   "share": 0.292,
+   "z": 5.45
+  },
+  {
+   "from": 115473,
+   "date": "2011-03-28",
+   "share": 0.292,
+   "z": 5.45
+  },
+  {
+   "from": 115973,
+   "date": "2011-03-31",
+   "share": 0.278,
+   "z": 4.66
+  },
+  {
+   "from": 116473,
+   "date": "2011-04-03",
+   "share": 0.282,
+   "z": 4.89
+  },
+  {
+   "from": 116973,
+   "date": "2011-04-06",
+   "share": 0.286,
+   "z": 5.12
+  },
+  {
+   "from": 117473,
+   "date": "2011-04-09",
+   "share": 0.26,
+   "z": 3.65
+  },
+  {
+   "from": 117973,
+   "date": "2011-04-12",
+   "share": 0.274,
+   "z": 4.44
+  },
+  {
+   "from": 118473,
+   "date": "2011-04-15",
+   "share": 0.244,
+   "z": 2.75
+  },
+  {
+   "from": 118973,
+   "date": "2011-04-18",
+   "share": 0.272,
+   "z": 4.33
+  },
+  {
+   "from": 119473,
+   "date": "2011-04-21",
+   "share": 0.298,
+   "z": 5.79
+  },
+  {
+   "from": 119973,
+   "date": "2011-04-24",
+   "share": 0.024,
+   "z": -9.66
+  }
+ ],
+ "last200_patoshi_utc_hours": {
+  "0": 11,
+  "1": 6,
+  "2": 11,
+  "3": 10,
+  "4": 9,
+  "5": 5,
+  "6": 7,
+  "7": 12,
+  "8": 9,
+  "9": 7,
+  "10": 9,
+  "11": 11,
+  "12": 8,
+  "13": 8,
+  "14": 9,
+  "15": 9,
+  "16": 5,
+  "17": 5,
+  "18": 7,
+  "19": 9,
+  "20": 7,
+  "21": 8,
+  "22": 8,
+  "23": 10
+ },
+ "patoshi_tail": [
+  {
+   "height": 49404,
+   "utc": "2010-04-07T16:39:57+00:00",
+   "extranonce": 6504
+  },
+  {
+   "height": 49415,
+   "utc": "2010-04-07T19:02:44+00:00",
+   "extranonce": 4
+  },
+  {
+   "height": 49423,
+   "utc": "2010-04-07T20:22:54+00:00",
+   "extranonce": 81
+  },
+  {
+   "height": 49431,
+   "utc": "2010-04-07T21:34:20+00:00",
+   "extranonce": 145
+  },
+  {
+   "height": 49443,
+   "utc": "2010-04-07T22:53:18+00:00",
+   "extranonce": 8
+  },
+  {
+   "height": 49463,
+   "utc": "2010-04-08T00:21:17+00:00",
+   "extranonce": 442
+  },
+  {
+   "height": 49469,
+   "utc": "2010-04-08T00:54:52+00:00",
+   "extranonce": 517
+  },
+  {
+   "height": 49476,
+   "utc": "2010-04-08T02:12:40+00:00",
+   "extranonce": 583
+  },
+  {
+   "height": 49480,
+   "utc": "2010-04-08T02:27:25+00:00",
+   "extranonce": 588
+  },
+  {
+   "height": 49483,
+   "utc": "2010-04-08T03:22:45+00:00",
+   "extranonce": 610
+  },
+  {
+   "height": 49797,
+   "utc": "2010-04-09T19:49:41+00:00",
+   "extranonce": 14
+  },
+  {
+   "height": 49867,
+   "utc": "2010-04-10T02:58:27+00:00",
+   "extranonce": 92
+  },
+  {
+   "height": 49957,
+   "utc": "2010-04-10T11:38:55+00:00",
+   "extranonce": 297
+  },
+  {
+   "height": 49958,
+   "utc": "2010-04-10T11:46:52+00:00",
+   "extranonce": 369
+  },
+  {
+   "height": 49973,
+   "utc": "2010-04-10T12:47:06+00:00",
+   "extranonce": 177
+  }
+ ],
+ "post_lastp_lineage_candidates": [
+  49974,
+  49988,
+  49989,
+  49995,
+  49997,
+  49999,
+  50002,
+  50006,
+  50011,
+  50019,
+  50026,
+  50027,
+  50031,
+  50032,
+  50043,
+  50044,
+  50047,
+  50048,
+  50056,
+  50057,
+  50060,
+  50064,
+  50073,
+  50075,
+  50081,
+  50085,
+  50108,
+  50117,
+  50122,
+  50132,
+  50147,
+  50149,
+  50152,
+  50159,
+  50169,
+  50171,
+  50175,
+  50182,
+  50183,
+  50201,
+  50218,
+  50220,
+  50229,
+  50231,
+  50244,
+  50264,
+  50272,
+  50275,
+  50281,
+  50286,
+  50291,
+  50295,
+  50302,
+  50311,
+  50319,
+  50325,
+  50330,
+  50332,
+  50351,
+  50352,
+  50354,
+  50367,
+  50376,
+  50377,
+  50393,
+  50401,
+  50409,
+  50410,
+  50423,
+  50425,
+  50426,
+  50427,
+  50432,
+  50441,
+  50456,
+  50457,
+  50460,
+  50464,
+  50468,
+  50475,
+  50487,
+  50497,
+  50507,
+  50515,
+  50519,
+  50528,
+  50531,
+  50541,
+  50549,
+  50557,
+  50568,
+  50575,
+  50591,
+  50595,
+  50617,
+  50619,
+  50620,
+  50624,
+  50628,
+  50651,
+  50659,
+  50678,
+  50681,
+  50695,
+  50700,
+  50701,
+  50703,
+  50705,
+  50707,
+  50722,
+  50744,
+  50748,
+  50762,
+  50765,
+  50771,
+  50774,
+  50789,
+  50797,
+  50801,
+  50806,
+  50811,
+  50828,
+  50838,
+  50844,
+  50852,
+  50853,
+  50857,
+  50861,
+  50865,
+  50882,
+  50883,
+  50900,
+  50906,
+  50907,
+  50908,
+  50912,
+  50914,
+  50923,
+  50927,
+  50935,
+  50946,
+  50948,
+  50950,
+  50958,
+  50960,
+  50970,
+  50977,
+  50988,
+  50992,
+  51003,
+  51007,
+  51013,
+  51018,
+  51024,
+  51034,
+  51040,
+  51041,
+  51051,
+  51064,
+  51068,
+  51069,
+  51109,
+  51134,
+  51140,
+  51149,
+  51158,
+  51160,
+  51171,
+  51175,
+  51188,
+  51198,
+  51215,
+  51229,
+  51230,
+  51234,
+  51238,
+  51244,
+  51249,
+  51261,
+  51266,
+  51289,
+  51296,
+  51305,
+  51337,
+  51340,
+  51349,
+  51351,
+  51366,
+  51368,
+  51369,
+  51371,
+  51396,
+  51399,
+  51404,
+  51405,
+  51406,
+  51407,
+  51420,
+  51428,
+  51454
+ ],
+ "n_post_lineage": 9477
+}

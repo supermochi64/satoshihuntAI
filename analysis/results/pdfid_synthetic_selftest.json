@@ -1,0 +1,13 @@
+{
+  "test": "synthetic_serialization_and_md5_only",
+  "source_sha256": "bc39648bde2ca696a4d0091afbcc62776604e22b29fc3e76fb3c9787be7962f0",
+  "synthetic_creation_date": "D:20000101000000Z",
+  "expected": "B7003B902142D6B1A2119D2E8C2CFF3E",
+  "actual": "B7003B902142D6B1A2119D2E8C2CFF3E",
+  "passed": true,
+  "real_pdf_ids_used": false,
+  "account_dictionary_used": false,
+  "search_loop_exercised": false,
+  "openoffice_export_validated": false,
+  "threads": 1
+}

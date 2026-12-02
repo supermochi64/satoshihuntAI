@@ -1,0 +1,38 @@
+# Python dependencies of analysis/scripts/ and analysis/artefact_tools/.
+# Generated from a scan of every import in those directories (Nov 2026).
+# Standard-library modules are not listed. Developed on CPython 3.14;
+# 3.11 or newer should work. Lower bounds are the versions the project ran with.
+#
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# --- core (needed by most scripts) -----------------------------------------
+numpy>=2.0            # ~100 scripts
+pyarrow>=16           # Parquet text store, Hacker News dumps (140-160, 215 ...)
+scipy>=1.13           # sparse matrices, statistics (163, 224, 233 ...)
+scikit-learn>=1.5     # stylometry, verifier calibration (05, 136, 138, 152 ...)
+
+# --- data collection and parsing --------------------------------------------
+requests>=2.31        # public-archive fetchers (honest User-Agent, no bot-check bypass)
+urllib3>=2.0
+beautifulsoup4>=4.12  # HTML archives (01, 03, cand_* ...)
+lxml>=5.0             # parser backend for BeautifulSoup
+fsspec>=2024.2        # streamed reads of remote/compressed dumps (184-186)
+xlrd>=2.0             # legacy .xls public records (237)
+pyspellchecker>=0.8   # rare-marker screen (11)
+
+# --- plotting ----------------------------------------------------------------
+matplotlib>=3.8       # figures (02); the paper figures are built separately in paper/
+
+# --- optional: GPU and neural views (run on a CUDA machine) -------------------
+# torch>=2.3                  # writer verifier v4-v7 (136, 138, 141-144), neural encoder
+# sentence-transformers>=3.0  # style-embedding screens (96, 158, 160, 181)
+# cupy-cuda12x>=13.0          # GPU stylometry / population screens (05b, 09, 09b);
+#                             # pick the cupy wheel that matches your CUDA version
+#
+# --- optional: syntax-tree code views (150_code_views.py) ---------------------
+# tree-sitter>=0.22
+# tree-sitter-cpp>=0.22
+#
+# --- external command-line tools called by some scripts -----------------------
+# zstd, xz, gzip, 7z (p7zip), bsdtar (libarchive), unrar, unzip, curl, wget, git,
+# pdftotext (poppler-utils). Install them with your system package manager.

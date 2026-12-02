@@ -1,0 +1,21 @@
+% Calibration under disguise: (a) writer verifier on the Riddell-Juola corpus, (b) code views on Google Code Jam.
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=16mm},
+  height=5.3cm, ybar, ymin=0, ymax=1.25, ytick={0,0.2,...,1}, ylabel={Top-1 accuracy},
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries}, axis x line*=bottom, axis y line*=left, tick align=outside,
+  ymajorgrids, grid style={black!12}, x tick label style={rotate=40, anchor=east},
+  legend style={font=\tiny, draw=black!25, fill=white, fill opacity=0.9, text opacity=1}, legend cell align=left,
+]
+\nextgroupplot[width=7.6cm, bar width=6pt, xtick=data, xticklabels from table={figures/data/calib_rj.dat}{label},
+  title={(a) Writer verifier, syntax view (Riddell--Juola)}, legend style={at={(0.5,0.99)}, anchor=north, legend columns=2},
+  enlarge x limits=0.08]
+\addplot[fill=colPub!70, draw=colPub!90!black] table[x=x, y=top1] {figures/data/calib_rj.dat}; \addlegendentry{top-1 among the group's authors}
+\addplot[fill=black!20, draw=black!50] table[x=x, y=chance] {figures/data/calib_rj.dat}; \addlegendentry{chance}
+\nextgroupplot[width=7.0cm, bar width=7pt, xtick=data, xticklabels from table={figures/data/calib_gcj.dat}{label},
+  title={(b) Code views (Google Code Jam)}, legend style={at={(0.5,0.99)}, anchor=north, legend columns=2}, enlarge x limits=0.12]
+\addplot[fill=colCtrl!65, draw=colCtrl!90!black] table[x=x, y=plain] {figures/data/calib_gcj.dat}; \addlegendentry{plain query}
+\addplot[fill=colHard!65, draw=colHard!90!black] table[x=x, y=obf] {figures/data/calib_gcj.dat}; \addlegendentry{formatted and renamed query}
+\end{groupplot}
+\end{tikzpicture}

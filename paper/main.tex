@@ -1,0 +1,729 @@
+% Who is Satoshi Nakamoto? A disguise-robust probabilistic assessment of 7.4 million online identities
+% Satoshi Identification Project, version 1.1, 2 December 2026.
+% Build: ./build.sh  (pdflatex, bibtex, pdflatex, pdflatex). Figure data: python3 tools/make_figdata.py
+\documentclass[10pt,a4paper,twocolumn,twoside]{article}
+
+% ------------------------------------------------------------------ fonts and layout
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[final]{microtype}
+\usepackage[a4paper, top=22mm, bottom=24mm, inner=17mm, outer=17mm, columnsep=6.5mm, headsep=6mm, footskip=10mm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.17}
+\usepackage{authblk}
+\usepackage[font=small, labelfont=bf, labelsep=period, skip=4pt]{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise, nameinlink]{cleveref}
+
+\definecolor{colPub}{RGB}{31,78,140}
+\definecolor{colPre}{RGB}{204,112,24}
+\definecolor{colLead}{RGB}{0,122,122}
+\definecolor{colCtrl}{RGB}{112,72,160}
+\definecolor{colHard}{RGB}{178,44,44}
+\definecolor{colData}{RGB}{66,104,148}
+\definecolor{colOut}{RGB}{38,116,66}
+\definecolor{linkblue}{RGB}{20,60,130}
+\hypersetup{colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue,
+  pdftitle={Who is Satoshi Nakamoto? A disguise-robust probabilistic assessment of 7.4 million online identities},
+  pdfauthor={Satoshi Identification Project},
+  pdfkeywords={Satoshi Nakamoto, authorship verification, adversarial stylometry, code stylometry, likelihood ratio, Bayesian evidence fusion}}
+
+\sisetup{group-separator={,}, group-minimum-digits=4, exponent-product=\times, retain-explicit-plus=true}
+\setlength{\bibsep}{1.2pt plus 0.5pt}
+\renewcommand{\bibfont}{\footnotesize}
+\setlist{nosep, leftmargin=*, topsep=2pt}
+\setlength{\parindent}{1.1em}
+\frenchspacing
+\raggedbottom
+
+% section styles
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}[runin]{\normalfont\normalsize\bfseries\itshape}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{2.2ex plus 0.6ex minus 0.3ex}{1.0ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus 0.5ex minus 0.2ex}{0.7ex plus 0.2ex}
+\titlespacing*{\subsubsection}{0pt}{1.0ex plus 0.3ex minus 0.2ex}{0.6em}
+
+% running heads
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[LE]{\footnotesize\itshape Satoshi Identification Project}
+\fancyhead[RO]{\footnotesize\itshape Who is Satoshi Nakamoto? A disguise-robust probabilistic assessment}
+\fancyfoot[C]{\footnotesize \thepage\ / \pageref*{LastPage}}
+\fancypagestyle{firstpage}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[L]{\footnotesize Preprint, version 1.1 \textperiodcentered{} 2 December 2026}%
+  \fancyhead[R]{\footnotesize Research article}%
+  \fancyfoot[C]{\footnotesize \thepage\ / \pageref*{LastPage}}}
+
+% floats
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\arraystretch}{1.08}
+
+% macros
+\newcommand{\LR}{\mathrm{LR}}
+\newcommand{\Pnone}{P(\text{none})}
+\newcommand{\pct}{\,\%}
+\newcommand{\ie}{i.e.\@\xspace}
+\newcommand{\eg}{e.g.\@\xspace}
+\usepackage{xspace}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\makeatletter\def\tabinput#1{\@@input #1 }\makeatother
+\input{tables/numbers.tex}
+\input{tables/activity_numbers.tex}
+\input{figures/data/lrhist_meta.tex}
+
+% ------------------------------------------------------------------ title block
+\title{Who is Satoshi Nakamoto? A disguise-robust probabilistic assessment of 7.4 million online identities}
+\author{Satoshi Identification Project}
+\date{}
+
+\newcommand{\theabstract}{%
+The pseudonymous author of the Bitcoin white paper and of the first Bitcoin client (2008--2011) has never been identified. Published attributions have ranked closed sets of candidates on stylistic features that a careful author could have controlled. We assessed \Muniverse{} online identities from public text, code, ledger and record sources, together with 158 named or codenamed entries that include every publicly proposed person, self-claimants and group theories, under the explicit assumption that the author disguised his writing, code layout, clock, posting hours and statements about himself. Every account with enough text was compared with Satoshi's by the same rank-calibrated text match (\num{1247682} accounts), and every publicly proposed person was scored from his own public writing and code with the same scorers. Evidence families were converted into likelihood ratios calibrated on same-person controls and null populations. Families the author could control entered through a disguise mixture $\max\{1,(1-Q)\LR+Q\}$ with $Q=0.8$, so that they could add support but never subtract it; only hard items (a court finding, unsigned claims, a timed alibi, host traces) were two-sided. The main score rests on measured channels only; a judgement prior on authors of precursor designs and soft opportunity items were reported as sensitivity analyses. No identity was identified. The posterior probability that the author is none of the identities held was \PnoneMain{} against a prior of 0.5 (range 0.420--0.489 over all settings). The largest single posterior was \TopPostPct\pct{}, for an account found by our own screens ($\log_{10}\LR=\TopLog$, about \TopGap{} times below the ratio required for even odds); the best publicly proposed candidate, Adam Back, reached 0.0019\pct. A time-budget test of monthly activity against Satoshi's own workload, calibrated by planting, recovered planted accounts at $p\leq0.05$ in \ActRecovery\pct{} of draws against 5\pct{} by chance and raised no listed score by more than a factor of 1.34. Adding the precursor prior ($\mathrm{PI}=0.2$) raised the publicly proposed precursor authors to 0.07--0.75\pct{} without adding any data. In a planted-author simulation the true author ranked first in only 0.02--0.31\pct{} of \num{20000} draws per setting. Satoshi's private code toolkit occurred in no non-Bitcoin code, and on-chain, outage, problem-echo and pre-announcement tests were null. Text and code style cannot single out an author across venues under disguise; a decision requires a signature with a key Satoshi controlled or a dated physical artefact.}
+
+\makeatletter
+\renewcommand\@maketitle{%
+  \vspace*{-4mm}
+  {\noindent\color{black!55}\rule{\textwidth}{0.6pt}}\par\vspace{5mm}
+  \begin{center}
+    {\LARGE\bfseries \@title\par}\vspace{4mm}
+    {\large \@author\par}\vspace{1mm}
+    {\small\itshape Independent research group; public data only, no contact with any person\par}
+    \vspace{1.5mm}
+    {\footnotesize Version 1.1, 2 December 2026 \quad\textperiodcentered\quad Code, aggregate results and ranking: see \emph{Data and code availability}\par}
+  \end{center}\vspace{3mm}
+  \begin{tcolorbox}[enhanced, colback=black!3, colframe=black!35, boxrule=0.4pt, arc=0pt, left=5mm, right=5mm, top=3mm, bottom=3mm]
+    {\small\noindent\textbf{Abstract.}\enspace\theabstract\par}
+    \vspace{2mm}
+    {\small\noindent\textbf{Keywords:}\enspace Satoshi Nakamoto; authorship verification; adversarial stylometry; code stylometry; likelihood ratio; Bayesian evidence fusion; identifiability; blockchain forensics; research ethics\par}
+  \end{tcolorbox}
+  \vspace{5mm}}
+\makeatother
+
+\begin{document}
+\maketitle
+\thispagestyle{firstpage}
+
+% ==================================================================
+\section{Introduction}\label{sec:intro}
+
+On 31 October 2008 a person writing as Satoshi Nakamoto announced the Bitcoin white paper on the Cryptography mailing list \citep{nakamoto2008}. The first client, a Windows C++ program, followed on 8--9 January 2009, and the author corresponded publicly and privately until April 2011. A single early mining process, attributed to Satoshi by its extranonce pattern, produced about \num{22000} blocks whose rewards have never moved \citep{lerner2013,blackburn2022}. The question of who wrote as Satoshi therefore combines a historical problem with a practical one: an attribution, if wrong, exposes a named person to the risks associated with a fortune of that size.
+
+Many attributions have been published since 2011. They have used journalistic inquiry, prose stylometry, code-convention comparisons, activity-time profiles and document leaks, and they have named different people: Nick Szabo \citep{grey2013}, Hal Finney \citep{greenberg2014}, Dorian Nakamoto \citep{goodman2014}, Craig Wright, Paul Le Roux \citep{ratliff2019}, Adam Back \citep{carreyrou2026} and others. Four weaknesses recur. First, most stylometric studies rank a closed list of five to twelve candidates, so that some candidate must rank first; the only large open-set comparison found 594 unnamed authors closer to Satoshi than the best-known candidate \citep{vandorst2024}. Second, features were often selected after a suspect was in mind, which turns a sequence of filters into a garden of forking paths. Third, the compared texts differ in genre and topic, which inflates or deflates distances independently of authorship. Fourth, and most important for this study, almost every published feature (spelling variety, sentence spacing, hyphenation, function words, code layout and naming, posting hours) is a feature that a careful pseudonymous author could have chosen deliberately. The one candidate whose claim was tried in court was found not to be Satoshi on the basis of forged documents, not of style \citep{copa2024}.
+
+The adversarial-stylometry literature shows that deliberate disguise by untrained writers reduces attribution to near chance \citep{brennan2009,brennan2012}, and a replication with a same-task control group confirmed the effect after the topic confound was removed \citep{wang2022rj}. If Satoshi disguised his style, a method that rejects a candidate because the candidate's style differs is invalid, and a method that accepts a candidate because the style matches is weak. We therefore built the analysis around an explicit and non-negotiable threat model: \emph{always assume obfuscation}. Under this assumption, channels the author could control may add support to a hypothesis but may never count against it.
+
+\paragraph{Contributions.} This article makes six contributions.
+\begin{enumerate}[label=(\roman*)]
+  \item A threat model that classifies every evidence channel as controllable or uncontrollable and admits controllable channels only through a disguise mixture that is bounded below by one (\cref{sec:threat}).
+  \item Likelihood ratios for eleven evidence families, each calibrated on same-person controls or null populations, with the calibration reported alongside every score; the text family is a rank-calibrated match applied identically to every account with enough text (\cref{sec:families}).
+  \item An open-set fusion over \Muniverse{} identities and 158 named or codenamed entries, with an explicit probability that the author is none of them, whose main score uses measured channels only (\cref{sec:fusion,sec:mainsetting,sec:results}).
+  \item An identifiability analysis by planted-author simulation, which measures how often the pipeline could find the author if he were present (\cref{sec:ident,sec:calib}).
+  \item Null results for a set of channels the author could not control: on-chain flows, outages of his mining machine, the timing of library problems, pre-announcement mentions and his private code toolkit (\cref{sec:nontext,sec:nulls}).
+  \item A publication protocol that names only publicly proposed persons and authors of precursor designs and codenames every identity found by our own screens (\cref{sec:ethics-data}).
+\end{enumerate}
+
+\begin{tcolorbox}[enhanced, colback=colPub!4, colframe=colPub!45, boxrule=0.4pt, arc=0pt, left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm]
+\small\textbf{Disclaimer.} This ranking reports the output of a probabilistic model applied to public data under stated assumptions. A position in this list is not an accusation and is not evidence that anyone is Satoshi Nakamoto. No candidate's posterior exceeds a few per cent, and the model assigns the largest share of probability to people outside the list.
+\end{tcolorbox}
+
+% ==================================================================
+\section{Related work}\label{sec:related}
+
+\subsection{Authorship attribution and verification}
+Authorship attribution assigns a text to one of a set of candidate authors; verification asks whether two texts share an author \citep{juola2006,stamatatos2009,koppel2009}. Verification has been framed as a one-class problem \citep{koppel2004}, addressed by unmasking, which measures how fast cross-validated accuracy degrades as the most discriminative features are removed \citep{koppel2007}, and by impostor methods, which compare a candidate's similarity with that of a sample of distractor authors \citep{koppel2014,kestemont2016}. At internet scale, \citet{narayanan2012} identified the author of a blog post among about \num{100000} candidates in roughly a fifth of cases, which shows both the power of stylometry and its error rate in large pools. Our writer verifier borrows from speaker recognition: probabilistic linear discriminant analysis for identity inference \citep{prince2007} and nuisance attribute projection for channel compensation \citep{solomonoff2005}.
+
+\subsection{Adversarial stylometry}
+\citet{rao2000} showed that function-word analysis could unmask pseudonymous sci.crypt authors from a few thousand words. \citet{kacmarcik2006} found that about 14 targeted changes per \num{1000} words reduced the likelihood of identifying an author by more than 83\pct. \citet{brennan2009} and \citet{brennan2012} demonstrated that untrained writers asked to obfuscate or imitate drive attribution towards chance; their Extended Brennan--Greenstadt (EBG) corpus became the standard benchmark. \citet{afroz2012} detected deliberate disguise in short lay essays with high accuracy, but their detector flagged only a small fraction of the posts of a long-running hoax persona, whereas ordinary attribution recovered about half of them. \citet{wang2022rj} pointed out that the EBG disguised essays share one topic while the ordinary samples do not, built a new corpus with a same-task control group, and confirmed that manual disguise still reduces ten-candidate attribution to about 20\pct. A survey concluded that obfuscated text is unlikely to retain a usable stylistic trace \citep{grondahl2019}. Adversarial training recovers much of the loss caused by machine obfuscators \citep{zhai2022}; no comparable result exists for sustained human disguise.
+
+\subsection{Code stylometry}
+\citet{caliskan2015} de-anonymised programmers from abstract-syntax-tree features on Google Code Jam solutions. \citet{simko2018} showed that programmers can imitate one another's style well enough to mislead both classifiers and human analysts, and \citet{quiring2019} misled attribution with semantics-preserving transformations. Layout and naming, the features most often cited in the Satoshi literature, are precisely those a formatter, a style guide or a deliberate disguise rewrites.
+
+\subsection{Blockchain forensics}
+\citet{reid2013} and \citet{meiklejohn2013} established address clustering by the common-input heuristic and the tracing of flows through services. \citet{lerner2013} identified the dominant early miner (``Patoshi'') from the extranonce field of coinbase transactions, and \citet{blackburn2022} independently attributed \num{22171} early blocks to one agent. Ledger evidence is the only route to a cryptographic proof of identity, because a signature with a key provably used by Satoshi in 2009--2010 would be decisive.
+
+\subsection{Prior identification attempts}
+\Cref{tab:prior} summarises the principal published attempts. Different studies with different corpora, features and candidate sets have favoured different people, which is the pattern expected if the true author is absent from most candidate sets or not separable from a population of similar writers. A draft survey has catalogued the biases involved: streetlight effects, cherry-picking, unfalsifiable auxiliary hypotheses and base-rate neglect \citep{clark2024}. Aggregations that multiply many subjective, selected and correlated likelihood ratios have reported posteriors above 99.99\pct{} for a single candidate; such numbers illustrate the danger of non-independence rather than the strength of the evidence.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Principal published identification attempts (selection; full review in the repository). ``Closed set'' means that the candidate list was fixed in advance. The limitations listed are methodological; under our threat model none of them is evidence for or against any person.}
+\label{tab:prior}
+\begin{tabular}{@{}L{3.4cm} c L{3.7cm} L{2.8cm} L{5.0cm}@{}}
+\toprule
+Study & Year & Method & Proposed & Main limitation \\
+\midrule
+\citet{davis2011} (New Yorker) & 2011 & journalistic search, language cues & M.~Clear, V.~Lehdonvirta & tiny candidate pool; no systematic method \\
+\citet{penenberg2011} (Fast Company) & 2011 & phrase match with a patent, dates & N.~King, V.~Oksman, C.~Bry & a single stock phrase \\
+\citet{lerner2013} & 2013 & coinbase extranonce analysis & (Patoshi miner) & not an identity study \\
+\citet{grey2013} & 2013 & rare phrases, search frequencies & N.~Szabo & post hoc markers; closed comparison \\
+\citet{goodman2014} (Newsweek) & 2014 & name match, biography & D.~Nakamoto & name only \\
+Juola \& Associates, in \citet{greenberg2014} & 2014 & stylometric attribution & H.~Finney (closest analysed) & closed set; small samples \\
+Aston University student project & 2014 & forensic-linguistic traits & N.~Szabo & closed set of 11; not peer-reviewed \\
+\citet{ratliff2019} (Wired) & 2019 & investigative parallels & P.~Le Roux & circumstantial; author's own caveats \\
+\citet{ducree2022} & 2022 & qualitative profiling & Benelux ecosystem & speculative \\
+\citet{lopp2023} & 2023 & dated alibi, block times & (against Finney as sole operator) & multi-person hypotheses untouched \\
+\citet{vandorst2024} & 2024 & Burrows' Delta, open set & shortlist withheld & weak discrimination; quoted text \\
+\citet{copa2024} & 2024 & civil trial, document forensics & (C.~Wright rejected) & rules out one claimant only \\
+\citet{wallace2025} & 2025 & 15-year investigation & J.~A.~Donald; Finney in a group & no firm conclusion \\
+\citet{carreyrou2026} (NYT) & 2026 & sequential trait filters, hyphenation & A.~Back & filters chosen after the suspect; controllable traits \\
+Documentary \emph{Finding Satoshi} & 2026 & activity profile, testimony & H.~Finney with L.~Sassaman & unfalsifiable pair hypothesis \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ==================================================================
+\section{Data}\label{sec:data}
+
+All inputs are public: mailing-list and Usenet archives, forum and comment dumps published by their operators or by archivists, public code repositories and datasets, court judgments, public weather and power records, the Bitcoin blockchain, and Satoshi's own published writing and code. No leaked or hacked material was used, no access control or rate limit was bypassed, and no person or organisation was contacted.
+
+\subsection{Reference corpus}
+Satoshi's public text comprises about \num{113000} words in six media (\cref{tab:refcorpus}). The forum and list material was taken from the public archive of his writing, with each item carrying its original location; quoted text by other people was removed. The code reference is the Bitcoin v0.1.0 source of January 2009, the SourceForge Subversion repository (revisions r0--r252, read from the public rsync backup, including 13 branch and tag revisions absent from the trunk history, three of them Satoshi's own of November 2009), the release archives and binaries, and the three white-paper PDF exports with their metadata. Satoshi's private code toolkit---a set of macros, classes and helpers such as \texttt{CRITICAL\_BLOCK}, the \texttt{loop}/\texttt{BEGIN}/\texttt{END} macros, \texttt{PAIRTYPE}, \texttt{IMPLEMENT\_SERIALIZE}, \texttt{CDataStream}/\texttt{CAutoFile} and \texttt{strprintf}---occurs in v0.1.0 (12 of 12 items) and served as the positive control of every code scan.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Satoshi's reference text by medium (words after removal of quoted text).}
+\label{tab:refcorpus}
+\begin{tabular}{@{}l r l@{}}
+\toprule
+Medium & Words & Period \\
+\midrule
+Forum posts & \num{51300} & 2009--2010 \\
+Private e-mail (released by recipients) & \num{33900} & 2008--2011 \\
+Code comments (v0.1 and SVN) & \num{11200} & 2008--2010 \\
+Mailing-list e-mail & \num{8900} & 2008--2010 \\
+White paper & \num{3300} & 2008 \\
+SVN commit messages & \num{1900} & 2009--2010 \\
+\midrule
+Total & $\approx$\num{113000} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Populations}
+\Cref{tab:populations} lists the populations. The text store holds per-author text from Usenet (1995--2010; 526 programming groups and the regional and UK hierarchies for screens, all-text Usenet 2002--2010 for timing), public mailing lists (the cypherpunks, coderpunks and Cryptography lists, peer-to-peer and digital-cash lists, and the toolchain lists of wxWidgets, MinGW, Boost, OpenSSL, Crypto++ and Berkeley DB), Slashdot, Reddit, Hacker News, Stack Overflow, BitcoinTalk and Wikipedia edit metadata. The pre-November-2008 forum and list prose alone comprises 1.51 billion words in \num{267740} author-eras. Code populations comprise \num{296592} and \num{567151} C/C++ repositories from two public GitHub-derived datasets, 6.0 million lines of code posted to Usenet by 1.16 million posters, 5.43 million Stack Overflow posts, about \num{1300} magazine and shareware disc images, Debian, and \num{8668} whole programs of early GitHub C++ (last push before 2011) used as the population for whole-program comparison. Physical records comprise the blockchain to height \num{216000} (10.96 million transactions, 8.95 million addresses), the Received and posting-host headers of eight Microsoft developer newsgroups (\num{485307} messages), NOAA Storm Events, the US OE-417 disturbance reports, European wind-gust records, a public outages mailing list, and court records.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Populations screened (scales as used).}
+\label{tab:populations}
+\begin{tabular}{@{}L{3.25cm} L{4.6cm}@{}}
+\toprule
+Population & Scale \\
+\midrule
+Universe of fusion units & \Muniverse{} identities \\
+Prose rank (text match) & \num{1247682} accounts \\
+Habit-marker store & 8.08\,M author keys; 2.07\,M with $\geq$800 words \\
+Verifier view (calibration) & 12 pools of 750--\num{39198} profiles \\
+Population stylometry & $\approx$\num{100000} authors with $\geq$\num{3000} words \\
+Rare-5-gram screen & $\approx$3.8\,M identities, 6.2\,bn words \\
+Idiolect-variant screen & \num{342566} author-eras \\
+Code: repositories & \num{296592} + \num{567151} C/C++ repositories \\
+Code: posted fragments & 6.0\,M Usenet lines; \num{15644} profiles \\
+Code: whole programs & \num{8668} early GitHub programs \\
+Blockchain & heights 0--\num{216000}; 10.96\,M transactions \\
+Host headers & \num{485307} messages, 8 newsgroups \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The universe of identities}
+The fusion universe $U$ contains $M=\Muniverse$ units. A unit is one account or one person whose accounts were linked. It comprises every author of the small-sample text store (Usenet, mailing lists, the cryptography lists, Slashdot, Reddit, Hacker News and Stack Overflow; text before November 2008, Reddit and Stack Overflow to 2012), every account of the verifier pools and of the timing screens (Usenet, Slashdot, Reddit, Hacker News, Stack Overflow, Wikipedia, BitcoinTalk), and the named persons. Accounts were merged only where the link was established by the same address, the person's own signature, or an established pairing; name-only matches were not linked. In addition, a Usenet display-name account and a mail-address account were merged when they shared at least three documents and at least half of the Usenet account's documents (the same messages reached us through two archives); addresses shared by more than three Usenet accounts were treated as pooled gateway addresses and not merged. This merge reduced the universe from \num{7637313} to \Muniverse{} units. Satoshi's own accounts were removed.
+
+\subsection{Named entries}
+The ranking contains 158 named or codenamed entries: every person publicly proposed as Satoshi before this work for whom a proposal could be documented (with proposer and year), seven self-claimants including Craig Wright, nine group or institutional theories, and the codenamed identities found by our own screens that reach the top 100. A named candidate is a virtual person formed from his own accounts in the universe, his own public pre-November-2008 writing and code collected for this purpose, and documented evidence items, and is scored with exactly the same functions and calibration tables as every other unit. Where a channel cannot be measured for a named person, the reason is recorded (no public data before 2009, non-English text, code in a language outside the code metric, or a group rather than a person); for 30 of the named people the text channel is measured and for 13 the code channel. Fourteen authors of precursor designs who were never publicly proposed (Haber, Stornetta, Bayer, Massias, Serret-Avila, Quisquater, Merkle, Rivest, Shamir, Dwork, Naor, Jakobsson, Juels and Brands) appeared in an earlier version of the ranking only through the precursor prior; they are not listed, and enter only the denominators of the sensitivity settings with $\mathrm{PI}>0$.
+
+\subsection{Ethics and privacy}
+The study used public data only and contacted no one. Identities that entered through our own screens are reported only under stable codenames (L-\#\#\#), with venue, period, evidence type and scores, and never with a handle, name, address, link, employer or searchable quotation. The full statement is given at the end of the article.
+
+% ==================================================================
+\section{Threat model: the obfuscation assumption}\label{sec:threat}
+
+\subsection{Controllable and uncontrollable channels}
+We assumed throughout that Satoshi disguised every channel he could control. This assumption was never relaxed and is not tested; it is a design constraint. \Cref{tab:channels} lists the channels. \emph{Controllable} channels are those in which a deliberate choice by the author could produce the observed pattern: spelling and dialect, sentence spacing, word and phrase habits, function words, punctuation, code layout and identifier naming, posting hours, machine clock and time-zone settings, the venues and rhythm of activity, and the author's statements about himself (residence, age, nationality). \emph{Uncontrollable} channels are those that record physics, third-party systems or the author's prior public record: network and host traces that he did not know would be archived, dated physical presence elsewhere, dated artefacts, the ledger, the behaviour of his unattended mining machine, possession of keys, previously published work and demonstrated domain knowledge. Knowledge is asymmetric: its absence can be chosen, but its presence cannot be faked upward.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Evidence channels under the threat model and the rule by which each enters the likelihood ratio.}
+\label{tab:channels}
+\begin{tabular}{@{}L{3.35cm} c L{3.1cm}@{}}
+\toprule
+Channel & Ctrl. & Entry rule \\
+\midrule
+Prose: rank-calibrated text match (verifier and idiolect views), habit markers & yes & mixture, $\geq1$ \\
+Timing and co-activity & yes & mixture, $\geq1$ \\
+Activity vs.\ Satoshi's workload & yes & mixture, $\geq1$ \\
+Clock and offset patterns & yes & mixture, $\geq1$ \\
+Code style (robust view) & yes & mixture, $\geq1$ \\
+Self-statements & yes & not scored \\
+Domain knowledge & no & damped by $W$, $\geq1$ \\
+Precursor design (scenario) & no & sensitivity only \\
+Posting host in Satoshi's pool & no & presence only, $\geq1$ \\
+Toolkit in earlier code & no & presence only \\
+Alibi, court finding, unsigned claim & no & two-sided \\
+Death or custody before 2014; second-hand activity pairs & no & sensitivity only \\
+Real legal name (scenario) & no & two-sided \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Empirical motivation}
+The assumption is motivated by measurements on benchmark corpora with deliberate human disguise. On the EBG corpus (45 authors), our verifier's syntax stream placed the true author first for 84.5\pct{} of ordinary passages and for 6.7\pct{} of disguised ones (chance 2.2\pct); the layout stream fell from 72.8\pct{} to 8.9\pct, function words from 76.1\pct{} to 2.2\pct, and our habit markers from 21.7\pct{} to 4.4\pct. Because the EBG disguised essays share a topic, we repeated the measurement on the Riddell--Juola corpus \citep{wang2022rj}, which contains a same-task control group (\cref{fig:calib}a). The syntax view placed ordinary passages first in 89\pct{} of cases (leave-one-out), same-task control passages in 24\pct{} (chance 5\pct), obfuscated passages in 7\pct{} (chance 4\pct) and imitations in 6\pct{} (chance 6\pct). The task and topic change thus explains most of the EBG collapse, and deliberate disguise removes most of the remaining signal: about 84\pct{} of the above-chance accuracy of the syntax view. In line-ups of 5 to 15 authors roughly two to three times chance survives, which is far too little in pools of thousands. A retrained verifier that projects out the ten directions along which writers' style moves under disguise, learned from 128 authors who wrote both normally and in disguise, found the author of a held-out disguised passage in 24 instead of 16 of 177 cases; it left Satoshi's own nearest strangers unchanged.
+
+For code, the layout features of our code views identified 81\pct{} of Google Code Jam authors on plain queries and 0.4\pct{} after the query had been reformatted and every identifier renamed; the robust views retained 75\pct{} (\cref{fig:calib}b). Robustness to a formatter and a renamer is not robustness to a programmer who changes increment style, early returns, declaration placement or API choice by hand, which was not tested.
+
+\begin{figure*}[t]
+\centering
+\input{figures/calib.tex}
+\caption{Calibration under disguise. (a) Top-1 accuracy of the verifier's syntax view on the Riddell--Juola corpus \citep{wang2022rj}: ordinary passages (leave-one-out), same-task control, obfuscation, imitation and machine round trips via German (de), Japanese (ja) or both; grey bars show chance for each group size. (b) Top-1 accuracy of code views on Google Code Jam for plain queries and for queries that were reformatted and renamed; layout and naming collapse, the robust views do not.}
+\label{fig:calib}
+\end{figure*}
+
+\subsection{The disguise mixture}
+Let $\LR_f$ be the calibrated likelihood ratio of a controllable family $f$ for identity $i$, computed under the assumption that the author wrote naturally. Under $H_i$ the author disguised the channel with probability $Q$, in which case his evidence is distributed as that of a stranger and the ratio is one; with probability $1-Q$ he did not, and the ratio is $\LR_f$. The mixture likelihood ratio is therefore $(1-Q)\LR_f+Q$. We additionally imposed a floor at one,
+\begin{equation}
+  g_{\mathrm{ctrl}}(\LR_f) = \max\{1,\ (1-Q)\,\LR_f + Q\},\qquad Q=0.8,
+  \label{eq:mixture}
+\end{equation}
+so that a controllable channel can raise a score but never lower it. The mixture alone would permit a reduction to at most $Q$; the floor is a deliberate policy choice that implements the rule that nothing the author could have controlled may count against anyone. The floor introduces an upward bias for every identity with any controllable evidence, which the posterior denominator absorbs (\cref{sec:fusion}). The mixture also bounds the support a controllable channel can contribute: the largest ratio the text-rank table can give, \num{45243} for the first three ranks of the universe, becomes \num{9049} ($\log_{10}=3.96$), and the ratio of a rank between 101 and the top 1\pct, 12.6, becomes 3.3. Satoshi's statements about himself (a Japanese residence and a birth date in 1975 on one profile) were given no weight in either direction.
+
+% ==================================================================
+\section{Methods}\label{sec:methods}
+
+\Cref{fig:pipeline} summarises the pipeline. Heavy computation ran on a single workstation with a consumer GPU; all scripts are numbered and published, and the scripts named below are referred to by their numbers.
+
+\begin{figure*}[t]
+\centering
+\input{figures/pipeline.tex}
+\caption{Pipeline and model. Public data feed eleven evidence families. Controllable families enter through the disguise mixture of \cref{eq:mixture}, knowledge through damping by $W$, the posting-host family only when present, and hard items two-sidedly; the precursor scenario and soft opportunity items enter only the sensitivity settings. Within a family only the strongest item counts; families multiply. The posterior uses one denominator for all universe units and named entries. A planted-author simulation measures identifiability.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Evidence families and their likelihood ratios}\label{sec:families}
+For identity $i$ and family $f$, the likelihood ratio is $\LR_{if}=P(E_{if}\mid H_i)/P(E_{if}\mid i\text{ is someone else})$. Wherever same-person controls existed, $P(E\mid H_i)$ was estimated from them and $P(E\mid\neg H_i)$ from the population's own score distribution. Three rules applied to all binned tables. Tables were made non-increasing in the tail, so that a more extreme result could not be weaker evidence. One pseudo-observation was spread over the bins in proportion to their width, so that sparse bins shrink towards one. Habit and timing tables were normalised to average exactly one under the null. Statistics that yield only a $p$-value were converted with the Beta$(\xi,1)$ alternative,
+\begin{equation}
+  \LR(p) = \xi\,p^{\xi-1},\qquad \xi = 0.5,
+  \label{eq:beta}
+\end{equation}
+after a Bonferroni factor for the number of statistics tried, so that $p=0.01$ is worth 5 and $p=10^{-4}$ is worth 50. As a stress test we replaced \cref{eq:beta} by the Sellke--Bayarri--Berger bound $1/(-e\,p\ln p)$, the largest value a $p$-value can have \citep{sellke2001}, which gives 8 and 399 for the same $p$-values. \Cref{tab:families} lists the families.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Evidence families, statistics and calibration. ``Raw LR'' denotes the calibrated ratio before the entry rule of \cref{tab:channels}. Coverage is the number of universe units with a family ratio above one at the main setting (for prose, the number of accounts ranked; the coverage of the other families is that of version 1.0); the activity family was scored for \num{1129} entries and enters the universe sum through its mean factor $E_0$ (\cref{sec:activity}).}
+\label{tab:families}
+\begin{tabular}{@{}L{2.7cm} L{4.5cm} L{6.6cm} r@{}}
+\toprule
+Family & Statistic & Calibration and raw LR & Coverage \\
+\midrule
+Prose: rank-calibrated text match (292--295) & rank of the account among all accounts by the sum of two inner rank ratios: writer verifier v6 (spelling- and vocabulary-free syntax and layout views) and idiolect variants, on cleaned text & rank table fitted on 32 verified cross-genre same-person pairs, refitted at $N=\num{1247682}$: \num{45243} (ranks 1--3), \num{9542} (4--10), 253 (11--100), 12.6 (101 to top 1\pct), 0.70 below; strangers average exactly one & \num{1247682} ranked \\
+Prose: habit markers (163) & either/or marker choices, binomial mixture & 186 planted list pairs (other address, $\geq$3 years apart): 225, 21, 2.7, 0.37 by tail bin; 600 cross-site same-handle pairs: 965, 107, 21, 2.9, 0.40 & \\
+Idiolect variants (224, 227) & low-awareness word-formation variants, cohort percentile & inside the prose rank since 29 Nov 2026 (one of its two views); no separate factor & -- \\
+Timing and co-activity (180, 200, 211--214) & co-activity, absence during miner outages, silence brackets & same-name controls across four venue pairs: 817, 78, 7.7, 1.03, 0.76 by tail bin; $p$-value items via \cref{eq:beta} & \num{1151} \\
+Activity vs.\ workload (241) & Pearson $r$ of monthly event counts with Satoshi's, Nov 2008--Dec 2010, ranked among size-matched accounts of the same source & planted time-budget thinning: recovery at $p\leq0.05$ \ActRecovery\pct{} (5\pct{} null); 1.2--3.8 in the lowest $p$ bin, $\approx$1.3 at $p=0.05$; SBB-capped & via $E_0$ \\
+Clock (185, 186) & machine-clock and offset patterns & base rates of the screens; \cref{eq:beta} & 187 \\
+Robust code view (150, 218) & formatter-, rename- and linter-proof AST families; toolkit scan & Code Jam: 74.7\pct{} top-1 with obfuscated queries; whole programs: held-out author's other program first in 11.8\pct, top 1\pct{} in 33.8\pct, median rank 469 of \num{8668} & named only \\
+Domain knowledge (163, 204) & topic counters in pre-Nov-2008 text; design-source percentiles; build-stack co-mentions & no same-person calibration possible; \cref{eq:beta}; damped by $W$ & \num{192557} \\
+Precursor design (217) & authorship of a published precursor design & judgement scenario, sensitivity only: raw LR $=\mathrm{PI}\,M/N_{\mathrm{pre}}=\num{73803}$ at $\mathrm{PI}=0.2$ & 0 (main) \\
+Posting host (215) & host in the Covad Los Angeles DSL pool that served Satoshi's node on 10 Jan 2009 & base rates: 1 of \num{2516} authors (dynamic line, 2007--Jan 2009), 3 of \num{2516} (static), 5 and 7 of \num{12806} (2003--2006); $\LR=\alpha/\text{base rate}$: \num{1258}, 126, 640, 137 & 10 \\
+Hard two-sided items (215, 217) & alibi, court finding, unsigned claim, death or custody, second-hand activity pairs, filing coincidence, real name & documented; main: alibi 0.1, court 0.01, unsigned claim 0.1, filing coincidence 3, real name $\mathrm{EPS}\,M/N_{\mathrm{name}}=24.6$; sensitivity only: death or custody 0.5, activity pairs 0.3 & named \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsubsection{Prose: rank-calibrated text match}
+\paragraph{Why ranks.} Version 1.0 converted the writer verifier's score into a ratio $\LR(s)=f_1(s)/f_0(s)$ of the density of true same-person scores to the density of Satoshi's scores over a pool. An end-to-end check on held-out pairs (291) showed that this ratio over-claims: strangers received a mean ratio of 1.37 for forum queries and 4.3 for e-mail queries, where 1 is correct, and the published top prose values lay at chance level. Since 29 November 2026 the prose family therefore uses only the \emph{rank} of an account in a comparison with Satoshi, calibrated on where true same-person pairs land.
+
+\paragraph{Cleaning and views.} Every account's text is cleaned by the same rules (292): quoted text, forwarded mail, signatures, pasted machine output and code are removed. Two views compare the cleaned text with Satoshi's. The first is the writer verifier (scripts 141--143), which represents each profile by two token streams that are independent of spelling and vocabulary. In the syntax view S the 500 most widely used words are kept and every other word becomes a shape class (suffix family, length bucket, capitalisation, number), with \emph{-ise} and \emph{-ize} in one class and punctuation retained; word $n$-grams of order 1--3 are hashed. In the layout view L words are reduced to case shape and every punctuation and whitespace class is kept ($n$-grams 1--5). Per $\sim$\num{1000}-word chunk the counts are Hellinger-transformed and projected to \num{1536} dimensions per view; the backend (142) normalises per venue, applies linear discriminant analysis, scores with a count-aware two-covariance PLDA, normalises against a cohort, and fuses the views with a layout weight of 0.3. \Cref{tab:verifier} reports its benchmark. The second view is the idiolect-variant profile (224; \cref{sec:robust}). Each view's score is turned into an inner rank ratio, and the account's key is the sum of the two log ratios (293).
+
+\paragraph{Rank table.} All accounts are ordered by this key, ties averaged. The ratio of a rank bin is $N\,P_1(\text{bin})/|\text{bin}|$, where $P_1$ is the share of 32 verified cross-genre same-person pairs whose true account lands in the bin, cross-fitted over five folds, so that the mean ratio over all $N$ accounts is exactly one. The table was fitted on the \num{311455} accounts of the first build (v84) and refitted at the full $N=\num{1247682}$ after a pre-registered check found the transferred table conservative in one bin: ratios \num{45243} (ranks 1--3), \num{9542} (4--10), 253 (11--100), 12.6 (101 to the top 1\pct) and 0.70 below; cross-fitted calibration slope 1.14 [1.07, 1.23] (slightly under-claiming), every bin within its Poisson interval. A floor on the stranger density (the F0 guard) removed 106 artefact scores from encoded or non-English text that had produced ratios up to $10^{137}$; it left every previously scored account unchanged. The prose family is the larger of this rank ratio and the habit-marker ratio below, and enters through \cref{eq:mixture}.
+
+\paragraph{Coverage.} Every universe account with a verifier profile (at least five chunks of text before 2009) or an idiolect row (at least \num{1500} words) is ranked: \num{1247682} accounts, including Usenet display-name accounts, mailing-list authors and Stack Overflow users that version 1.0 did not cover. About \num{80000} accounts with at least \num{1500} words still lack a row because their source was never finalised into the text store; they carry prose ratio one.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Writer-verifier benchmark (production layout weight 0.3): a query profile of a known person is ranked among all profiles of the target pool; percentages of the $n$ queries. $^{\ast}$Cross-site pairs linked by the same distinctive handle.}
+\label{tab:verifier}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}L{2.75cm} r r r r r@{}}
+\toprule
+Query $\rightarrow$ pool & $n$ & Pool & Top-1 & Top-10 & Top-1\% \\
+\midrule
+\tabinput{tables/verifier_bench_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Prose: habit markers and rare phrases}
+The small-sample screen (163) counts both sides of fixed either/or choices (\eg \emph{e-mail}/\emph{email}, double or single spaces after a full stop, \emph{-our}/\emph{-or}) for every author from about 150 words upward. Per marker the likelihood ratio is a binomial mixture against a three-type population model, so that a short profile is not penalised for silence. Its calibration (\cref{tab:families}) shows strong tails for a minority of true pairs and ratios below one in the bulk, which the floor of \cref{eq:mixture} raises to one. The rare-5-gram screen (89) counts distinct word 5-grams of Satoshi that almost no other author in a corpus uses. Satoshi's held-out half scores about 400--430 per \num{10000} words against 0.03--0.8 for the population and a background 99th percentile of about 8. The population run over about 3.8 million identities found no identity above background, and the statistic did not enter the fusion as a separate family.
+
+\subsubsection{Timing and clock}
+Coincidence screens over seven venues (180), an absence screen that asks which accounts fall silent when Satoshi's mining machine stopped (200), weekly co-activity (214) and lead batteries (204) were calibrated on accounts with the same distinctive name on two venues (Hacker News to Reddit, Reddit to Slashdot, Hacker News to Slashdot and Hacker News to Wikipedia, weighted equally). Clock screens (185, 186) tested machine-clock and offset patterns, including the white paper's $-0700$/$-0600$ offsets and a British daylight-saving clock. Both families are controllable and enter through \cref{eq:mixture}.
+
+\subsubsection{Activity against Satoshi's workload}\label{sec:activity}
+A person who also wrote as Satoshi had a finite time budget, so his other identity might have written less in the months in which Satoshi wrote most. The activity family (241) tests this time-budget hypothesis for \num{1129} entries: the \num{1070} leading universe units and the 59 named entries, so that the re-sorted top 100 is fair. \emph{Satoshi's series} counts the events he sent (forum posts, list e-mails, private e-mails sent by him and Subversion commits), deduplicated to one event per minute: \SatEvents{} events, \SatEventsW{} of them in the window. Mails he received were dropped. \emph{Window.} The statistic uses $W=$ November 2008 -- December 2010 (26 months), which every held timing source covers; Wikipedia edits are held only for January 2009 -- October 2010 and use those 22 months. The extended period August 2008 -- April 2011 is shown for description only (\cref{fig:activity}). \emph{Entry series.} Monthly event counts in $W$, one per minute and deduplicated across the entry's accounts, are taken from the entry's \emph{population source}, the held source with a population in which it has the most events: Slashdot (monthly counts of all \num{349797} accounts of the full dump), Reddit, Hacker News, Stack Overflow, all-text Usenet and Wikipedia (the caches of the timing screens), the Date headers of the held mailing lists, the BitcoinTalk export of 2009--2012 and an open-source developer forum. Named candidates contribute their held dated posts together with their member accounts. An entry with fewer than 5 events in $W$ is not testable and receives $\LR=1$; silence is not evidence.
+
+\emph{Statistic and null.} The statistic is the Pearson correlation $r_i$ between the entry's and Satoshi's monthly counts; a negative $r_i$ means that the entry's activity runs against Satoshi's. Its null is a size-matched population of the same source,
+\begin{equation}
+  p_i = \frac{1+\#\{j\in N_i : r_j\leq r_i\}}{1+|N_i|},
+  \label{eq:actp}
+\end{equation}
+where $N_i$ holds the accounts of the population source with 0.5--2 times the entry's events in $W$, the entry's own and Satoshi's accounts removed. Drawing the null from the same source absorbs the venue's common trends (its growth or decline), which affect all its accounts alike; size matching removes the dependence of $r$ on volume. A high-passed weekly correlation (the 214 method) is recorded as description only.
+
+\emph{Planted calibration.} The ratio $\LR(p)$ was calibrated by planting the time-budget effect into real accounts. Each population account (up to \num{300000} per source, four draws each) was thinned month by month,
+\begin{equation}
+  c'_m \sim \mathrm{Binomial}\bigl(c_m,\ 1-a\,S_m/\max_{m'} S_{m'}\bigr),\qquad a\sim U(0,1),
+  \label{eq:thin}
+\end{equation}
+where $c_m$ is the account's count, $S_m$ Satoshi's count in month $m$, and $a=0$ means no displacement. $\LR(p)=f_H(p)/f_0(p)$ was estimated on fixed $p$ bins (edges 0, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1), with $f_H$ the density of the planted accounts' $p'$ against the same size-matched population and $f_0$ the population's own. The ratio was smoothed towards one with two pseudo-counts, made non-increasing in $p$ (that is, in $r$) and capped at the Sellke--Bayarri--Berger bound $1/(-e\,p\ln p)$ for $p<1/e$ \citep{sellke2001}. Planted accounts reached $p\leq0.05$ in \ActRecovery\pct{} of draws against 5\pct{} under the null (by source from \ActRecMin\pct{} on BitcoinTalk to \ActRecMax\pct{} on Slashdot). The signal is weak by construction: Satoshi's workload is concentrated in a few months (July and August 2010 hold 37\pct{} of his events in $W$), so the thinning removes few posts from most accounts in most months. The ratio in the lowest $p$ bin ranges from 1.2 (BitcoinTalk, developer forum) to 3.8 (Usenet) and is about 1.3 at $p=0.05$. The bound binds only for entries with $p\geq0.07$, where it trims the planted curve slightly.
+
+\emph{Disguise damping.} Posting rhythm is controllable, so the family enters through \cref{eq:mixture}, $\max\{1,\,0.2\,\LR+0.8\}$: a raw ratio of 2 becomes 1.2. It can only raise a score. An entry whose activity follows Satoshi's ($r_i>0$) receives at most a negligible factor and never less than one.
+
+\emph{Universe correction.} Because the floor lets the family only raise ratios, it raises the denominator as well. We therefore computed $E_0$, the mean over all $M$ units of the damped factor each unit would receive under its own source and size band (units without a testable series count one), weighted by the sources' shares of the universe. $E_0=\ActEzero$ at $Q=0.8$ (1.00229 at $Q=0.5$, 1.00023 at $Q=0.95$, \ActEzeroUnd{} undamped). It multiplies the universe sum and the unassigned precursor slots in \cref{eq:denom}.
+
+\emph{Topical coupling.} On BitcoinTalk, and for anyone whose public activity concerns Bitcoin, activity follows Satoshi's for topical reasons: the venues grew with the project he ran. Such entries obtain $r_i$ near zero or positive and no support, and the planted recovery on BitcoinTalk is at the null rate. The test therefore cannot address people active in Bitcoin venues, and its null result for them is no evidence against them.
+
+\subsubsection{Knowledge and the precursor scenario}
+Topic counters for time-stamping, proof-of-work, digital cash, cryptography and peer-to-peer systems were applied to text written before November 2008, together with percentiles of engagement with about 25 specific design sources of Bitcoin against size-matched peers, and co-mentions of Satoshi's build stack (wxWidgets, MinGW, Visual C++ 6, OpenSSL). Before counting, remailer, gateway and mailing-list footers and e-mail addresses are blanked, because a footer that names proof-of-work or a time-stamping service had produced knowledge points for every poster through that gateway; the peer-to-peer counter ignores local-network and workgroup wording, and the time-stamping counter counts only compound forms outside chat logs (version 1.1). Knowledge enters as
+\begin{equation}
+  g_{\mathrm{know}}(\LR) = \max\{1,\ (1-W) + W\,\LR\},\qquad W = 0.5,
+  \label{eq:know}
+\end{equation}
+where $W$ is the probability that the author's other identity displays such knowledge at all. The precursor scenario encodes a judgement: with probability PI the inventor had himself published a precursor design, shared evenly over $N_{\mathrm{pre}}=20$ author slots (b-money, hashcash, bit gold, RPOW, ecash, linked time-stamping, hash trees, PayWord and MicroMint, pricing via processing, proofs of work and off-line cash; \citealp{dai1998,back2002,szabo2005,finney2004,chaum1983,haber1991,haber1997,bayer1993,merkle1980,massias1999,rivest1996,dwork1992,jakobsson1999,brands1993}). An author holding a slot receives the raw knowledge ratio $\mathrm{PI}\,M/N_{\mathrm{pre}}$, which equals \num{73803} at $\mathrm{PI}=0.2$ and becomes \num{36902} ($\log_{10}=4.57$) after \cref{eq:know}. The scenario is not data; it makes explicit the intuition behind most published candidate lists. It is set to $\mathrm{PI}=0$ in the main score and reported at $\mathrm{PI}=0.05$, 0.2 and 0.5 (\cref{sec:mainsetting}).
+
+\subsubsection{Posting host}
+On 10 January 2009 the only node that served the block chain to Hal Finney's node was registered in the IRC bootstrap channel from a dynamic address in the Covad DSL pool aggregated in Los Angeles; it is very probably, though not provably, Satoshi's. An all-author scan of the posting-host headers of eight Microsoft developer newsgroups gave the base rates in \cref{tab:families}. The probability $\alpha$ that an account of the author, posting with resolved hosts in that window, would show the pool was set by judgement to 0.5 (dynamic line, 2007--January 2009), 0.15 (static line), 0.25 and 0.075 (2003--2006). Because using another line is a choice, the family counts only when present.
+
+\subsubsection{Hard and soft two-sided items}
+Documented items that the author could not have arranged after the fact enter two-sidedly with fixed factors: the court finding in \emph{COPA v Wright} (0.01; \citealp{copa2024}); a public claim to be Satoshi without a signature from a Satoshi key (0.1); Hal Finney's timed race on 18 April 2009 during a hand-made Satoshi transaction (0.1, valid only if he operated Satoshi alone; \citealp{lopp2023}); and a dated filing coincidence (3). Two softer opportunity items are reported as sensitivity only: death or custody before the post of 7 March 2014 on Satoshi's P2P Foundation account (0.5, because the post's authenticity is disputed) and second-hand pairings of a candidate's public appearances with Satoshi posts (0.3). The real-name scenario assigns $\mathrm{EPS}\,M/N_{\mathrm{name}}$ with $\mathrm{EPS}=10^{-5}$ and $N_{\mathrm{name}}=3$ namesakes, \ie 24.6.
+
+\subsection{Fusion model}\label{sec:fusion}
+\paragraph{Hypotheses and prior.} $H_i$ states that identity $i$ is the person behind Satoshi; $H_{\mathrm{out}}$ that he is none of the identities held. The prior is
+\begin{equation}
+  P(H_{\mathrm{out}}) = 1-C,\qquad P(H_i) = C/M,\qquad C = 0.5,
+\end{equation}
+uniform over the $M$ units.
+\paragraph{Combination.} Within a family only the strongest item counts, so that correlated tests of one channel are never multiplied; families are treated as independent and multiply:
+\begin{equation}
+  \LR_i = \prod_{f} g_f\!\left(\max_{k\in f}\LR_{ifk}\right),
+  \label{eq:product}
+\end{equation}
+where $g_f$ is \cref{eq:mixture} for controllable families, \cref{eq:know} for knowledge and the precursor scenario, $\max\{1,\LR\}$ for the posting-host family and the identity for hard items.
+\paragraph{Posterior.} With $S_U=\sum_{j\in U}\LR_j$,
+\begin{align}
+  P(H_i\mid E) &= \frac{(C/M)\,\LR_i}{D}, \label{eq:post}\\
+  D &= \frac{C}{M}\Bigl(E_0\,S_U + \sum_{n}(\LR_n-1) \nonumber\\
+    &\qquad\quad + n_{\mathrm{u}}(E_0\,\LR_{\mathrm{pre}}-1)\Bigr) + 1 - C, \label{eq:denom}\\
+  \Pnone &= (1-C)/D. \label{eq:pnone}
+\end{align}
+A named entry $n$ replaces his member units by adding his excess over one to the universe sum, and the $n_{\mathrm{u}}=15$ precursor slots without a listed author (the 14 unlisted precursor authors and one unassigned slot) contribute in the same way; at $\mathrm{PI}=0$ their term reduces to $15(E_0-1)$. $S_U$ is computed without the activity family, whose effect on the universe enters through its mean factor $E_0$ (\cref{sec:activity}); with $E_0=1$ the denominator is that of the earlier analysis. One denominator serves all units and named entries, so their posteriors are comparable. Ignoring all other mass, an identity needs $\LR\geq M(1-C)/C\approx7.4\times10^{6}$ to reach even odds; with the mass of the others included the requirement is higher. We also report \texttt{share\_listed}, the posterior renormalised over the 100 listed entries, \ie the probability of each entry conditional on Satoshi being one of them.
+\paragraph{Pairs and groups.} The model scores individuals. A two-person hypothesis starts from a prior over $M^2$ pairs and carries no positive evidence beyond that of its members; group theories were listed with $\LR=1$ and marked unscored.
+
+\subsection{Choice of the main setting}\label{sec:mainsetting}
+The main score rests on measured channels only. Every family in it is either calibrated on same-person controls (prose with its two views, timing, code), calibrated by planting (activity), or rests on documented items (knowledge in the author's own pre-2009 text, posting hosts, the court finding, unsigned claims, the timed alibi). Two kinds of input are excluded from it and reported as sensitivity analyses. (i) The precursor scenario is an assumption about the kind of person the inventor was, not a measurement on any identity; at $\mathrm{PI}=0.2$ it contributes $\log_{10}4.57$ to every author of a precursor design, more than any data-driven score in the universe, and would therefore determine the named order by itself. (ii) The soft opportunity items rest on a post of disputed authenticity or on second-hand pairings. The idiolect-variant profile is counted inside the prose rank, so a separate column without it no longer differs from the main score. The activity family (\cref{sec:activity}) is counted, damped like every controllable channel; the score without it is the column \texttt{no\_activity}, and the column \texttt{activity\_undamped} treats it as if it were uncontrollable, $\max\{1,\LR\}$. $Q=0.8$ and $W=0.5$ are unchanged. An earlier version of this analysis used $\mathrm{PI}=0.2$, no idiolect family, no activity family and the full opportunity factors; that setting is kept as the column \texttt{23nov\_main} (with the version-1.1 inputs).
+
+\subsection{Identifiability by simulation}\label{sec:ident}
+To measure the power of the pipeline, a planted author took over a host unit's coverage (scenario A: any unit; scenario B: a unit with at least 800 words), and its evidence was redrawn as the model says the true person's evidence behaves. Habit markers were drawn from the same-person control tails unless disguised (probability $Q$); the prose rank from the bins where the verified true pairs land; knowledge with probability $W$, as Beta$(0.5,1)$ $p$-values; timing only if the host lay in a timing pool (2.5\pct{} of units); and the posting host only if the host had resolved hosts in the eight groups (0.03\pct{} of units), and then with probability $\alpha$. The planted unit was then ranked among the real units. The simulation was rerun on the version-1.1 universe. We ran \num{20000} draws per setting for $Q\in\{0, 0.5, 0.8\}$ and for the Sellke--Bayarri--Berger bound.
+
+\subsection{Obfuscation-robust channels in detail}\label{sec:robust}
+\paragraph{Code views.} Script 150 parses C and C++ with a concrete-syntax-tree parser and keeps only families that contain no whitespace and no identifier names: production rules (node type to ordered child types and operators), tree paths, statement-kind sequences inside a block, expression and literal habits, standard-library preferences from a curated list, function shape and comment habits. Two strictness levels are formatter- and rename-proof, and the second is also linter-proof (braces, redundant parentheses and \texttt{const} placement normalised). Naming shapes and layout $n$-grams were kept only as baselines. Calibration on Google Code Jam (same author, different problems; \num{2631} authors) rewrote each query with a randomly configured formatter and renamed every identifier into another convention, so the reported accuracy is accuracy under mechanical obfuscation. Whole programs were compared with whole programs, because against posted fragments any complete program looks close: posted Usenet fragments reach top-1 in 6\pct{} and the top 1\pct{} in 51\pct{} of tests. Unrelated peer-to-peer and wxWidgets programs ranked 5--44 of \num{8668} against Bitcoin v0.1, which shows that the view measures program genre as well as authorship.
+\paragraph{Toolkit and clone search.} The toolkit scan (218) looks for Satoshi-only identifiers; their presence in someone's earlier code would be hard evidence, whereas their absence is neutral because Satoshi could have written fresh code. Because a renamer removes every named needle, a clone search (198) hashed every window of 40 consecutive tokens of v0.1 with all identifiers and literals collapsed and searched other projects for shared windows; renaming and reflowing v0.1 itself recovered 99.5--100\pct{} of the windows in the self-test.
+\paragraph{Idiolect variants.} Script 224 profiles low-awareness word formation (joined, hyphenated, spaced and apostrophe-less variants, and forms rejected by the 2008 dictionaries that lie one edit from a real word) in \num{342566} author-eras, excluding code identifiers and dictionary-sanctioned variants. On known pairs, a named person's other genre ranks first in 40\pct{} and in the top 1\pct{} in 97\pct{} of cases, but the same handle on another site ranks first in only 6\pct{} (top 1\pct: 33\pct). Since 29 November 2026 the idiolect profile is the second view of the rank-calibrated text match and no longer a separate factor, so it cannot be counted twice with the verifier.
+
+\subsection{Non-textual channels}\label{sec:nontext}
+\paragraph{Ledger.} A Bitcoin Core node synced to height \num{216000} (January 2013) was parsed into a transaction and address graph (232--236). Addresses were clustered by the common-input rule \citep{meiklejohn2013}, with large services treated as hubs that are recorded but not traversed. Satoshi's coins were defined by the corrected Patoshi block list (three blocks removed and one added after checking their extranonce runs) and by addresses he gave in e-mails. A pre-release fingerprint (238) searched for transactions using client mechanics before the public release that introduced them, and the early non-Patoshi miners were separated by extranonce run (239).
+\paragraph{Problem echo and pre-announcement mentions.} Script 231 extracted 160 library features that Satoshi started using in his Subversion commits and searched Stack Overflow, the held developer lists and the wxWidgets forum for writers who mentioned them in the 7, 21 or 60 days before he did, against a null that shifts all of his dates together by whole weeks. A co-usage variant searched 2006--October 2008 for authors combining v0.1's library identifiers. A separate search looked for any mention of Bitcoin, its domain, its author's name or the white-paper title before 1 November 2008.
+\paragraph{Outages.} The miner's extranonce counter separates restarts (counter reset) from pauses (process alive but not hashing). Thirty-seven outages, each with a stop interval, were compared with NOAA Storm Events, US OE-417 disturbances and European wind-gust days by region (237), with week-shift nulls and the outage lists of 20 other early miners as placebos; connection pauses were compared with an outages mailing list.
+\paragraph{Release forensics and signatures.} Build paths, host headers in mailing-list archives, compiler and archive-tool versions, file times and the PE link time of the v0.1.1 binary were examined. An oracle that tests guesses of the Windows account name against the MD5-based document identifiers of the three white-paper PDFs is described in the method notes; its synthetic self-test is published, and no result from it is reported here. Finally, every self-claimant and Craig Wright were checked for a signature from a key Satoshi demonstrably controlled, and a forum-signature search tried to name the one unidentified 2010 counterparty of a Satoshi payment.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Parameters at the main setting.}
+\label{tab:params}
+\begin{tabular}{@{}l l L{4.0cm}@{}}
+\toprule
+Symbol & Value & Meaning \\
+\midrule
+$M$ & \Muniverse & universe units \\
+$C$ & 0.5 & prior that the author is in the data \\
+$Q$ & 0.8 & disguise probability (0.5, 0.95 tested) \\
+$W$ & 0.5 & knowledge damping \\
+$\xi$ & 0.5 & Beta alternative for $p$-values \\
+PI & 0 & precursor prior (0.05, 0.2, 0.5 tested) \\
+$N_{\mathrm{pre}}$ & 20 & precursor author slots \\
+EPS & $10^{-5}$ & real-name prior ($10^{-4}$, $10^{-6}$ tested) \\
+$N_{\mathrm{name}}$ & 3 & namesakes \\
+$\alpha$ & 0.5, 0.15, 0.25, 0.075 & posting-host recall (judgement) \\
+prose & rank table & idiolect view inside the prose rank \\
+opp. & LR 1 & soft opportunity items (0.5, 0.3 tested) \\
+act. & counted & activity family, damped by $Q$ (off and undamped tested) \\
+$E_0$ & \ActEzero & universe mean of the damped activity factor \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Headline}
+No identity was identified. At the main setting (\cref{tab:params}), the posterior probability that the author is none of the \Muniverse{} identities was $\Pnone=\PnoneMain$, against a prior of 0.5, and it remained between 0.420 and 0.489 across all settings tested (\cref{tab:sens}). More precisely, $\Pnone=\PnoneMainFour$ (\PnoneNoAct{} without the activity family). The largest single posterior was \TopPostPct\pct{}, for the screen lead codenamed \TopName{} ($\log_{10}\LR=\TopLog$, $\LR\approx\TopLR$), about \TopGap{} times below the ratio that even odds would require. The best publicly proposed candidate, Adam Back, reached $\log_{10}\LR=2.47$ (posterior 0.0019\pct; rank 20). The 100 listed entries together hold \ListedSharePct\pct{} of the probability; the remaining mass lies with $H_{\mathrm{out}}$ and with the \NwithEv{} universe units that carry some evidence. Under the earlier setting with the precursor prior ($\mathrm{PI}=0.2$, no activity family, full opportunity factors) $\Pnone$ was \PnoneOld{} and the best posterior 0.75\pct{} (Adam Back); neither setting identifies anyone.
+
+\subsection{Ranking}
+\Cref{tab:top25} lists the first 25 entries and \cref{fig:top20} the first 20 posteriors against $\Pnone$; the complete list of \NEntries{} entries is given in \cref{app:full}. The top 100 consist of 99 codenamed screen leads and one publicly proposed person (Back, rank 20); every other publicly proposed person, claimant and group theory follows beyond the top 100 (\NBeyond{} entries). The ten leading entries are screen leads: L-591 ($\log_{10}\LR=4.36$), L-564 (4.17), L-349 (3.98), L-796 (3.96), L-686 and L-834 (3.63 each), L-847 (3.57), L-223 (3.31), L-522 (3.28) and L-772 (3.27). L-591, a Slashdot account of about \num{80000} words, is carried by the text rank (raw ratio \num{4234} for its tie block, 848 after the mixture), by build-stack knowledge (one of 9 of \num{207667} Slashdot authors naming wxWidgets, MinGW, Visual C++ 6 and OpenSSL before 2009; 22.4 after damping) and by the activity family (raw 1.98, 1.20 after damping). L-564, a Usenet and mailing-list author linked across two addresses, is carried by the text rank (raw \num{21443}) and small timing and knowledge items. L-349, L-796, L-686, L-834 and L-522 are carried by the text rank alone, the first two at the top bin. L-223 and L-772 (Microsoft developer newsgroups) are carried by a posting host in the Covad Los Angeles pool. Every one of these items is controllable or presence-only and none is hard-to-fake evidence of identity. Back's score consists of proof-of-work topics in his own pre-2009 text (knowledge ratio 88 after damping) and a damped text-rank factor (3.3). Among universe units, \NgeTwo{} reach $\LR\geq10^{2}$, \NgeTwoHalf{} reach $10^{2.5}$ and \NgeThree{} reach $10^{3}$. Compared with version 1.0, the full text coverage brought accounts such as L-564, L-796 and the mail authors of ranks 5--11 into the top; L-487 (rank 5 in version 1.0) fell to about rank 290 because its knowledge points came from a remailer footer, and duplicate Usenet and mail accounts of one writer are now one unit.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{The first 25 entries at the main setting ($\mathrm{PI}=0$, text rank with its idiolect view and activity family counted, soft opportunity items at $\LR=1$, $Q=0.8$, $W=0.5$, $\mathrm{EPS}=10^{-5}$, $C=0.5$). Screen leads are codenamed; the parenthesis gives the venue only. ``Share'' is the posterior renormalised over the 100 listed entries. ``Main evidence'' gives the effective $\log_{10}$ contributions of the counted families. Status: Open = nothing the author could not control confirms or excludes the entry; Rej.\ (cond.) = rejected only under a stated condition.}
+\label{tab:top25}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}r L{4.2cm} l r r r l L{3.8cm}@{}}
+\toprule
+Rank & Entry & Kind & $\log_{10}\LR$ & Posterior & Share (\%) & Status & Main evidence ($\log_{10}$) \\
+\midrule
+\tabinput{tables/top25_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\input{figures/top20.tex}
+\caption{The first 20 posteriors at the main setting on a logarithmic scale, with $\Pnone$ for reference. Nineteen are codenamed screen leads; the only publicly proposed person among them is Adam Back (rank 20).}
+\label{fig:top20}
+\end{figure}
+
+\subsection{Activity against Satoshi's workload}\label{sec:actres}
+Among the \ActListed{} listed entries, \ActTestableListed{} were testable (by population source: \ActBySource); the others have no dated posts in a held source with a population, fewer than 5 events in $W$, or are group theories without a single posting identity. \ActGain{} listed entries gain a factor above one. \Cref{tab:activity} lists the ten most complementary testable entries. The largest factor belongs to David Schwartz, a publicly proposed candidate ($r=-0.40$, $p=0.009$ among 330 list authors of similar volume; raw $\LR=2.68$, 1.34 after damping; main score 0.30, rank 122). L-591 follows ($r=-0.40$, $p=0.018$ among \num{11462} Slashdot accounts; raw 1.98, damped 1.20). The project's earlier deep dive on L-591 had placed its activity at the 1.5th percentile of \num{7900} Slashdot accounts (August 2008 -- April 2011, Satoshi's series including received mail); script 241 reproduces that value exactly, but the planted calibration converts it into a raw ratio of about 2, not the 5.8 that the Sellke--Bayarri--Berger bound alone would have allowed. Every entry tested on BitcoinTalk, including Finney, Andresen, Hearn, Malmi and McCaleb, has $r\geq0$ against a co-active population and gains at most a factor of 1.02 (topical coupling, \cref{sec:activity}).
+
+\Cref{fig:activity} shows Satoshi's daily activity and, on the same time axis, the quarterly activity of the top 10 entries at the resolution published for codenamed leads. Satoshi's events cluster in January--February 2009, November 2009 -- February 2010 and June--August 2010; the $r$ values of the most complementary entries are negative but moderate ($-0.15$ to $-0.46$), and L-591's weekly high-passed correlation is small ($-0.04$), so the complementarity is a slow trend over 2009--2010 rather than week-to-week alternation. The family moves the top of the ranking only slightly: L-591 rises from $\log_{10}\LR=4.28$ to 4.36 (posterior \NoActBestPct\pct{} to \TopPostPct\pct) and L-772 from 3.20 to 3.27; the order of the top five does not change. $\Pnone$ falls from \PnoneNoAct{} to \PnoneMainFour. Treated as uncontrollable (column \texttt{activity\_undamped}), the family would raise L-591 to \ActUndBestPct\pct{} and lower $\Pnone$ to \PnoneActUndamped.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{The ten most complementary testable entries among the \ActListed{} listed (lowest $p$). $n$: events in $W$; $r$: Pearson correlation of the monthly counts with Satoshi's; $p$: \cref{eq:actp} among $N$ size-matched accounts of the same source; raw: planted-calibration ratio; damped: $\max\{1,0.2\,\LR+0.8\}$. Screen leads are codenamed; David Schwartz and Dave Kleiman are publicly proposed candidates. Rank is the position in the main ranking.}
+\label{tab:activity}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l r l r r r r r r@{}}
+\toprule
+Entry & Rank & Source & $n$ & $r$ & $p$ & $N$ & Raw & Damped \\
+\midrule
+\tabinput{tables/activity_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\input{figures/activity.tex}
+\caption{Activity calendar. Top: Satoshi's sent events per day (forum posts, list and private e-mails, Subversion commits; one per minute), August 2008 -- April 2011, one column per week; shades for 0, 1, 2--3, 4--7 and $\geq$8 events per day. Bottom, on the same time axis: quarterly activity of the top 10 entries at the main setting, at the three-level resolution that is published for codenamed leads (none; below the entry's own median non-zero quarter; at or above it), with Satoshi's own series coded the same way for reference. Levels are relative to each series and say nothing about volume. Right: $r$ and $p$ of the activity test; n.t.\ = not testable (fewer than 5 events in $W$); no data = no dated posts in a held source. The strips span the calendar quarters 2008\,Q4 -- 2010\,Q4; the statistic uses the months of $W$.}
+\label{fig:activity}
+\end{figure*}
+
+\subsection{Sensitivity}\label{sec:sens}
+\Cref{tab:sens,fig:sens} report the posterior under changes of PI, $Q$, EPS, the opportunity factors and the activity family, and under the earlier setting of 23 November. The precursor prior is the only input that reorders the named field. At $\mathrm{PI}=0.2$ Back rises to $\log_{10}\LR=5.09$ (0.75\pct), Chaum to 5.07 (0.73\pct), and Dai and Szabo (0.23\pct{} each) and Finney (0.075\pct) follow, each moved by the same scenario term; each of the 14 unlisted precursor authors would then hold 0.23\pct. At $\mathrm{PI}=0.5$ the best posterior reaches 1.7\pct{} (Back). The 23 November setting ($\mathrm{PI}=0.2$, no activity family, full opportunity factors) gives Back 0.75\pct{} and $\Pnone=\PnoneOld$. The screen leads keep their likelihood ratios under every PI; only the denominator moves. The disguise probability moves controllable evidence: at $Q=0.5$ L-591 reaches 0.45\pct{} and the timing lead L-161 0.036\pct, whereas at $Q=0.95$ L-591 still leads (0.033\pct) and the host leads L-223 and L-772 keep their presence-only host scores, which do not depend on $Q$. Without the activity family (\texttt{no\_activity}) $\Pnone$ is \PnoneNoAct{} and L-591 leads at \NoActBestPct\pct; with the family undamped (\texttt{activity\_undamped}) $\Pnone$ is \PnoneActUndamped{} and L-591 reaches \ActUndBestPct\pct. Restoring the soft opportunity factors changes no listed score except those of the people who died or were in custody before March 2014 (for example Le Roux, from 0.93 to 0.62), and leaves $\Pnone$ unchanged at three digits. EPS moves only Dorian Nakamoto ($\log_{10}\LR$ from 0.39 to 2.39; at $\mathrm{EPS}=10^{-4}$ he is the best-supported named person after Back). The prior $C$ dominates $\Pnone$: over the universe alone, $\Pnone$ was 0.78, 0.48 and 0.18 for $C=0.2$, 0.5 and 0.8 in version 1.0, and hardly depended on the evidence.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Sensitivity of $\Pnone$ and of selected posteriors. Each column is an absolute posterior under its own denominator and changes one input of the main setting: PI, $Q$, the soft opportunity factors restored (opp.\ full), no activity family (no act.), or the activity family undamped, $\max\{1,\LR\}$ (act.\ undamp.). The last column is the earlier main setting of 23 November ($\mathrm{PI}=0.2$, no activity family, full opportunity factors).}
+\label{tab:sens}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}l r r r r r r r r r r@{}}
+\toprule
+ & Main & PI 0.05 & PI 0.2 & PI 0.5 & $Q$ 0.5 & $Q$ 0.95 & opp.\ full & no act. & act.\ undamp. & 23 Nov \\
+\midrule
+\tabinput{tables/sensitivity_rows.tex}
+\midrule
+\tabinput{tables/sensitivity_best.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\input{figures/sensitivity.tex}
+\caption{Sensitivity. (a) Posterior against the precursor prior PI ($\mathrm{PI}=0$ is the main setting); the proposed precursor authors rise together with the scenario term, whereas the screen leads are unaffected. (b) Posterior against the disguise probability $Q$; controllable evidence (prose, timing) weakens as $Q$ grows, presence-only host evidence does not. (c) $\Pnone$ for every setting; the dashed line is the prior $1-C$.}
+\label{fig:sens}
+\end{figure*}
+
+\subsection{Distribution of likelihood ratios}
+\Cref{fig:lrhist} shows the distribution of $\log_{10}\LR_i$ over the universe. Of the \Muniverse{} units, \NLRone{} carry no evidence ($\LR=1$) and tie at universe rank \num{377040}; \NwithEv{} have $\LR>1$ (mean LR over all units 1.08, the upward bias of the floors). The text rank covers \num{1247682} accounts, but because its table gives ratios above one only to the top 1\pct, most ranked accounts keep ratio one after the floor. The histogram is computed without the activity family, whose universe effect is the factor $E_0=\ActEzero$. The mass of the distribution lies below $\log_{10}\LR=1$, the extreme tail ends at 4.28 (\TopLog{} for L-591 with the activity family), and the gap to the ratio required for even odds ($\log_{10}M=\LogM$) is more than two orders of magnitude.
+
+\begin{figure}[t]
+\centering
+\input{figures/lrhist.tex}
+\caption{Distribution of $\log_{10}\LR_i$ over the universe units with $\LR>1$ at the main setting; logarithmic count axis. A further \NLRone{} units have $\LR=1$. The activity family is not included (its universe effect is the factor $E_0$). Vertical lines mark the best publicly proposed candidate (Back; not a universe unit), the best screen lead at the main setting (with the activity family), the precursor term alone at $\mathrm{PI}=0.2$ (sensitivity only) and the ratio that would give even odds by itself.}
+\label{fig:lrhist}
+\end{figure}
+
+\subsection{Calibration and identifiability}\label{sec:calib}
+\Cref{fig:calib} summarises the calibration under disguise discussed in \cref{sec:threat}. \Cref{tab:ident,fig:ident} report the planted-author test. At the main setting a planted author with at least 800 words ranked first in 0.11\pct{} of draws, in the top 100 in 2.7\pct{} and in the top \num{1000} in 3.9\pct; for any host unit the rates were 0.020\pct, 0.86\pct{} and 1.3\pct. Even without disguise ($Q=0$) and with at least 800 words, the planted author ranked first in 0.31\pct{} of draws (about once in 320) and in the top \num{1000} in 18\pct. The Sellke--Bayarri--Berger bound raised these rates only slightly. The median planted rank equalled the rank of a unit without evidence in most settings, because most true pairs do not reach the extreme bins of any calibrated channel, while hundreds of thousands of strangers reach those bins by chance.
+
+The score calibration of the verifier alone (script 156; used for scoring in version 1.0 only) gives a channel-specific view of the same limit. Across venues, a pool of \num{18000}--\num{39000} profiles requires $\LR\approx\num{24000}$--\num{62000} for a 50\pct{} posterior; only 0--2\pct{} of true cross-venue pairs reach that, and the best observed scores for Satoshi correspond to ratios of 300--\num{1550}. Inside the cryptography and cypherpunks lists, where Satoshi himself wrote, the verifier finds a natural writer's other profile first in 95\pct{} of cases, an LR of 804 is required, 92\pct{} of true pairs reach it, and the best score observed for Satoshi corresponds to 25. Under natural writing this result would be informative about the members of those lists; under the obfuscation assumption it is not used against any of them.
+
+
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Planted-author identifiability (\num{20000} draws per setting): percentage of draws in which the planted author ranked within the top $k$, median rank, and the 99th percentile and maximum of the planted $\log_{10}\LR$.}
+\label{tab:ident}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}L{2.25cm} r r r r r r r@{}}
+\toprule
+Setting & 1 & 10 & 100 & \num{1000} & Median & q99 & Max \\
+\midrule
+\tabinput{tables/ident_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\input{figures/ident.tex}
+\caption{Identifiability: probability that a planted author with the model's own same-person evidence ranks within the top $k$ of the \Muniverse{} units, for five settings. The thin line is a uniformly random rank.}
+\label{fig:ident}
+\end{figure}
+
+\subsection{Null results across independent channels}\label{sec:nulls}
+\Cref{tab:nulls} lists the tests whose results were null. Three are of particular weight because they concern channels the author could not control. First, Satoshi's private toolkit appears in no non-Bitcoin code among Debian, about \num{863000} repositories, Stack Overflow, 6 million lines of Usenet code, magazine discs, \num{18388} projects in clone windows and the six named candidates' own pre-2009 code bases (Crypto++, E4M, Crypto Kong, hashcash, RPOW and Mixmaster). Second, the ledger to 2013 contains 14 spending transactions from Satoshi's coins, all to correspondents documented in his e-mails, to a public faucet or to one 2010 buyer; no foreign coin ever entered his wallet, so the ledger offers no bridge to another identity. Third, his miner's outages align with no region's storm or power records once all regions are corrected for together (best family-wise $p=0.048$, in the middle of 20 placebo miners); an earlier corroboration with a Southern California storm day was withdrawn when the stop interval was found to precede the first storm report. The problem-echo screen found fewer accounts with two or more matched library features than expected (2, 11 and 28 against 4.3, 13.1 and 38.5 for windows of 7, 21 and 60 days; $p=0.88$, 0.64, 0.68), and no document before Satoshi's announcement mentioned Bitcoin.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Null results. Every test can only add names under the threat model; a null therefore says nothing against any person.}
+\label{tab:nulls}
+\begin{tabular}{@{}L{3.8cm} L{7.2cm} L{5.4cm}@{}}
+\toprule
+Test & Scope & Result \\
+\midrule
+\tabinput{tables/nulls_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Notable named candidates}\label{sec:cases}
+The following notes are confined to the items that move each score. Since version 1.1 every publicly proposed person is scored from his own public writing and code with the same scorers and tables as every account; where a channel cannot be measured the reason is recorded. For each person we give the main score and, where it differs, the score under the precursor prior at $\mathrm{PI}=0.2$. Controllable observations reported in the literature are not repeated; under the threat model they can only add support and none was decisive.
+
+\subsubsection{Adam Back}
+Back was Satoshi's first known correspondent (20 August 2008) and is the author of hashcash \citep{back2002}, which the white paper cites. Proof-of-work topics in his own pre-2009 list and Usenet text give a knowledge ratio of 88 after damping, and his text ranks in the band between 101 and the top 1\pct{} (12.6, 3.3 after the mixture). His hashcash 1.22 code contains none of Satoshi's toolkit and is neutral on the robust code metric. Main score: $\log_{10}\LR=2.47$ (posterior $1.9\times10^{-5}$, rank 20, the best publicly proposed candidate). With the precursor prior: 5.09 (0.75\pct) at $\mathrm{PI}=0.2$. The 2026 newspaper case \citep{carreyrou2026} rested on controllable traits selected after the suspect had been chosen; these were not scored. The full Received headers of the August 2008 e-mails, which could test whether the exchange involved two parties, have not been released. Status: open.
+
+\subsubsection{Wei Dai}
+Dai is the author of b-money \citep{dai1998}. His Crypto++ library, compared whole-program with Satoshi's code on the robust metric, gives a ratio below one (0.86), which the floor sets to one; version 1.0 had credited the C++ genre with a hand-set ratio of 2. His text and knowledge factors are neutral. His 106 Crypto++ commits between November 2008 and April 2011 never collide impossibly with a Satoshi action (closest gap 4.3 minutes). Main score: $\log_{10}\LR=0.00$; at $\mathrm{PI}=0.2$: 4.57 (0.23\pct). Status: open.
+
+\subsubsection{Nick Szabo}
+Szabo is the designer of bit gold \citep{szabo2005}. Digital-cash topics in his own pre-2009 text (raw knowledge ratio 14.0) give a main score of $\log_{10}\LR=0.87$; his text rank is neutral. At $\mathrm{PI}=0.2$: 4.57 (0.23\pct). The stylometric studies that named him compared closed line-ups \citep{grey2013}, and an open-set reanalysis of a public list corpus placed 594 unnamed authors closer to Satoshi; no public code by him is known. Status: open.
+
+\subsubsection{David Chaum}
+Chaum is the inventor of blind-signature ecash \citep{chaum1983}. Version 1.1 scores his own papers with the text rank (12.6, 3.3 after the mixture), so his main score is $\log_{10}\LR=0.51$; no public pre-2009 C or C++ code by him is known. At $\mathrm{PI}=0.2$ the scenario term gives 5.07 (0.73\pct). Status: open.
+
+\subsubsection{Hal Finney}
+Finney is the author of RPOW \citep{finney2004}. His text rank gives 12.1 (3.2 after the mixture), plus small knowledge items. On Saturday 18 April 2009 he ran a timed ten-mile race in Santa Barbara (start 08:00 PDT, finish time 1:17:40), while a Satoshi coin transfer fell between block \num{11407} (08:28 PDT) and block \num{11408} (08:55 PDT) and Satoshi sent an e-mail at 09:16 PDT \citep{lopp2023}; version 0.1 had no remote-control interface. The model counts this alibi at 0.1, valid only if Finney operated Satoshi alone. His 2005 Windows RPOW client was built with MinGW GCC and OpenSSL, the toolchain family of the v0.1 binary (capability, not identity); his code contains none of the toolkit and is neutral on the robust code metric. Main score: $\log_{10}\LR=-0.09$; at $\mathrm{PI}=0.2$: 4.08 (0.075\pct). Status: rejected conditionally (as sole operator only).
+
+\subsubsection{Craig Wright}
+Wright is the only candidate whose claim was tried. In \emph{COPA v Wright} \citep{copa2024} the High Court found that he is not the author of the white paper and not Satoshi, on the basis of extensive forgery, including ``Bitcoin code'' that used later C++ features. He never produced a signature from a Satoshi key, and in May 2020 a message signed with 145 addresses he had claimed called him a fraud. The court finding counts at 0.01 in every setting ($\log_{10}\LR=-1.91$ with a small knowledge item, last place). Status: rejected.
+
+\subsubsection{Len Sassaman, Dave Kleiman and Paul Le Roux}
+These three are affected by the soft 2014 conditional, which enters only the sensitivity column \texttt{opp\_full}: on 7 March 2014 Satoshi's P2P Foundation account posted ``I am not Dorian Nakamoto''; if the post is authentic and by the inventor, the inventor was alive and free on that date. Because its authenticity is disputed, the factor would be 0.5 for anyone dead or in custody before it (Sassaman died on 3 July 2011, Kleiman on 26 April 2013; Le Roux was in custody from 26 September 2012). Sassaman maintained Mixmaster to its 3.0 release of 2008, whose tree includes a Visual Studio solution and a Win32 build note with his addendum; Mixmaster carries none of the toolkit. His peer-to-peer knowledge gives a main score of 0.30 (0.00 with the conditional). Kleiman entered the discussion only through Wright's documents, which the court found forged; testimony that he controlled his computers remotely from hospital means that his hospital stay is not an alibi; main score 0.02 from a small activity factor ($-0.28$ with the conditional). Le Roux's knowledge score derives from his PGP-signed authorship of E4M, a Windows encryption program (raw 15.8), not from any Bitcoin trace; E4M 2.02 is C and assembly formatted by a tool and carries none of the toolkit. A 2022 signed message naming him was made with Finney's key in a format introduced in 2011 \citep{ratliff2019}. Main score 0.93 (0.62 with the conditional). Status: open for all three.
+
+\subsubsection{Neal King, Vladimir Oksman and Charles Bry}
+\citet{penenberg2011} linked three inventors of patent application US 2010/0042841, filed on 15 August 2008, three days before bitcoin.org was registered. The patent's phrase ``computationally impractical to reverse-map'' concerns preimage resistance, whereas the white paper's ``computationally impractical to reverse'' concerns payment finality, and the white-paper sentence already stands in Satoshi's draft of 3 October 2008, sixteen months before the application was published. In the pre-November-2008 forum and list prose the phrase occurs for 3 authors against 128 for ``computationally infeasible''. The model credits the date coincidence with 3; the phrase, a controllable habit item, adds nothing at the main setting, and the three share the joint score $\log_{10}\LR=0.48$ in every setting. The ``Finnish provider'' cited in the original article appears in a domain record of May 2011, after Satoshi had handed the domain over. Status: open.
+
+\subsubsection{Shinichi Mochizuki}
+The 2013 proposal rested on capability and on a habit of publishing outside peer review, which carry no weight under the threat model. No code by him is documented before a 2026 formalisation by his group. His only exact-time public appearance in Satoshi's window, a lecture on 29 October 2010 at 01:00--02:00 UTC, falls in a gap of Satoshi's activity, so the whereabouts test is null. His own papers give a damped text-rank factor (3.3) and a negligible knowledge item: $\log_{10}\LR=0.56$. Status: open.
+
+\subsubsection{Dorian Nakamoto}
+Dorian Nakamoto's legal birth name is Satoshi Nakamoto \citep{goodman2014}. His score is entirely the real-name scenario, $\mathrm{EPS}\,M/N_{\mathrm{name}}=24.6$ ($\log_{10}\LR=1.39$; posterior $1.6\times10^{-6}$), and moves between 0.39 and 2.39 as EPS changes tenfold in either direction; he has no public writing before 2009 that the text rank could use. His case is the precedent for the privacy protocol of this study. Status: open.
+
+% ==================================================================
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Why text cannot single out an author across venues}
+The central quantitative result is a gap between the ratio needed and the ratio any text channel can deliver. Even odds require $\LR\gtrsim M(1-C)/C\approx7.4\times10^{6}$ for an identity in a universe of 7.4 million, or about $7.4\times10^{5}$ if the universe were restricted to the tenth of units that are plausible Windows C++ programmers. The strongest calibrated text ratio, that of the first three ranks among 1.25 million accounts, is \num{45243}, and only a minority of true pairs land there. Under the disguise mixture they shrink by about a factor of five, and the RJ benchmark shows that deliberate disguise removes most of the signal they rest on. Because families multiply only across independent channels, and only a few independent text channels exist, no combination of prose, habits, timing, activity and knowledge can approach the required ratio; the best combination observed, for L-591, reaches $\LR\approx\TopLR$. The identifiability test confirms this directly: under the model's own assumptions a true author would be found first in fewer than one draw in a hundred. A high rank in this ranking is therefore a reading-list position, not evidence of identity, and the absence of a stand-out is the expected outcome whether or not the author is in the data.
+
+\subsection{Why the precursor prior is excluded from the main score}
+The precursor scenario is an assumption, not a measurement. It formalises the intuition behind most published candidate lists---that the inventor had previously designed something similar---and assigns the same large ratio to every author of a precursor design whether or not any data concern him. At $\mathrm{PI}=0.2$ it contributes $\log_{10}4.57$ to each slot holder, which exceeds the data-driven score of every identity in the universe, so that the named order (Back, Dai, Szabo, Chaum, Finney) and the inclusion of 14 people whom nobody has proposed are produced by the assumption rather than by evidence. Without it, Back retains a modest data-driven score from proof-of-work topics in his own text, Chaum and Finney keep small damped text factors, Dai falls to the level of identities without evidence, and the leading entries are accounts whose scores derive from the project's calibrated channels. For this reason the main analysis sets $\mathrm{PI}=0$ and reports the scenario at three values; readers who accept the scenario can read the PI columns of \cref{tab:sens}, which raise no one above about two per cent.
+
+\subsection{Limitations}
+\paragraph{Coverage.} The text rank covers \num{1247682} accounts; about \num{80000} accounts with at least \num{1500} words (mostly mail and Usenet authors whose source was never finalised into the text store) still lack a row, and shorter accounts are examined only by the habit-marker screens. The posting-host channel covers eight Microsoft developer newsgroups only, and only 0.03\pct{} of units have resolved posting hosts there. The knowledge battery of design-source percentiles was run for selected leads only, and time-zone profiles exist for some leads only (they are description and never enter a score). No bulk power or storm records could be obtained legally for the United Kingdom, Finland, Japan, Canada or Australia. A pre-2009 scan of Google Code for the toolkit awaits a project list. Several archives were unavailable from our machines (\eg Wayback playback, parts of SourceForge), and private server logs and unreleased correspondence were never sought. For named people the text channel needs public English writing from before 2009 and the code metric needs C or C++; Kaneko's writing is Japanese and the code of Cohen, Swartz, Grigg and others is in other languages.
+\paragraph{Disguise calibration.} Same-person controls are undisguised ordinary writers; the effect of a sustained, deliberate disguise enters only through $Q$, which is a judgement, as are $W$, $\alpha$, $\xi$, PI, EPS and the hard-item factors. The robust code view was tested against mechanical obfuscation, not against a programmer who changes his habits by hand.
+\paragraph{Linkage and independence.} Accounts were merged only where an established link existed, so a person with unlinked accounts in several venues has his evidence split, which loses power but does not bias the order. Version 1.1 merges a Usenet and a mail account that carry the same messages, which removed \num{256998} duplicate units; pooled gateway addresses were left unmerged. Families were assumed independent, although habits, verifier scores and topics are measured on the same text; the idiolect profile is now one view inside the text rank, so it is no longer multiplied with the verifier. Timing screens retained only their top 25 rows per window, which sets ratios just below that cut to one instead of up to about 2.8.
+\paragraph{Activity family.} The activity family is weak by construction. Satoshi's workload is concentrated in a few months, so a planted time budget moves an account below $p=0.05$ in only \ActRecovery\pct{} of draws against 5\pct{} by chance, the calibrated ratio never exceeds 3.8, and after damping no listed entry gains more than a factor of 1.34. A monthly correlation over 26 months has few effective degrees of freedom and is dominated by slow trends: anyone whose posting declined over 2009--2010 for private reasons obtains a negative $r$, which the same-source null corrects only for trends common to the venue. The test covers \ActTestableListed{} of the \ActListed{} listed entries, it is blind to people active in Bitcoin venues (topical coupling), and the time budget is one hypothesis among several: a person might as well have posted more while Satoshi was active, a pattern that the floor of \cref{eq:mixture} scores as one. Because posting rhythm is controllable, an author aware of such a test could have produced any pattern. The column \texttt{no\_activity} reports every posterior without the family; it changes $\Pnone$ in the fourth digit (\PnoneNoAct{} against \PnoneMainFour) and does not change the order of the top five.
+\paragraph{Universe selection.} The prior is uniform over units, so spam accounts, bots and non-programmers count as much as developers; this lowers every posterior but leaves the order unchanged. The venues define the universe, and $C=0.5$ is a judgement about whether the author is in them at all; $\Pnone$ follows $C$ closely. Topic counters are regular expressions and include false positives (for example a surname that matches a time-stamping term). The named-candidate denominator double-counts a candidate's member units by at most their own excess, which changes no printed digit.
+
+\subsection{What evidence would be decisive}
+Evidence that could reach the required ratio is physical or cryptographic: (i) a message signed with, or a spend from, a key Satoshi demonstrably controlled in 2009--2010, such as the key of block 9 used in block 170 or the keys of Patoshi coinbases; (ii) the toolkit, or rare identifier-blind clone windows of v0.1, in someone's code dated before 2009; (iii) a dated artefact tied to a person, such as a reproduction of the white-paper document identifiers with a specific account name, a match with a release binary or build trace, a posting host inside Satoshi's own /24 near January 2009, or a second Covad line in 2009 for one of the posting-host leads; and (iv) the full Received headers of Satoshi's 2008 e-mails. One such item, added to the current posting-host ratio, would put an identity above 50\pct. None of the self-claimants has passed test (i).
+
+% ==================================================================
+\section{Conclusion}\label{sec:conclusion}
+Under the assumption that Satoshi Nakamoto disguised everything he could control, a calibrated open-set assessment of 7.4 million public identities and every publicly proposed candidate identifies no one. With a main score that rests on measured channels only and a text match applied identically to every account with enough text, the model assigns 48\pct{} of the probability to the author being none of the identities held, gives no individual more than 0.15\pct{} (and no publicly proposed person more than 0.002\pct), and shows by simulation that it could not have singled out the author even if he were present. A judgement prior on precursor designs raises its authors to at most about two per cent without adding data, and the only decisive negative evidence in the field is a court finding against a claimant. Text and code style can order a short list that has been selected by other means; they cannot produce one. The question can be settled only by cryptographic or dated physical evidence.
+
+% ==================================================================
+\section*{Ethics statement}\label{sec:ethics}
+\addcontentsline{toc}{section}{Ethics statement}
+Attempting to unmask a pseudonymous author can expose people to harassment, to targeting by criminals who believe they hold a large fortune, and to lasting reputational harm, even when the attribution is wrong. In March 2014 a magazine named Dorian Nakamoto as Bitcoin's creator largely on the basis of his name; he was besieged by reporters and was not Satoshi by any evidence since produced. This study therefore followed five rules. (1) Public data only: no leaked or hacked material, no circumvention of access controls or rate limits, and no compilation of personal-life information. (2) No contact: no person or organisation was contacted, and no inference was drawn from anyone's silence. (3) Codenames: only people publicly proposed as Satoshi before this work, and public figures entering mechanically through their own published precursor work, are named; every identity found by our own screens appears only under a stable codename, with venue, period, evidence type and scores, and with no handle, name, link, employer or searchable quotation. (4) A rank is not an accusation: \emph{This ranking reports the output of a probabilistic model applied to public data under stated assumptions. A position in this list is not an accusation and is not evidence that anyone is Satoshi Nakamoto. No candidate's posterior exceeds a few per cent, and the model assigns the largest share of probability to people outside the list.} (5) Removal requests concerning any entry are honoured through the repository's issue tracker or private reporting channel.
+
+\section*{Data and code availability}\label{sec:ethics-data}
+\addcontentsline{toc}{section}{Data and code availability}
+The analysis code (numbered scripts), method notes, aggregate non-identifying results (calibration benchmarks, null tests and simulation summaries), the public codenamed ranking (\texttt{docs/data/candidates.json}) and an interactive website (\texttt{docs/index.html}) are published in the project repository \citep{project2026}; the LaTeX source of this article, including the script that generates every figure and table from the public ranking file, is in \texttt{paper/}. The corpora are third-party material and are not redistributed; the repository's data statement lists every source and how to obtain it. Files that contain handles, addresses or text of private individuals are withheld.
+
+\section*{Competing interests}
+\addcontentsline{toc}{section}{Competing interests}
+The authors declare no competing interests.
+
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+}
+
+% ==================================================================
+\clearpage
+\onecolumn
+\appendix
+\section{Complete ranking}\label{app:full}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r L{4.6cm} l r r r l L{3.9cm}@{}}
+\caption{All \NEntries{} entries at the main setting, ordered by posterior (ties by $\log_{10}\LR$, then name). Screen leads are codenamed (venue in parentheses). ``Share'' is defined over the first 100 entries only.}\label{tab:full}\\
+\toprule
+Rank & Entry & Kind & $\log_{10}\LR$ & Posterior & Share (\%) & Status & Main evidence ($\log_{10}$) \\
+\midrule
+\endfirsthead
+\toprule
+Rank & Entry & Kind & $\log_{10}\LR$ & Posterior & Share (\%) & Status & Main evidence ($\log_{10}$) \\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{\emph{continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\tabinput{tables/full_rows.tex}
+\end{longtable}
+}
+
+\end{document}

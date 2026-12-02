@@ -1,0 +1,19 @@
+% Identifiability: probability that a planted author ranks within the top k.
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=6.2cm, xmode=log, ymode=log, xmin=0.7, xmax=1500, ymin=0.05, ymax=200,
+  xtick={1,10,100,1000}, xticklabels={1,10,100,\num{1000}},
+  ytick={0.1,1,10,100}, yticklabels={0.1,1,10,100},
+  xlabel={Rank threshold $k$}, ylabel={$P(\text{planted rank}\leq k)$ (\%)},
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  axis x line*=bottom, axis y line*=left, tick align=outside, grid=major, grid style={black!12},
+  legend style={font=\tiny, at={(0.02,0.98)}, anchor=north west, draw=black!25, fill=white, fill opacity=0.9, text opacity=1}, legend cell align=left,
+]
+\addplot[colHard, thick, mark=x, mark size=2pt] table[x=k, y=p] {figures/data/ident3.dat}; \addlegendentry{$Q=0$ (no disguise), $\geq$800 words}
+\addplot[colPre, thick, mark=triangle*, mark size=1.6pt] table[x=k, y=p] {figures/data/ident2.dat}; \addlegendentry{$Q=0.5$, $\geq$800 words}
+\addplot[colPub, very thick, mark=*, mark size=1.4pt] table[x=k, y=p] {figures/data/ident1.dat}; \addlegendentry{$Q=0.8$ (main), $\geq$800 words}
+\addplot[colPub!50, thick, dashed, mark=o, mark size=1.4pt] table[x=k, y=p] {figures/data/ident0.dat}; \addlegendentry{$Q=0.8$ (main), any unit}
+\addplot[black!55, thick, dotted, mark=square*, mark size=1.2pt] table[x=k, y=p] {figures/data/ident4.dat}; \addlegendentry{SBB bound, $Q=0.8$, $\geq$800 words}
+\addplot[black!35, thin, domain=1:1000, samples=2] {100*x/7637313}; \addlegendentry{random rank ($k/M$)}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+{
+ "method": "For each published-Patoshi block that was co-spent with many non-Patoshi coinbases, compare its extranonce with (a) the Patoshi extranonce run of neighbouring Lopp-list blocks and (b) the sweeping miner's own extranonce run among the co-spent coinbases. Source: corpus/satoshi/supplementary/blockchain/early_blocks_0_120000.csv (headers verified) and the spend transactions from our own Bitcoin Core 31.2 sync.",
+ "false_positives": [
+  {
+   "height": 2577,
+   "bitquery_grade": "high",
+   "in_lopp_list": true,
+   "nonce_lsb": 9,
+   "extranonce": 651,
+   "patoshi_line_pred": 646,
+   "sweeper_tx": "29591d211054478ed22c93571955cb92ef4ec2b40d914a43ba3a91d52a171c61",
+   "sweep_time": "2011-06-02 18:44 UTC",
+   "cospent_coinbases": 204,
+   "sweeper_line": "extranonce = height - 1926 (2575->649, 2577->651, 2581->655; 2339->412 ...)",
+   "verdict": "belongs to the sweeping miner; Patoshi fit is a crossing of two lines plus a 19.5% chance nonce band"
+  },
+  {
+   "height": 24504,
+   "bitquery_grade": "low",
+   "in_lopp_list": true,
+   "nonce_lsb": 30,
+   "extranonce": 911,
+   "sweeper_tx": "66829539576d0b3b9180aa882622675760c23e5ba7f862dcb38dba034993636d",
+   "sweep_time": "2010-07-21 04:22 UTC",
+   "cospent_coinbases": 39,
+   "sweeper_line": "extranonce = height - 23593 (24468->875, 24475->882, 24504->911)",
+   "verdict": "belongs to the sweeping miner"
+  },
+  {
+   "height": 49174,
+   "bitquery_grade": "not in Bitquery set",
+   "in_lopp_list": true,
+   "nonce_lsb": 39,
+   "extranonce": 4360,
+   "patoshi_line_resid": -78,
+   "sweeper_tx": "c2a9e7f555f9dbfa76b0d5fb1d007ce2c687e7875f6033c38caf7e28925b6eb5",
+   "sweep_time": "2010-04-25 19:11 UTC",
+   "cospent_coinbases": 32,
+   "sweeper_line": "48998->4150, 49174->4360, 49380->4574, 49441->4641 (one drifting run)",
+   "verdict": "belongs to the sweeping miner"
+  }
+ ],
+ "false_negative": {
+  "height": 14450,
+  "in_lopp_list": false,
+  "evidence": "co-spent with nine Lopp-list Patoshi coinbases in tx 499d0f5d (2010-05-17 22:04 UTC); extranonce 14 on the reset Patoshi run (neighbours 3,5,6,10,12,28)"
+ },
+ "checked_genuine": {
+  "29097": "extranonce 1237 inside the Patoshi run 1229,1233,1237,1263; not on the 2010-07-21 sweeper's lines (offsets 28275/28922)"
+ }
+}
