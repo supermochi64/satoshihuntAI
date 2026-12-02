@@ -1417,7 +1417,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.49; share in his silent window 07-13 UTC 0.08 (Satoshi 0.01); posterior overlap 0.93; 300+ events",
+     "result": "most likely UTC−4 · Atlantic / Venezuela (68 %: UTC-6 to -1; second mode none); hour-profile r with Satoshi +0.49; share in his silent window 07-13 UTC 0.08 (Satoshi 0.01); posterior overlap 0.93; weekend share 0.15 (Satoshi 0.27); zone difference to Satoshi's MAP 2 h; 1,082 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -1601,7 +1601,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.79; share in his silent window 07-13 UTC 0.06 (Satoshi 0.01); posterior overlap 0.89; 100-300 events",
+     "result": "most likely UTC−6 · US Central (68 %: UTC-10 to +2; second mode none); hour-profile r with Satoshi +0.79; share in his silent window 07-13 UTC 0.06 (Satoshi 0.01); posterior overlap 0.89; weekend share 0.23 (Satoshi 0.27); zone difference to Satoshi's MAP 0 h; 291 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -1800,7 +1800,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.46; share in his silent window 07-13 UTC 0.07 (Satoshi 0.01); posterior overlap 0.89; 300+ events",
+     "result": "most likely UTC−7 · US Mountain (68 %: UTC-8 to -5; second mode none); hour-profile r with Satoshi +0.46; share in his silent window 07-13 UTC 0.07 (Satoshi 0.01); posterior overlap 0.89; weekend share 0.21 (Satoshi 0.27); zone difference to Satoshi's MAP 1 h; 2,626 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -2720,7 +2720,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.61; share in his silent window 07-13 UTC 0.01 (Satoshi 0.01); posterior overlap 0.78; 300+ events",
+     "result": "most likely UTC−5 · US Eastern (68 %: UTC-6 to -4; second mode none); hour-profile r with Satoshi +0.61; share in his silent window 07-13 UTC 0.01 (Satoshi 0.01); posterior overlap 0.78; weekend share 0.16 (Satoshi 0.27); zone difference to Satoshi's MAP 1 h; 3,741 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -3016,7 +3016,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Asia-Pacific; hour-profile r with Satoshi -0.53; share in his silent window 07-13 UTC 0.46 (Satoshi 0.01); posterior overlap 0.68; 300+ events",
+     "result": "most likely UTC+11 · Solomon Islands / E Australia DST (68 %: UTC+4 to -9; second mode none); hour-profile r with Satoshi -0.53; share in his silent window 07-13 UTC 0.46 (Satoshi 0.01); posterior overlap 0.68; weekend share 0.42 (Satoshi 0.27); zone difference to Satoshi's MAP 7 h; 329 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -4408,7 +4408,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Europe/Africa; hour-profile r with Satoshi +0.05; share in his silent window 07-13 UTC 0.26 (Satoshi 0.01); posterior overlap 0.80; 100-300 events",
+     "result": "most likely UTC+3 · Moscow / East Africa (68 %: UTC-7 to +8; second mode UTC−7 · US Mountain); hour-profile r with Satoshi +0.05; share in his silent window 07-13 UTC 0.26 (Satoshi 0.01); posterior overlap 0.80; weekend share 0.26 (Satoshi 0.27); zone difference to Satoshi's MAP 9 h; 173 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -4844,7 +4844,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Europe/Africa; hour-profile r with Satoshi +0.20; share in his silent window 07-13 UTC 0.15 (Satoshi 0.01); posterior overlap 0.82; 300+ events",
+     "result": "most likely UTC−2 · Mid-Atlantic (68 %: UTC-5 to +4; second mode none); hour-profile r with Satoshi +0.20; share in his silent window 07-13 UTC 0.15 (Satoshi 0.01); posterior overlap 0.82; weekend share 0.00 (Satoshi 0.27); zone difference to Satoshi's MAP 4 h; 338 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -4972,7 +4972,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.26; share in his silent window 07-13 UTC 0.05 (Satoshi 0.01); posterior overlap 0.82; 30-100 events",
+     "result": "most likely UTC−6 · US Central (68 %: UTC+7 to -2; second mode none); hour-profile r with Satoshi +0.26; share in his silent window 07-13 UTC 0.05 (Satoshi 0.01); posterior overlap 0.82; weekend share 0.41 (Satoshi 0.27); zone difference to Satoshi's MAP 0 h; 41 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 37 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -5407,7 +5407,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.86; share in his silent window 07-13 UTC 0.00 (Satoshi 0.01); posterior overlap 0.86; 100-300 events",
+     "result": "most likely UTC−6 · US Central (68 %: UTC-10 to +4; second mode none); hour-profile r with Satoshi +0.86; share in his silent window 07-13 UTC 0.00 (Satoshi 0.01); posterior overlap 0.86; weekend share 0.09 (Satoshi 0.27); zone difference to Satoshi's MAP 0 h; 101 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -5679,7 +5679,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.82; share in his silent window 07-13 UTC 0.05 (Satoshi 0.01); posterior overlap 0.99; 300+ events",
+     "result": "most likely UTC−6 · US Central (68 %: UTC-8 to -3; second mode none); hour-profile r with Satoshi +0.82; share in his silent window 07-13 UTC 0.05 (Satoshi 0.01); posterior overlap 0.99; weekend share 0.25 (Satoshi 0.27); zone difference to Satoshi's MAP 0 h; 1,263 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -6308,7 +6308,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.66; share in his silent window 07-13 UTC 0.04 (Satoshi 0.01); posterior overlap 0.93; 300+ events",
+     "result": "most likely UTC−5 · US Eastern (68 %: UTC-10 to +0; second mode none); hour-profile r with Satoshi +0.66; share in his silent window 07-13 UTC 0.04 (Satoshi 0.01); posterior overlap 0.93; weekend share 0.25 (Satoshi 0.27); zone difference to Satoshi's MAP 1 h; 405 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -6456,7 +6456,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi -0.16; share in his silent window 07-13 UTC 0.19 (Satoshi 0.01); posterior overlap 0.70; 300+ events",
+     "result": "most likely UTC−9 · Alaska (68 %: UTC+7 to -7; second mode UTC+6 · Central Asia / Bangladesh); hour-profile r with Satoshi -0.16; share in his silent window 07-13 UTC 0.19 (Satoshi 0.01); posterior overlap 0.70; weekend share 0.26 (Satoshi 0.27); zone difference to Satoshi's MAP 3 h; 1,071 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -6851,7 +6851,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.59; share in his silent window 07-13 UTC 0.06 (Satoshi 0.01); posterior overlap 0.87; 100-300 events",
+     "result": "most likely UTC−3 · Brazil / Argentina (68 %: UTC-7 to +5; second mode none); hour-profile r with Satoshi +0.59; share in his silent window 07-13 UTC 0.06 (Satoshi 0.01); posterior overlap 0.87; weekend share 0.14 (Satoshi 0.27); zone difference to Satoshi's MAP 3 h; 200 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -7221,7 +7221,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.71; share in his silent window 07-13 UTC 0.00 (Satoshi 0.01); posterior overlap 0.83; 30-100 events",
+     "result": "most likely UTC−7 · US Mountain (68 %: UTC+13 to +4; second mode none); hour-profile r with Satoshi +0.71; share in his silent window 07-13 UTC 0.00 (Satoshi 0.01); posterior overlap 0.83; weekend share 0.11 (Satoshi 0.27); zone difference to Satoshi's MAP 1 h; 47 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 37 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -7369,7 +7369,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.21; share in his silent window 07-13 UTC 0.04 (Satoshi 0.01); posterior overlap 0.88; 300+ events",
+     "result": "most likely UTC−6 · US Central (68 %: UTC+9 to -1; second mode UTC+5 · Pakistan / West Asia); hour-profile r with Satoshi +0.21; share in his silent window 07-13 UTC 0.04 (Satoshi 0.01); posterior overlap 0.88; weekend share 0.21 (Satoshi 0.27); zone difference to Satoshi's MAP 0 h; 413 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -7764,7 +7764,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.61; share in his silent window 07-13 UTC 0.07 (Satoshi 0.01); posterior overlap 0.84; 30-100 events",
+     "result": "most likely UTC−5 · US Eastern (68 %: UTC+10 to +0; second mode none); hour-profile r with Satoshi +0.61; share in his silent window 07-13 UTC 0.07 (Satoshi 0.01); posterior overlap 0.84; weekend share 0.38 (Satoshi 0.27); zone difference to Satoshi's MAP 1 h; 89 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 37 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -8023,7 +8023,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Europe/Africa; hour-profile r with Satoshi -0.08; share in his silent window 07-13 UTC 0.34 (Satoshi 0.01); posterior overlap 0.77; 100-300 events",
+     "result": "most likely UTC±0 · UK / West Africa (68 %: UTC-4 to +7; second mode none); hour-profile r with Satoshi -0.08; share in his silent window 07-13 UTC 0.34 (Satoshi 0.01); posterior overlap 0.77; weekend share 0.14 (Satoshi 0.27); zone difference to Satoshi's MAP 6 h; 283 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -8171,7 +8171,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi -0.21; share in his silent window 07-13 UTC 0.24 (Satoshi 0.01); posterior overlap 0.78; 100-300 events",
+     "result": "most likely UTC−10 · Hawaii (68 %: UTC+3 to -7; second mode none); hour-profile r with Satoshi -0.21; share in his silent window 07-13 UTC 0.24 (Satoshi 0.01); posterior overlap 0.78; weekend share 0.29 (Satoshi 0.27); zone difference to Satoshi's MAP 4 h; 133 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -8541,7 +8541,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.49; share in his silent window 07-13 UTC 0.02 (Satoshi 0.01); posterior overlap 0.85; 100-300 events",
+     "result": "most likely UTC−5 · US Eastern (68 %: UTC+13 to +4; second mode UTC+6 · Central Asia / Bangladesh); hour-profile r with Satoshi +0.49; share in his silent window 07-13 UTC 0.02 (Satoshi 0.01); posterior overlap 0.85; weekend share 0.09 (Satoshi 0.27); zone difference to Satoshi's MAP 1 h; 101 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -8689,7 +8689,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Asia-Pacific; hour-profile r with Satoshi +0.14; share in his silent window 07-13 UTC 0.27 (Satoshi 0.01); posterior overlap 0.81; 30-100 events",
+     "result": "most likely UTC+4 · Gulf / Caucasus (68 %: UTC-8 to +7; second mode UTC−7 · US Mountain); hour-profile r with Satoshi +0.14; share in his silent window 07-13 UTC 0.27 (Satoshi 0.01); posterior overlap 0.81; weekend share 0.27 (Satoshi 0.27); zone difference to Satoshi's MAP 10 h; 73 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 37 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -8831,7 +8831,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.53; share in his silent window 07-13 UTC 0.06 (Satoshi 0.01); posterior overlap 0.88; 300+ events",
+     "result": "most likely UTC−3 · Brazil / Argentina (68 %: UTC-6 to +3; second mode none); hour-profile r with Satoshi +0.53; share in his silent window 07-13 UTC 0.06 (Satoshi 0.01); posterior overlap 0.88; weekend share 0.00 (Satoshi 0.27); zone difference to Satoshi's MAP 3 h; 363 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -9812,7 +9812,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.37; share in his silent window 07-13 UTC 0.04 (Satoshi 0.01); posterior overlap 0.89; 100-300 events",
+     "result": "most likely UTC−4 · Atlantic / Venezuela (68 %: UTC-9 to +3; second mode UTC+9 · Japan / Korea); hour-profile r with Satoshi +0.37; share in his silent window 07-13 UTC 0.04 (Satoshi 0.01); posterior overlap 0.89; weekend share 0.21 (Satoshi 0.27); zone difference to Satoshi's MAP 2 h; 292 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -10089,7 +10089,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Asia-Pacific; hour-profile r with Satoshi -0.23; share in his silent window 07-13 UTC 0.38 (Satoshi 0.01); posterior overlap 0.79; 100-300 events",
+     "result": "most likely UTC+4 · Gulf / Caucasus (68 %: UTC-5 to +8; second mode UTC−1 · Azores / Cape Verde); hour-profile r with Satoshi -0.23; share in his silent window 07-13 UTC 0.38 (Satoshi 0.01); posterior overlap 0.79; weekend share 0.00 (Satoshi 0.27); zone difference to Satoshi's MAP 10 h; 102 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -10226,7 +10226,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Asia-Pacific; hour-profile r with Satoshi -0.65; share in his silent window 07-13 UTC 0.31 (Satoshi 0.01); posterior overlap 0.55; 300+ events",
+     "result": "most likely UTC+7 · Indochina / West Indonesia (68 %: UTC+3 to +11; second mode none); hour-profile r with Satoshi -0.65; share in his silent window 07-13 UTC 0.31 (Satoshi 0.01); posterior overlap 0.55; weekend share 0.45 (Satoshi 0.27); zone difference to Satoshi's MAP 11 h; 457 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -10491,7 +10491,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Europe/Africa; hour-profile r with Satoshi -0.35; share in his silent window 07-13 UTC 0.47 (Satoshi 0.01); posterior overlap 0.65; 300+ events",
+     "result": "most likely UTC+1 · Central Europe (68 %: UTC-2 to +6; second mode none); hour-profile r with Satoshi -0.35; share in his silent window 07-13 UTC 0.47 (Satoshi 0.01); posterior overlap 0.65; weekend share 0.18 (Satoshi 0.27); zone difference to Satoshi's MAP 7 h; 491 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -10628,7 +10628,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Asia-Pacific; hour-profile r with Satoshi -0.48; share in his silent window 07-13 UTC 0.37 (Satoshi 0.01); posterior overlap 0.54; 300+ events",
+     "result": "most likely UTC+4 · Gulf / Caucasus (68 %: UTC+2 to +11; second mode UTC+12 · New Zealand / Fiji); hour-profile r with Satoshi -0.48; share in his silent window 07-13 UTC 0.37 (Satoshi 0.01); posterior overlap 0.54; weekend share 0.19 (Satoshi 0.27); zone difference to Satoshi's MAP 10 h; 915 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -10776,7 +10776,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Asia-Pacific; hour-profile r with Satoshi -0.77; share in his silent window 07-13 UTC 0.47 (Satoshi 0.01); posterior overlap 0.72; 100-300 events",
+     "result": "most likely UTC+9 · Japan / Korea (68 %: UTC+1 to -10; second mode none); hour-profile r with Satoshi -0.77; share in his silent window 07-13 UTC 0.47 (Satoshi 0.01); posterior overlap 0.72; weekend share 0.30 (Satoshi 0.27); zone difference to Satoshi's MAP 9 h; 170 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -10924,7 +10924,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Asia-Pacific; hour-profile r with Satoshi -0.55; share in his silent window 07-13 UTC 0.27 (Satoshi 0.01); posterior overlap 0.69; 100-300 events",
+     "result": "most likely UTC+9 · Japan / Korea (68 %: UTC+5 to -8; second mode none); hour-profile r with Satoshi -0.55; share in his silent window 07-13 UTC 0.27 (Satoshi 0.01); posterior overlap 0.69; weekend share 0.14 (Satoshi 0.27); zone difference to Satoshi's MAP 9 h; 299 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -11060,7 +11060,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Asia-Pacific; hour-profile r with Satoshi -0.35; share in his silent window 07-13 UTC 0.33 (Satoshi 0.01); posterior overlap 0.63; 300+ events",
+     "result": "most likely UTC+13 · Tonga / NZ DST (68 %: UTC+7 to -8; second mode none); hour-profile r with Satoshi -0.35; share in his silent window 07-13 UTC 0.33 (Satoshi 0.01); posterior overlap 0.63; weekend share 0.31 (Satoshi 0.27); zone difference to Satoshi's MAP 5 h; 506 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -11208,7 +11208,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi +0.32; share in his silent window 07-13 UTC 0.04 (Satoshi 0.01); posterior overlap 0.83; 100-300 events",
+     "result": "most likely UTC−9 · Alaska (68 %: UTC+6 to -3; second mode UTC+4 · Gulf / Caucasus); hour-profile r with Satoshi +0.32; share in his silent window 07-13 UTC 0.04 (Satoshi 0.01); posterior overlap 0.83; weekend share 0.40 (Satoshi 0.27); zone difference to Satoshi's MAP 3 h; 102 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -11344,7 +11344,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Americas; hour-profile r with Satoshi -0.16; share in his silent window 07-13 UTC 0.10 (Satoshi 0.01); posterior overlap 0.75; 100-300 events",
+     "result": "most likely UTC−9 · Alaska (68 %: UTC+6 to -7; second mode none); hour-profile r with Satoshi -0.16; share in his silent window 07-13 UTC 0.10 (Satoshi 0.01); posterior overlap 0.75; weekend share 0.09 (Satoshi 0.27); zone difference to Satoshi's MAP 3 h; 268 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -11480,7 +11480,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Europe/Africa; hour-profile r with Satoshi -0.43; share in his silent window 07-13 UTC 0.60 (Satoshi 0.01); posterior overlap 0.71; 100-300 events",
+     "result": "most likely UTC±0 · UK / West Africa (68 %: UTC-2 to +9; second mode none); hour-profile r with Satoshi -0.43; share in his silent window 07-13 UTC 0.60 (Satoshi 0.01); posterior overlap 0.71; weekend share 0.09 (Satoshi 0.27); zone difference to Satoshi's MAP 6 h; 246 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 43 % of held-out Usenet authors",
      "verdict": "description only"
     }
@@ -14040,7 +14040,7 @@
     },
     {
      "name": "Timing profile and time zone (description)",
-     "result": "region band Europe/Africa; hour-profile r with Satoshi +0.20; share in his silent window 07-13 UTC 0.22 (Satoshi 0.01); posterior overlap 0.64; 300+ events",
+     "result": "most likely UTC−1 · Azores / Cape Verde (68 %: UTC-2 to +2; second mode none); hour-profile r with Satoshi +0.20; share in his silent window 07-13 UTC 0.22 (Satoshi 0.01); posterior overlap 0.64; weekend share 0.25 (Satoshi 0.27); zone difference to Satoshi's MAP 5 h; 2,434 events",
      "calibration": "description only (controllable): posting hours and clock can be disguised, so this never enters a likelihood ratio, the posterior or a status, and a zone different from Satoshi's is not evidence against anyone; template from Usenet authors with a stable Date-header zone; at this n the MAP is within 1 h of the known zone for 49 % of held-out Usenet authors",
      "verdict": "description only"
     }

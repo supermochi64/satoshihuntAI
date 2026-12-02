@@ -1642,7 +1642,10 @@
      codenamed leads keep only the region band, a binned event count, r, silent-window share and overlap. */
   var TZ = null;
   var TZS = { show: "top", sort: "rank", n: 25 };
-  var TZ_KEEP = ["region_band", "region", "band", "n_events_bin", "n_bin", "r_hours", "r_profile_satoshi", "hour_r", "r_profile", "r_hour_profile", "silent_share", "share_silent", "silent_window_share", "overlap", "overlap_bhattacharyya", "bhattacharyya", "posterior_overlap", "too_few", "status", "reason"];
+  var TZ_KEEP = ["region_band", "region", "band", "n_events_bin", "n_bin", "r_hours", "r_profile_satoshi", "hour_r", "r_profile", "r_hour_profile", "silent_share", "share_silent", "silent_window_share", "overlap", "overlap_bhattacharyya", "bhattacharyya", "posterior_overlap", "too_few", "status", "reason",
+    /* 2 Dec 2026: the zone estimate is public for codenamed leads too (no hour histogram, weekday grid or posterior curve) */
+    "map_offset", "map_label", "map_posterior", "interval68", "interval68_width_h", "interval68_mass", "modes", "weekend_share", "zone_difference_h", "n_events", "band_mass"];
+  var TZ_KEEP_OBJ = { interval68: 1, modes: 1, band_mass: 1 };
   var TZ_DESC = "Description only (controllable): posting hours, clocks and time zones can be disguised, so this never enters a score.";
   var TZ_BANDS = { "Americas": [-10, -3], "Europe/Africa": [-2, 3], "Asia-Pacific": [4, 14] };
   var TZ_OFF_LABEL = { "-10": "Hawaii", "-9": "Alaska", "-8": "US Pacific", "-7": "US Mountain", "-6": "US Central", "-5": "US Eastern", "-4": "Atlantic", "-3": "Brazil/Argentina", "0": "UK/West Africa", "1": "Central Europe", "2": "Eastern Europe", "3": "Moscow/East Africa", "4": "Gulf", "5": "Pakistan", "7": "Indochina", "8": "China/SE Asia", "9": "Japan/Korea", "10": "E Australia", "12": "New Zealand" };
@@ -1749,12 +1752,12 @@
       var e = Object.assign({}, p || {}, q || {});
       if (!q && c.named === false) {
         var s = {};
-        TZ_KEEP.forEach(function (k) { if (e[k] != null && typeof e[k] !== "object") s[k] = e[k]; });
+        TZ_KEEP.forEach(function (k) { if (e[k] != null && (typeof e[k] !== "object" || TZ_KEEP_OBJ[k])) s[k] = e[k]; });
         if (s.n_events_bin == null && s.n_bin == null && num(e.n_events) != null) s.n_events_bin = nBin(num(e.n_events));
         e = s;
       }
       TZ.cands[c.id] = tzNorm(e, offs);
-      if (!q && c.named === false) TZ.cands[c.id].coarse = true;
+      if (!q && c.named === false) { if (TZ.cands[c.id].map == null) TZ.cands[c.id].coarse = true; else TZ.cands[c.id].noHours = true; }
     });
   }
   function calAccFor(z) {
@@ -1918,6 +1921,7 @@
       sec.appendChild(el("div", { class: "act-scroll" }, postStrip(z, name)));
     }
     if (z.coarse) sec.appendChild(el("p", { class: "chart-cap", text: "Public build: a codenamed lead shows only its region band and summary numbers. A time zone is coarse location data about a private person, and a fine hour profile helps re-identification." }));
+    if (z.noHours) sec.appendChild(el("p", { class: "chart-cap", text: "Public build: for a codenamed lead the zone estimate and summary numbers are shown; its hour-by-hour profile is kept private, because a fine posting-time series could be matched back to the account in public dumps." }));
     var d = !z.coarse ? declBars(z) : null;
     if (d) sec.appendChild(d);
     sec.appendChild(el("p", { class: "act-note", text: TZ_DESC + " A different zone or hour profile never counts against anyone." }));
@@ -2031,7 +2035,7 @@
     grid.appendChild(body);
     box.appendChild(grid);
     TZS.cw = cw;
-    var nCoarse = rows.filter(function (c) { var z = TZ.cands[c.id]; return z && z.coarse && !z.tooFew; }).length;
+    var nCoarse = rows.filter(function (c) { var z = TZ.cands[c.id]; return z && z.coarse && !z.tooFew && z.band; }).length;
     $("tzCount").textContent = rows.length + " row" + (rows.length === 1 ? "" : "s");
     $("tzFoot").textContent = "Dot: most likely offset (MAP); bar: 68 % interval; capsule: region band only" + (nCoarse && TZ.mode !== "private" ? " (" + nCoarse + " codenamed lead" + (nCoarse === 1 ? "" : "s") + ", public build)" : "") +
       ". Colour: Pearson r of the 24-hour UTC profile with Satoshi's. The amber ridge and curtain are Satoshi's own posterior. " + TZ_DESC + " Select a row for the case file.";

@@ -39,7 +39,7 @@ OUTPUTS
   docs/data/candidates.json, docs/data/candidates.js                         public: private individuals codenamed L-### (sha256 of the private id, sorted)
   docs/data/activity.json, docs/data/activity.js (window.SATOSHI_ACTIVITY)  public activity calendars: codenamed leads only at quarterly 3-level resolution
   docs/data/activity.private.js (window.SATOSHI_ACTIVITY_PRIVATE)           full resolution for every entry (LOCAL ONLY; gitignored by *.private.*)
-  docs/data/timezone.json, docs/data/timezone.js (window.SATOSHI_TIMEZONE)  public timing profiles: codenamed leads only region band and summary numbers
+  docs/data/timezone.json, docs/data/timezone.js (window.SATOSHI_TIMEZONE)  public timing profiles: codenamed leads zone estimate and summary numbers (no hour histogram)
   docs/data/timezone.private.js (window.SATOSHI_TIMEZONE_PRIVATE)           full detail for every entry (LOCAL ONLY)
   The public writer refuses to write if any private id, handle, e-mail address or URL of a codenamed lead appears in the public text (leak check; it covers
   the activity files too, and checks that no codenamed entry carries a monthly, daily or yearly series).
@@ -334,7 +334,7 @@ def tz_tests(e, rec, ctx):
     acc = tz_acc(n, Z); cal = cal0 + (f"; at this n the MAP is within 1 h of the known zone for {100 * acc:.0f} % of held-out Usenet authors" if acc is not None else "")
     common = (f"hour-profile r with Satoshi {rs}; share in his silent window 07-13 UTC {z['silent_share']:.2f} (Satoshi {S['silent_share']:.2f}); "
               f"posterior overlap {z['overlap_bhattacharyya']:.2f}")
-    if rec["named"]:
+    if z.get("interval68"):
         lo, hi = z["interval68"]; m2 = z["modes"][1]["label"] if len(z["modes"]) > 1 else "none"
         res = (f"most likely {z['map_label']} (68 %: UTC{lo:+d} to {hi:+d}; second mode {m2}); {common}; weekend share {z['weekend_share']:.2f} (Satoshi {S['weekend_share']:.2f}); "
                f"zone difference to Satoshi's MAP {z['zone_difference_h']} h; {n:,} events")
@@ -870,7 +870,11 @@ def activity_objects(ctx, recs):
     return pub, prv
 
 
-TZ_PUBLIC_CODENAMED = {"rank", "status", "reason", "region_band", "n_events_bin", "r_profile_satoshi", "silent_share", "overlap_bhattacharyya"}
+# 2 Dec 2026 (user instruction): codenamed leads also publish the zone ESTIMATE (MAP offset, 68 % interval, modes, weekend share, zone difference,
+# event count, band masses); the raw hour histogram, weekday grid, offset posterior curve, years and sources stay private
+TZ_PUBLIC_CODENAMED = {"rank", "status", "reason", "region_band", "n_events_bin", "r_profile_satoshi", "silent_share", "overlap_bhattacharyya",
+                       "map_offset", "map_label", "map_posterior", "interval68", "interval68_width_h", "interval68_mass", "modes", "weekend_share",
+                       "zone_difference_h", "n_events", "band_mass"}
 
 
 def timezone_objects(ctx, recs):
@@ -891,7 +895,7 @@ def timezone_objects(ctx, recs):
                             "likelihood_temperature": cal.get("likelihood_temperature"), "median_signed_error_h": cal.get("median_signed_error_h"), "list_check": cal.get("list_check")},
             "region_bands": {"Americas": [-10, -3], "Europe/Africa": [-2, 3], "Asia-Pacific": [4, 14], "note": "UTC-12 and UTC-11 count as Asia-Pacific (Pacific islands)"},
             "silent_window_utc": [7, 13], "offsets": list(range(-12, 15)),
-            "levels_note": "public build: codenamed leads only region band, event-count bin, hour-profile r, silent-window share and posterior overlap (a time zone is coarse location data about a private person)"}
+            "levels_note": "public build: codenamed leads show the zone estimate (most likely offset, 68 % interval, modes, region band, event count) and the summary numbers; their raw hour histogram, weekday grid and offset posterior curve stay private (a time zone is coarse location data about a private person)"}
     pub = {"meta": meta, "satoshi": S, "candidates": {}}; prv = {"meta": {**meta, "private": True, "levels_note": "private build: full detail for every entry (LOCAL ONLY)"}, "satoshi": S, "candidates": {}}
     for e, r in zip(ctx["listed"], recs):
         z = tz_of(e, Z)
@@ -900,7 +904,7 @@ def timezone_objects(ctx, recs):
         prv["candidates"][r["id"]] = full
         if r["named"]: pub["candidates"][r["id"]] = {k: v for k, v in full.items() if k != "sources"}
         else:
-            o = {k: v for k, v in full.items() if k in TZ_PUBLIC_CODENAMED and (k != "region_band" or full.get("status") == "estimated")}
+            o = {k: v for k, v in full.items() if k in TZ_PUBLIC_CODENAMED and (k not in ("region_band", "map_offset", "map_label", "map_posterior", "interval68", "interval68_width_h", "interval68_mass", "modes", "band_mass", "zone_difference_h") or full.get("status") == "estimated")}
             if "reason" in o: o["reason"] = {"too few events": "fewer than 30 events"}.get(full.get("status"), "no dated posts with a reliable time held")
             pub["candidates"][r["id"]] = o
     return pub, prv
